@@ -4,7 +4,7 @@
 
 The application is deployed at https://wed-ledger.vercel.app. Signup and login were reported working on 24 Dec 2026. Workspace creation previously failed with PostgREST reporting that `public.weddings` was missing from the schema cache. This is a production database/configuration issue and cannot be repaired by a frontend deployment alone: verify that Vercel Production points to the intended Supabase project and that its migrations are applied. Other production workflows remain unverified until exercised against that project.
 
-A Vercel Preview build for PR #1 initially failed during TypeScript validation because `src/app/components/mobile-navigation.tsx` called an undefined `hrefFor` function. The PR now replaces that call with the route's defined `item.href`; check the latest Preview deployment after the new commit. The same build reported an unused `wedding` variable warning in `src/app/invitations/page.tsx`; it was non-fatal and remains a cleanup item.
+A Vercel Preview build for PR #1 initially failed during TypeScript validation because `src/app/components/mobile-navigation.tsx` called an undefined `hrefFor` function. The PR now replaces that call with the route's defined `item.href`; check the latest Preview deployment after the new commit. That build also reported an unused variable in `src/app/invitations/page.tsx` and an Autoprefixer alignment warning; the latest PR head removes the unused variable and changes the CSS alignment to `flex-end`.
 
 ## Hosting target
 
