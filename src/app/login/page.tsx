@@ -18,14 +18,14 @@ export default function LoginPage() {
     setMessage("");
     try {
       const supabase = createSupabaseBrowserClient();
-      const result = mode === "login"
+      const next = new URLSearchParams(window.location.search).get("next") || "/dashboard";\n      const result = mode === "login"
         ? await supabase.auth.signInWithPassword({ email, password })
-        : await supabase.auth.signUp({ email, password, options: { data: { display_name: name }, emailRedirectTo: `${window.location.origin}/auth/callback` } });
+        : await supabase.auth.signUp({ email, password, options: { data: { display_name: name }, emailRedirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(next)}` } });
       if (result.error) throw result.error;
       if (mode === "signup" && !result.data.session) {
         setMessage("Account created. Check your inbox to confirm your email, then sign in.");
       } else {
-        window.location.href = "/";
+        window.location.href = next;
       }
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "Authentication failed. Please try again.");
