@@ -16,7 +16,7 @@ Work is being committed directly to the default `main` branch as requested. No f
 - [ ] Add automated CI checks.
 - [x] Add email/password auth page, confirmation callback, sign-out route, and session refresh middleware.\n- [ ] Add loading/error states and production-ready app shell.
 
-**Current limitation:** dashboard metrics/activity/payment cards are illustrative static data. Auth, wedding creation/listing and vendor creation/listing are wired to Supabase. Expense creation/listing now uses Supabase. Upload UI, invitations, audit events, booking/payment/expense edits and reversals, duplicate warnings, and live dashboard aggregates are still pending. Booking and installment creation/listing now use Supabase. Build and automated tests have not yet been run.
+**Current limitation:** dashboard metrics/activity/payment cards are illustrative static data. Auth, wedding creation/listing and vendor creation/listing are wired to Supabase. Expense creation/listing now uses Supabase. Private upload/download UI now exists. Invitations, audit events, booking/payment/expense edits and reversals, duplicate warnings, and live dashboard aggregates are still pending. Uploads are limited to PDF/JPG/PNG/WebP and 10 MB. Booking and installment creation/listing now use Supabase. Build and automated tests have not yet been run.
 
 ## Phase 1 — Auth and workspace isolation
 
@@ -37,7 +37,7 @@ Exit: multiple users and weddings demonstrate strict isolation; role rules verif
 - [x] Vendor create/list, categories, contacts, wedding scoping.\n- [ ] Vendor edit/archive and search.
 - [x] Booking creation/list details, agreed amount, dates, status.\n- [ ] Booking edit/archive and notes.
 - [ ] Vendor ledger: commitment, paid, due.
-- [ ] Contract upload and private preview/download.
+- [x] Upload PDF/JPG/PNG/WebP attachments against vendors, bookings, payments or expenses with private Storage and short-lived signed downloads.\n- [ ] Contract-specific preview UX and attachment management.
 - [ ] Attachment metadata and ownership validation.
 - [ ] Cross-wedding parent/child consistency constraints.
 
@@ -48,7 +48,7 @@ Exit: create a vendor and booking, upload contract, and show correct commitment.
 - [x] Payment and expense tables in initial migration.
 - [x] Multiple installment payment entries per booking.
 - [x] Payment method, reference, payer, and record creator capture.
-- [ ] Proof upload per payment.
+- [x] Payment proof upload against payment records via private document vault.
 - [x] General expense entry/category and list view.\n- [ ] Receipt upload and expense editing/archive.
 - [ ] Duplicate-payment warning and reversal flow.
 - [x] Basic server-side amount/title validation on booking and payment creation.\n- [ ] Audit events, duplicate-payment warning, and reversal flow.
