@@ -1,12 +1,10 @@
 name: Supabase Database Migrations
 
 on:
-  push:
+  workflow_run:
+    workflows: ["WedLedger CI"]
+    types: [completed]
     branches: [main]
-    paths:
-      - "supabase/migrations/**"
-      - "supabase/config.toml"
-      - ".github/workflows/supabase-migrations.yml"
   workflow_dispatch:
 
 permissions:
@@ -19,11 +17,14 @@ concurrency:
 jobs:
   migrate:
     name: Apply production database migrations
+    if: ${{ github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main') }}
     runs-on: ubuntu-latest
     environment: production
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.sha }}
 
       - name: Check required secrets
         env:
