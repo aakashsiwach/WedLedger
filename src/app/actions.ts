@@ -81,11 +81,15 @@ export async function createPayment(formData: FormData) {
   const method = String(formData.get("method") ?? "upi");
   const reference = String(formData.get("reference") ?? "").trim();
   const notes = String(formData.get("notes") ?? "").trim();
+  const paidBy = String(formData.get("paid_by") ?? "");
   if (!weddingId || !bookingId || !Number.isFinite(amount) || amount <= 0 || amount > 9_000_000_000) throw new Error("Select a booking and enter a valid payment amount.");
   const supabase = await createSupabaseServerClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect("/login");
-  const payerId = paidBy || user.id;\n  const { data: payerMembership } = await supabase.from("wedding_members").select("id").eq("wedding_id",weddingId).eq("user_id",payerId).maybeSingle();\n  if (!payerMembership) throw new Error("The selected payer must be a member of this wedding workspace.");\n  const { error } = await supabase.from("payments").insert({ wedding_id:weddingId,booking_id:bookingId,amount_paise:Math.round(amount*100),paid_at:paidAt,method,reference:reference||null,notes:notes||null,paid_by:payerId,recorded_by:user.id });
+  const payerId = paidBy || user.id;
+  const { data: payerMembership } = await supabase.from("wedding_members").select("id").eq("wedding_id",weddingId).eq("user_id",payerId).maybeSingle();
+  if (!payerMembership) throw new Error("The selected payer must be a member of this wedding workspace.");
+  const { error } = await supabase.from("payments").insert({ wedding_id:weddingId,booking_id:bookingId,amount_paise:Math.round(amount*100),paid_at:paidAt,method,reference:reference||null,notes:notes||null,paid_by:payerId,recorded_by:user.id });
   if (error) throw new Error(error.message);
   revalidatePath("/payments");
   revalidatePath("/bookings");
