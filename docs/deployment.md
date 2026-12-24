@@ -6,6 +6,9 @@ The repository includes email/password auth and recovery, wedding create/edit/ar
 
 ## Hosting target
 
+The app pins Next.js 15.5.31 and React 19.3.1, including the Next.js December 2026 security fixes. Re-check upstream advisories and update the pinned versions before every production release. See the [official Next.js December 2026 security release](https://nextjs.org/blog/december-2026-security-release).
+
+
 - **Vercel:** Next.js web app hosting and Git deployment. Check current plan terms/limits before commercial use.
 - **Supabase:** PostgreSQL, Auth, and private object storage. Review current quotas, backups, inactivity behavior, and file limits before production.
 - **GitHub:** repository and source control.
