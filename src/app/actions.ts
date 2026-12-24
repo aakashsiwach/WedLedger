@@ -254,9 +254,9 @@ export async function updateBooking(formData: FormData) {
   const id=String(formData.get("booking_id")??"");const title=String(formData.get("title")??"").trim();const amount=Number(formData.get("amount")??0);const bookingDate=String(formData.get("booking_date")??"")||null;const dueDate=String(formData.get("due_date")??"")||null;const status=String(formData.get("status")??"booked");
   if(!id||title.length<2||title.length>180||!Number.isFinite(amount)||amount<=0||amount>9_000_000_000||!["draft","booked","completed","cancelled"].includes(status))throw new Error("Enter valid booking details.");
   const supabase=await createSupabaseServerClient();const {data:{user}}=await supabase.auth.getUser();if(!user)redirect("/login");
-  const {data:booking}=await supabase.from("bookings").select("wedding_id").eq("id",id).maybeSingle();if(!booking)throw new Error("Booking not found.");
+  const {data:booking}=await supabase.from("bookings").select("wedding_id,status").eq("id",id).maybeSingle();if(!booking)throw new Error("Booking not found.");if(booking.status!=="booked"&&booking.status!=="completed")throw new Error("Payments can only be recorded against booked or completed agreements.");
   const {data:payments}=await supabase.from("payments").select("amount_paise").eq("booking_id",id).eq("status","posted");const paid=(payments??[]).reduce((s,p)=>s+p.amount_paise,0);if(Math.round(amount*100)<paid)throw new Error("Booking total cannot be lower than posted payments. Reverse or reconcile payments first.");
-  if(status==="cancelled"&&paid>0)throw new Error("Reverse posted payments before cancelling this booking.");
+  if((status==="cancelled"||status==="draft")&&paid>0)throw new Error("Reverse posted payments before cancelling or returning this booking to draft.");
   const {error}=await supabase.from("bookings").update({title,agreed_amount_paise:Math.round(amount*100),booking_date:bookingDate,due_date:dueDate,status}).eq("id",id);
   if(error)throw new Error(error.message);revalidatePath("/bookings");revalidatePath("/dashboard");
 }
