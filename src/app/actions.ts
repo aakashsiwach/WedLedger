@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { randomBytes, createHash } from "node:crypto";
-import { isPaymentMethod, isValidIsoDate } from "@/lib/validation";
+import { isPaymentMethod, isValidEmail, isValidIsoDate } from "@/lib/validation";
 
 export async function createWedding(formData: FormData) {
   const name = String(formData.get("name") ?? "").trim();
@@ -35,7 +35,7 @@ export async function createVendor(formData: FormData) {
   const contactPerson = String(formData.get("contact_person") ?? "").trim();
   const phone = String(formData.get("phone") ?? "").trim();
   const email = String(formData.get("email") ?? "").trim();
-  if (!weddingId || name.length < 2 || name.length > 160 || email && !/^\\S+@\\S+\\.\\S+$/.test(email) || phone.length > 30) throw new Error("Choose a wedding and enter a valid vendor name, email and phone.");
+  if (!weddingId || name.length < 2 || name.length > 160 || email && !isValidEmail(email) || phone.length > 30) throw new Error("Choose a wedding and enter a valid vendor name, email and phone.");
   const supabase = await createSupabaseServerClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect("/login");
