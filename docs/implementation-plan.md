@@ -12,19 +12,19 @@ Work is being committed directly to the default `main` branch as requested. No f
 - [x] Initial versioned PostgreSQL schema and RLS policies for core tables.
 - [x] Private wedding document bucket and member/role-based Storage policies.
 - [ ] Install dependencies locally and confirm npm lockfile.
-- [ ] Run lint, type-check, and production build; fix any issues.
-- [x] Add GitHub Actions CI workflow for install, type-check, lint, and production build (not yet verified by a run).
+- [x] GitHub Actions install, type-check, lint, and production build passed on tested main commit (later changes are being rechecked).
+- [x] Add GitHub Actions CI workflow for install, type-check, lint, and production build.
 - [x] Add email/password auth page, confirmation callback, sign-out route, and session refresh middleware.
-- [ ] Add loading/error states and production-ready app shell.
+- [x] Add global loading/error states and responsive app shell.
 
-**Current limitation:** dashboard metrics/activity/payment cards are illustrative static data. Auth, wedding creation/listing and vendor creation/listing are wired to Supabase. Expense creation/listing now uses Supabase. Private upload/download UI now exists. Invitations, audit events, booking/payment/expense edits and reversals, duplicate warnings, and live dashboard aggregates are still pending. Uploads are limited to PDF/JPG/PNG/WebP and 10 MB. Booking and installment creation/listing now use Supabase. Build and automated tests have not yet been run.
+**Current limitation:** `/preview` is sample data; `/dashboard` is live and reconciles bookings, posted payments, expenses, budget allocation, vendor balances and audit events. Auth/recovery, wedding create/edit/archive, vendor/bookings/payments/expenses CRUD and cancellation/reversal, private uploads/downloads, invitation and role management, activity log, CSV export and PWA foundation are implemented. CI passed install/typecheck/lint/build on a tested commit; newer changes are in another run. Live Supabase/Vercel setup, automated RLS role-matrix and end-to-end security/reconciliation tests remain pending. Storage accepts PDF/JPG/PNG/WebP up to 10 MB.
 
 ## Phase 1 — Auth and workspace isolation
 
 - [x] Supabase Auth email/password sign-in and sign-up.
 - [x] Password reset email and update-password flow.
 - [x] Auth callback/session-aware route protection for wedding/vendor screens.
-- [ ] Profile edit screen.
+- [x] Profile edit screen.
 - [x] Wedding list/create and workspace selection for vendor listing.
 - [x] Wedding edit/archive screens and active workspace list.
 - [ ] App-wide workspace switcher on every route.
@@ -64,24 +64,24 @@ Exit: create a vendor and booking, upload contract, and show correct commitment.
 - [x] Payment method, reference, payer, and record creator capture.
 - [x] Payment proof upload against payment records via private document vault.
 - [x] General expense entry/category, payer attribution and list view.
-- [ ] Receipt upload and expense editing/archive.
+- [x] Receipt attachment and expense edit/cancel/archive flows.
 - [x] Database prevents posted installments exceeding booking total and duplicate transaction references.
-- [ ] User-friendly duplicate-payment warning and reversal workflow.
+- [x] Payment edit/reversal flows and user-friendly duplicate-reference/overpayment errors.
 - [x] Basic server-side amount/title validation on booking and payment creation.
-- [ ] Audit events, duplicate-payment warning, and reversal flow.
+- [x] Database audit events for vendors, bookings, payments, expenses, attachments, weddings, members and invitations.
 
 Exit: three installments have distinct proofs; paid/due reconciles; payer and creator are distinct.
 
 ## Phase 4 — Dashboard, search, export
 
 - [x] Responsive dashboard UI preview (sample data only).
-- [ ] Live wedding dashboard and budget query.
-- [ ] Commitment vs paid vs outstanding labels based on real records.
+- [x] Live wedding dashboard and budget queries.
+- [x] Commitment vs paid vs outstanding labels based on real records.
 - [x] Search vendors by name, bookings by title, payments by reference, and expenses by title.
 - [x] Upcoming booking balances and overdue due-date highlighting.
 - [ ] Category/vendor/payer/date filters and pagination.
-- [ ] Recent activity and CSV export.
-- [ ] Pagination and empty/error states.
+- [x] Recent activity and authenticated CSV export.
+- [x] Basic empty/error/loading states.\n- [ ] Pagination and deeper filters.
 - [ ] Reconciliation tests.
 
 Exit: dashboard matches seeded/live data without double-counting.
@@ -91,8 +91,8 @@ Exit: dashboard matches seeded/live data without double-counting.
 - [x] Web app manifest, service worker registration, and static asset caching (no dynamic/private data cached).
 - [x] Basic global loading skeleton and friendly error boundary.
 - [ ] Responsive and accessibility tests.
-- [ ] Upload limits and quota feedback.
-- [ ] Security review: RLS, signed URLs, validation, secrets.
+- [x] Storage-side 10 MB and MIME upload limits.\n- [ ] Quota feedback and storage cleanup tooling.
+- [x] Baseline security review: RLS, signed URLs, validation, security headers and secret separation.\n- [ ] Independent security audit and full RLS test matrix.
 - [ ] Backup/export and restore runbook.
 - [ ] E2E smoke tests for login, invitation, payment, upload, and denied access.
 
