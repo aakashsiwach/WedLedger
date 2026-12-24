@@ -16,7 +16,7 @@ Work is being committed directly to the default `main` branch as requested. No f
 - [ ] Add automated CI checks.
 - [x] Add email/password auth page, confirmation callback, sign-out route, and session refresh middleware.\n- [ ] Add loading/error states and production-ready app shell.
 
-**Current limitation:** dashboard metrics/activity/payment cards are illustrative static data. Auth, wedding creation/listing and vendor creation/listing are wired to Supabase. Expense CRUD, upload UI, invitations, audit events, payment reversals/duplicate warnings, and live dashboard aggregates are still pending. Booking and installment creation/listing now use Supabase. Build and automated tests have not yet been run.
+**Current limitation:** dashboard metrics/activity/payment cards are illustrative static data. Auth, wedding creation/listing and vendor creation/listing are wired to Supabase. Expense creation/listing now uses Supabase. Upload UI, invitations, audit events, booking/payment/expense edits and reversals, duplicate warnings, and live dashboard aggregates are still pending. Booking and installment creation/listing now use Supabase. Build and automated tests have not yet been run.
 
 ## Phase 1 — Auth and workspace isolation
 
@@ -49,7 +49,7 @@ Exit: create a vendor and booking, upload contract, and show correct commitment.
 - [x] Multiple installment payment entries per booking.
 - [x] Payment method, reference, payer, and record creator capture.
 - [ ] Proof upload per payment.
-- [ ] General expense entry/category and receipt upload.
+- [x] General expense entry/category and list view.\n- [ ] Receipt upload and expense editing/archive.
 - [ ] Duplicate-payment warning and reversal flow.
 - [x] Basic server-side amount/title validation on booking and payment creation.\n- [ ] Audit events, duplicate-payment warning, and reversal flow.
 
