@@ -2,7 +2,7 @@
 
 ## Current state
 
-The repository includes email/password auth and recovery, wedding create/edit/archive, vendor/booking/payment/expense CRUD flows, private document upload and signed downloads, email-bound invitations and role management, audit events, live financial dashboard, CSV export, and PWA static caching. CI run 172 passed unit tests, typecheck, lint and production build on current main code. Later changes are documentation and release-test guidance. No live Supabase project or Vercel deployment has been configured. No live Supabase project or Vercel deployment has been configured.
+The repository implements email/password auth and recovery, wedding create/edit/archive, vendor/booking/payment/expense CRUD flows, private document upload and signed downloads, email-bound invitations and role management, audit events, live financial dashboard, CSV export, and PWA static caching. Production is deployed at https://wed-ledger.vercel.app. Production verification reported 24 Dec 2026: signup succeeds and login succeeds; creating a wedding workspace from `/weddings` fails with the generic route error screen. Other data-management and storage flows are implemented but have not yet been confirmed in production. A successful Vercel build confirms compilation/deployment only, not database readiness or runtime behavior.
 
 ## Hosting target
 
@@ -98,3 +98,28 @@ No deployment has been triggered as part of this implementation.
 - Set upload limits and quota warnings.
 - Consider paid or external object storage as document archives grow.
 - Rotate credentials immediately if exposed.
+
+## Production verification log (24 Dec 2026)
+
+### Confirmed working
+
+- Vercel production deployment is reachable at https://wed-ledger.vercel.app.
+- New user signup succeeds.
+- User login succeeds.
+
+### Known issue
+
+- Opening/using /weddings to create a wedding workspace fails and displays the generic “We couldn’t load this page” error screen.
+- Workspace creation is **not** verified as working. Do not record the dashboard, vendors, bookings, payments, expenses, invitations, or document flows as production-working until each has been exercised successfully.
+
+### Investigation checklist for workspace creation
+
+1. In Vercel Runtime Logs, reproduce the failure and capture the server-action error and timestamp. The generic error boundary hides the underlying exception from the browser.
+2. Confirm the Production environment contains NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY. The current browser/server Supabase clients read the latter variable; NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY alone is not read by this code.
+3. Confirm all 12 SQL migrations in supabase/migrations have been applied to the same Supabase project referenced by the Production URL. In particular, migration 001 creates profiles, weddings, the new-user profile trigger, the owner-membership trigger, and the initial RLS policies; migration 008 grants authenticated table privileges while RLS remains enabled.
+4. Check that the signed-in user's UUID has a corresponding row in public.profiles. The weddings.created_by column references profiles.id; a missing profile row can prevent workspace insertion.
+5. Verify the authenticated role has INSERT permission on public.weddings and that the authenticated users create wedding RLS policy is present and checks created_by = auth.uid().
+6. Verify the on_wedding_created trigger creates the owner's wedding_members row. The /weddings list query is restricted to workspaces where the signed-in user is a member.
+7. After correcting the underlying issue, retry creating a test workspace and confirm it appears in /weddings and opens from the dashboard.
+
+Do not run migrations a second time manually if they are already recorded as applied. Use the Supabase migration history / CLI status to establish what has run first. Never share database passwords, service-role keys, or other secrets in issue reports.
