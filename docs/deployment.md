@@ -25,7 +25,7 @@ Requirements: Node.js 20.9+, npm, and a Supabase project.
 
 Open http://localhost:3000.
 
-Scripts: npm run dev, build, start, lint, typecheck.
+Scripts: npm run dev, build, start, lint, typecheck. GitHub Actions CI is configured to run install, typecheck, lint and production build on main pushes and PRs; no successful run has yet been confirmed.
 
 ## Environment
 
