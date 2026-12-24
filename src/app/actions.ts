@@ -144,3 +144,33 @@ export async function acceptInvitation(formData: FormData) {
   revalidatePath("/weddings");
   redirect("/weddings");
 }
+
+export async function archiveVendor(formData: FormData) {
+  const id=String(formData.get("vendor_id")??"");
+  if(!id)throw new Error("Vendor id is required.");
+  const supabase=await createSupabaseServerClient();
+  const {data:{user}}=await supabase.auth.getUser();if(!user)redirect("/login");
+  const {error}=await supabase.from("vendors").update({status:"archived"}).eq("id",id).eq("status","active");
+  if(error)throw new Error(error.message);revalidatePath("/vendors");revalidatePath("/dashboard");
+}
+
+export async function cancelBooking(formData: FormData) {
+  const id=String(formData.get("booking_id")??"");if(!id)throw new Error("Booking id is required.");
+  const supabase=await createSupabaseServerClient();const {data:{user}}=await supabase.auth.getUser();if(!user)redirect("/login");
+  const {error}=await supabase.from("bookings").update({status:"cancelled"}).eq("id",id).neq("status","cancelled");
+  if(error)throw new Error(error.message);revalidatePath("/bookings");revalidatePath("/dashboard");
+}
+
+export async function reversePayment(formData: FormData) {
+  const id=String(formData.get("payment_id")??"");if(!id)throw new Error("Payment id is required.");
+  const supabase=await createSupabaseServerClient();const {data:{user}}=await supabase.auth.getUser();if(!user)redirect("/login");
+  const {error}=await supabase.from("payments").update({status:"reversed"}).eq("id",id).eq("status","posted");
+  if(error)throw new Error(error.message);revalidatePath("/payments");revalidatePath("/bookings");revalidatePath("/dashboard");
+}
+
+export async function cancelExpense(formData: FormData) {
+  const id=String(formData.get("expense_id")??"");if(!id)throw new Error("Expense id is required.");
+  const supabase=await createSupabaseServerClient();const {data:{user}}=await supabase.auth.getUser();if(!user)redirect("/login");
+  const {error}=await supabase.from("expenses").update({status:"cancelled"}).eq("id",id).neq("status","cancelled");
+  if(error)throw new Error(error.message);revalidatePath("/expenses");revalidatePath("/dashboard");
+}
