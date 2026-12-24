@@ -82,7 +82,9 @@ export async function createPayment(formData: FormData) {
   const reference = String(formData.get("reference") ?? "").trim();
   const notes = String(formData.get("notes") ?? "").trim();
   const paidBy = String(formData.get("paid_by") ?? "");
+  const validDate = (value: string) => /^\\d{4}-\\d{2}-\\d{2}$/.test(value) && !Number.isNaN(Date.parse(value)) && new Date(value).toISOString().slice(0, 10) === value;
   if (!weddingId || !bookingId || !Number.isFinite(amount) || amount <= 0 || amount > 9_000_000_000) throw new Error("Select a booking and enter a valid payment amount.");
+  if (!validDate(paidAt) || !["cash", "upi", "paytm", "bank_transfer", "card", "cheque", "other"].includes(method) || reference.length > 120 || notes.length > 2000) throw new Error("Enter a valid payment date, method, reference and notes.");
   const supabase = await createSupabaseServerClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect("/login");
@@ -108,7 +110,9 @@ export async function createExpense(formData: FormData) {
   const method = String(formData.get("payment_method") ?? "") || null;
   const paidBy = String(formData.get("paid_by") ?? "");
   const notes = String(formData.get("notes") ?? "").trim();
+  const validDate = (value: string) => /^\\d{4}-\\d{2}-\\d{2}$/.test(value) && !Number.isNaN(Date.parse(value)) && new Date(value).toISOString().slice(0, 10) === value;
   if (!weddingId || title.length < 2 || title.length > 180 || !Number.isFinite(amount) || amount < 0 || amount > 9_000_000_000) throw new Error("Enter a valid expense title and amount.");
+  if (!validDate(expenseDate) || method && !["cash", "upi", "paytm", "bank_transfer", "card", "cheque", "other"].includes(method) || category.length > 80 || notes.length > 2000) throw new Error("Enter a valid expense date, payment method, category and notes.");
   const supabase = await createSupabaseServerClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect("/login");
@@ -275,7 +279,8 @@ export async function updatePayment(formData: FormData) {
 
 export async function updateExpense(formData: FormData) {
   const id=String(formData.get("expense_id")??"");const title=String(formData.get("title")??"").trim();const amount=Number(formData.get("amount")??0);const date=String(formData.get("expense_date")??"");const category=String(formData.get("category")??"").trim();const method=String(formData.get("payment_method")??"")||null;const notes=String(formData.get("notes")??"").trim();
-  if(!id||title.length<2||title.length>180||!Number.isFinite(amount)||amount<0||amount>9_000_000_000||!date)throw new Error("Enter valid expense details.");
+  const validDate = (value: string) => /^\\d{4}-\\d{2}-\\d{2}$/.test(value) && !Number.isNaN(Date.parse(value)) && new Date(value).toISOString().slice(0, 10) === value;
+  if(!id||title.length<2||title.length>180||!Number.isFinite(amount)||amount<0||amount>9_000_000_000||!validDate(date)||method&&!["cash","upi","paytm","bank_transfer","card","cheque","other"].includes(method)||category.length>80||notes.length>2000)throw new Error("Enter valid expense details.");
   const supabase=await createSupabaseServerClient();const {data:{user}}=await supabase.auth.getUser();if(!user)redirect("/login");
   const {data:expense}=await supabase.from("expenses").select("wedding_id,status").eq("id",id).maybeSingle();if(!expense)throw new Error("Expense not found.");if(expense.status==="cancelled")throw new Error("Cancelled expenses are read-only.");
   let categoryId:string|null=null;if(category){const {data:existing}=await supabase.from("categories").select("id").eq("wedding_id",expense.wedding_id).eq("name",category).eq("kind","expense").maybeSingle();if(existing)categoryId=existing.id;else{const {data:created,error:categoryError}=await supabase.from("categories").insert({wedding_id:expense.wedding_id,name:category,kind:"expense"}).select("id").single();if(categoryError)throw new Error(categoryError.message);categoryId=created.id;}}
