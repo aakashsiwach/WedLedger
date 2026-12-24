@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { randomBytes, createHash } from "node:crypto";
+import { isPaymentMethod, isValidIsoDate } from "@/lib/validation";
 
 export async function createWedding(formData: FormData) {
   const name = String(formData.get("name") ?? "").trim();
@@ -82,9 +83,9 @@ export async function createPayment(formData: FormData) {
   const reference = String(formData.get("reference") ?? "").trim();
   const notes = String(formData.get("notes") ?? "").trim();
   const paidBy = String(formData.get("paid_by") ?? "");
-  const validDate = (value: string) => /^\\d{4}-\\d{2}-\\d{2}$/.test(value) && !Number.isNaN(Date.parse(value)) && new Date(value).toISOString().slice(0, 10) === value;
+  const validDate = isValidIsoDate;
   if (!weddingId || !bookingId || !Number.isFinite(amount) || amount <= 0 || amount > 9_000_000_000) throw new Error("Select a booking and enter a valid payment amount.");
-  if (!validDate(paidAt) || !["cash", "upi", "paytm", "bank_transfer", "card", "cheque", "other"].includes(method) || reference.length > 120 || notes.length > 2000) throw new Error("Enter a valid payment date, method, reference and notes.");
+  if (!validDate(paidAt) || !isPaymentMethod(method) || reference.length > 120 || notes.length > 2000) throw new Error("Enter a valid payment date, method, reference and notes.");
   const supabase = await createSupabaseServerClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect("/login");
@@ -110,7 +111,7 @@ export async function createExpense(formData: FormData) {
   const method = String(formData.get("payment_method") ?? "") || null;
   const paidBy = String(formData.get("paid_by") ?? "");
   const notes = String(formData.get("notes") ?? "").trim();
-  const validDate = (value: string) => /^\\d{4}-\\d{2}-\\d{2}$/.test(value) && !Number.isNaN(Date.parse(value)) && new Date(value).toISOString().slice(0, 10) === value;
+  const validDate = isValidIsoDate;
   if (!weddingId || title.length < 2 || title.length > 180 || !Number.isFinite(amount) || amount < 0 || amount > 9_000_000_000) throw new Error("Enter a valid expense title and amount.");
   if (!validDate(expenseDate) || method && !["cash", "upi", "paytm", "bank_transfer", "card", "cheque", "other"].includes(method) || category.length > 80 || notes.length > 2000) throw new Error("Enter a valid expense date, payment method, category and notes.");
   const supabase = await createSupabaseServerClient();
@@ -269,7 +270,7 @@ export async function updateBooking(formData: FormData) {
 
 export async function updatePayment(formData: FormData) {
   const id=String(formData.get("payment_id")??"");const amount=Number(formData.get("amount")??0);const paidAt=String(formData.get("paid_at")??"");const method=String(formData.get("method")??"");const reference=String(formData.get("reference")??"").trim();const notes=String(formData.get("notes")??"").trim();const paidBy=String(formData.get("paid_by")??"");
-  if(!id||!Number.isFinite(amount)||amount<=0||amount>9_000_000_000||!paidAt||!["cash","upi","paytm","bank_transfer","card","cheque","other"].includes(method))throw new Error("Enter valid payment details.");
+  if(!id||!Number.isFinite(amount)||amount<=0||amount>9_000_000_000||!paidAt||!isPaymentMethod(method))throw new Error("Enter valid payment details.");
   const supabase=await createSupabaseServerClient();const {data:{user}}=await supabase.auth.getUser();if(!user)redirect("/login");
   const {data:payment}=await supabase.from("payments").select("wedding_id,status").eq("id",id).maybeSingle();if(!payment)throw new Error("Payment not found.");if(payment.status!=="posted")throw new Error("Only posted payments can be edited; reverse records are retained.");
   const payerId=paidBy||user.id;const {data:member}=await supabase.from("wedding_members").select("id").eq("wedding_id",payment.wedding_id).eq("user_id",payerId).maybeSingle();if(!member)throw new Error("Payer must belong to this wedding.");
