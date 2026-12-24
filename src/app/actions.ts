@@ -282,3 +282,14 @@ export async function updateExpense(formData: FormData) {
   const {error}=await supabase.from("expenses").update({title,amount_paise:Math.round(amount*100),expense_date:date,category_id:categoryId,payment_method:method,notes:notes||null}).eq("id",id);
   if(error)throw new Error(error.message);revalidatePath("/expenses");revalidatePath("/dashboard");
 }
+
+export async function deleteAttachment(formData: FormData) {
+  const id=String(formData.get("attachment_id")??"");if(!id)throw new Error("Attachment id is required.");
+  const supabase=await createSupabaseServerClient();const {data:{user}}=await supabase.auth.getUser();if(!user)redirect("/login");
+  const {data:attachment}=await supabase.from("attachments").select("id,wedding_id,storage_path").eq("id",id).maybeSingle();if(!attachment)throw new Error("Attachment not found.");
+  const {data:membership}=await supabase.from("wedding_members").select("role").eq("wedding_id",attachment.wedding_id).eq("user_id",user.id).maybeSingle();
+  if(!membership||!["owner","admin"].includes(membership.role))throw new Error("Only workspace admins can delete stored documents.");
+  const {error:storageError}=await supabase.storage.from("wedding-documents").remove([attachment.storage_path]);if(storageError)throw new Error(storageError.message);
+  const {error}=await supabase.from("attachments").delete().eq("id",id);if(error)throw new Error(error.message);
+  revalidatePath("/documents");revalidatePath("/activity");
+}
