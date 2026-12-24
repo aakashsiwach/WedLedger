@@ -6,16 +6,21 @@ set search_path = public
 as $$
 declare
   booking_total bigint;
+  booking_status text;
   already_paid bigint;
 begin
   if new.status <> 'posted' then
     return new;
   end if;
 
-  select agreed_amount_paise into booking_total
+  select agreed_amount_paise, status into booking_total, booking_status
   from public.bookings
   where id = new.booking_id and wedding_id = new.wedding_id
   for update;
+
+  if booking_status not in ('booked', 'completed') then
+    raise exception 'Payments can only be recorded against booked or completed agreements.';
+  end if;
 
   select coalesce(sum(amount_paise), 0) into already_paid
   from public.payments
