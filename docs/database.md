@@ -1,6 +1,6 @@
 # WedLedger — Database Schema & ER Model
 
-This is the proposed logical MVP schema. Implement it using versioned Supabase SQL migrations; do not rely on manual dashboard-only changes. Finalize constraints and payment modeling during implementation.
+The schema is implemented in versioned Supabase SQL migrations 001–012. Apply them in order; do not rely on manual dashboard-only changes. Migrations include core RLS, private Storage, audit triggers, invitation RPC, same-wedding link integrity, payment reconciliation, member profile visibility, authenticated grants, upload limits, and creator/recorder/uploader/payer attribution enforcement.
 
 ## ER diagram
 
