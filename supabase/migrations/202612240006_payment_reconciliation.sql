@@ -14,7 +14,7 @@ begin
 
   select agreed_amount_paise into booking_total
   from public.bookings
-  where id = new.booking_id and wedding_id = new.wedding_id;
+  where id = new.booking_id and wedding_id = new.wedding_id\n  for update;
 
   select coalesce(sum(amount_paise), 0) into already_paid
   from public.payments
