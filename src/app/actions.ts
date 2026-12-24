@@ -234,3 +234,14 @@ export async function revokeInvitation(formData: FormData) {
   const {error}=await supabase.from("invitations").delete().eq("id",id).is("accepted_at",null);
   if(error)throw new Error(error.message);revalidatePath("/members");revalidatePath("/invitations");
 }
+
+export async function updateVendor(formData: FormData) {
+  const id=String(formData.get("vendor_id")??"");const name=String(formData.get("name")??"").trim();const category=String(formData.get("category")??"").trim();const contact=String(formData.get("contact_person")??"").trim();const phone=String(formData.get("phone")??"").trim();const email=String(formData.get("email")??"").trim();
+  if(!id||name.length<2||name.length>160||email&&!/^\S+@\S+\.\S+$/.test(email)||phone.length>30)throw new Error("Enter valid vendor details.");
+  const supabase=await createSupabaseServerClient();const {data:{user}}=await supabase.auth.getUser();if(!user)redirect("/login");
+  const {data:vendor}=await supabase.from("vendors").select("wedding_id").eq("id",id).maybeSingle();if(!vendor)throw new Error("Vendor not found.");
+  let categoryId:string|null=null;
+  if(category){const {data:existing}=await supabase.from("categories").select("id").eq("wedding_id",vendor.wedding_id).eq("name",category).eq("kind","vendor").maybeSingle();if(existing)categoryId=existing.id;else{const {data:created,error:categoryError}=await supabase.from("categories").insert({wedding_id:vendor.wedding_id,name:category,kind:"vendor"}).select("id").single();if(categoryError)throw new Error(categoryError.message);categoryId=created.id;}}
+  const {error}=await supabase.from("vendors").update({name,category_id:categoryId,contact_person:contact||null,phone:phone||null,email:email||null}).eq("id",id);
+  if(error)throw new Error(error.message);revalidatePath("/vendors");revalidatePath("/dashboard");
+}
