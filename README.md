@@ -10,6 +10,23 @@ WedLedger is a responsive wedding finance and document management app for famili
 
 The dashboard currently uses illustrative sample data. Authentication screens, live CRUD, document uploads, invitations, and real dashboard queries are not yet wired up.
 
+
+## Implemented routes
+
+- `/` — redirects to live dashboard for signed-in users or sign-in for visitors
+- `/login`, `/reset-password`, `/reset-password/update` — account access and recovery
+- `/weddings`, `/weddings/manage` — workspace creation, selection, editing and archive
+- `/dashboard` — live budget, booking commitment, payment, expense, due-balance and activity overview
+- `/vendors`, `/vendors/edit` — vendor directory, search, creation, editing and archive
+- `/bookings`, `/bookings/edit` — booking ledger, creation, editing and cancellation
+- `/payments`, `/payments/edit` — installment history, payer attribution, edit and reversal
+- `/expenses`, `/expenses/edit` — general expense ledger, search, edit and cancellation
+- `/documents` — private attachment upload and listing; `/documents/download` issues short-lived signed links
+- `/invitations`, `/members` — hashed invite links, email-bound acceptance, member roles and revoke/remove actions
+- `/activity` — wedding-scoped audit timeline
+- `/reports/export` — authenticated CSV export
+- `/preview` — sample dashboard for visual preview only
+
 ## Tech stack
 
 - Next.js App Router, React 19, TypeScript
