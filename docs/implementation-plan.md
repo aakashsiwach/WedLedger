@@ -43,10 +43,12 @@ Exit: multiple users and weddings demonstrate strict isolation; role rules verif
 - [x] Vendor and booking tables in initial migration.
 - [x] Vendor create/list, categories, contacts, wedding scoping.
 - [x] Vendor archive (history retained).
-- [ ] Vendor edit and search.
+- [x] Vendor detail editing for name, category and contacts.
+- [ ] Advanced vendor filters and search refinements.
 - [x] Booking creation/list details, agreed amount, dates, status.
 - [x] Booking cancellation with a guard requiring posted payments to be reversed first.
-- [ ] Booking edit and notes.
+- [x] Booking agreement editing with guard against lowering agreed total below posted payments.
+- [ ] Booking notes and change review.
 - [x] Live vendor ledger: commitment, paid, due.
 - [x] Upload PDF/JPG/PNG/WebP attachments against vendors, bookings, payments or expenses with private Storage and short-lived signed downloads.
 - [ ] Contract-specific preview UX and attachment management.
