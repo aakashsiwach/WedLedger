@@ -24,7 +24,7 @@ Work is being committed directly to the default `main` branch as requested. No f
 - [x] Auth callback/session-aware route protection for wedding/vendor screens.\n- [ ] Profile edit screen.
 - [x] Wedding list/create and workspace selection for vendor listing.\n- [ ] Wedding edit/archive and app-wide workspace switcher.
 - [x] Membership/role schema and baseline RLS policies.
-- [ ] Test RLS as owner/admin/member/viewer/non-member.
+- [ ] Test RLS as owner/admin/member/viewer/non-member with integration tests.
 - [x] Invitation creation with hashed one-time token, seven-day expiry, email-bound acceptance RPC, and share-link UI.\n- [ ] Invitation revocation and invitation listing/status.
 - [ ] Audit workspace/member changes.
 - [ ] Confirm owner transfer and membership management edge cases.
@@ -36,10 +36,10 @@ Exit: multiple users and weddings demonstrate strict isolation; role rules verif
 - [x] Vendor and booking tables in initial migration.
 - [x] Vendor create/list, categories, contacts, wedding scoping.\n- [ ] Vendor edit/archive and search.
 - [x] Booking creation/list details, agreed amount, dates, status.\n- [ ] Booking edit/archive and notes.
-- [ ] Vendor ledger: commitment, paid, due.
+- [x] Live vendor ledger: commitment, paid, due.
 - [x] Upload PDF/JPG/PNG/WebP attachments against vendors, bookings, payments or expenses with private Storage and short-lived signed downloads.\n- [ ] Contract-specific preview UX and attachment management.
 - [ ] Attachment metadata and ownership validation.
-- [ ] Cross-wedding parent/child consistency constraints.
+- [x] Database trigger enforces parent/child wedding ownership consistency.
 
 Exit: create a vendor and booking, upload contract, and show correct commitment.
 
