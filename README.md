@@ -30,7 +30,7 @@ The `/preview` route is sample data. This early release has not been connected t
 
 ## Tech stack
 
-- Next.js App Router, React 19, TypeScript
+- Next.js 15.5.31 App Router, React 19.3.1, TypeScript (pinned patched versions)
 - CSS responsive styling (Tailwind/shadcn are planned, not currently installed)
 - Supabase PostgreSQL, Auth, and Storage
 - Supabase SSR/browser client helpers
