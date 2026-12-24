@@ -54,7 +54,7 @@ Available scripts: npm run dev, npm run build, npm run start, npm run lint, npm 
 ## Supabase setup
 
 1. Create a Supabase project.
-2. Apply every SQL migration in `supabase/migrations` in filename order (001–011).
+2. Apply every SQL migration in `supabase/migrations` in filename order (001–012).
 3. Configure Auth site URL and allowed redirect URLs for `/auth/callback` and `/reset-password/update`.
 4. Set `NEXT_PUBLIC_APP_URL` to the deployed origin for invite link generation.
 5. Copy project URL and public anon key to `.env.local`.
