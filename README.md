@@ -49,7 +49,7 @@ Requirements: Node.js 20.9+, npm, and a Supabase project.
 
 Open http://localhost:3000.
 
-Available scripts: npm run dev, npm run build, npm run start, npm run lint, npm run typecheck.
+Available scripts: npm run dev, npm run build, npm run start, npm run lint, npm run typecheck, npm run test.
 
 ## Supabase setup
 
