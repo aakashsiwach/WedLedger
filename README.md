@@ -8,7 +8,7 @@ WedLedger is a responsive wedding finance and document management app for famili
 
 **Active MVP implementation committed directly to main.** Email/password auth and recovery, wedding workspace create/edit/archive, live vendor/booking/payment/expense entry and editing, private document uploads and signed downloads, family invitation/role management, audit timeline, live finance dashboard, CSV export and PWA static caching are implemented.
 
-The `/preview` route is sample data. Vercel production deployment is configured and auto-deploys commits from `main`; the latest application changes are still building. The app has not been connected to a live Supabase project, so real-account end-to-end, multi-role RLS, and storage verification remain release blockers.
+The `/preview` route is sample data. Vercel production deployment is configured and auto-deploys commits from `main`; the latest application changes are still building. If Supabase credentials are absent, `/` and `/dashboard` now route to a setup checklist instead of throwing a generic error. The app has not yet been connected to a live Supabase project, so real-account end-to-end, multi-role RLS, and storage verification remain release blockers.
 
 ## Implemented routes
 
