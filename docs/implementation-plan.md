@@ -84,7 +84,7 @@ Exit: dashboard matches seeded/live data without double-counting.
 
 ## Phase 5 — PWA and hardening
 
-- [ ] Manifest/installability and static asset caching.
+- [x] Web app manifest, service worker registration, and static asset caching (no dynamic/private data cached).
 - [x] Basic global loading skeleton and friendly error boundary.
 - [ ] Responsive and accessibility tests.
 - [ ] Upload limits and quota feedback.
