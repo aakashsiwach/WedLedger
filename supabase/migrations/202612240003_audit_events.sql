@@ -29,7 +29,7 @@ begin
     event_entity,
     jsonb_build_object('source', 'database_trigger')
   );
-  return coalesce(new, old);
+  if tg_op = 'DELETE' then\n    return old;\n  end if;\n  return new;
 end;
 $$;
 
