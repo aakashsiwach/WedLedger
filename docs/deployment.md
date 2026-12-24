@@ -2,7 +2,7 @@
 
 ## Current state
 
-The repository includes email/password auth and recovery, wedding create/edit/archive, vendor/booking/payment/expense CRUD flows, private document upload and signed downloads, email-bound invitations and role management, audit events, live financial dashboard, CSV export, and PWA static caching. CI run 129 passed install, typecheck, lint and production build on current application code; later changes are SQL migrations and documentation. No live Supabase project or Vercel deployment has been configured.
+The repository includes email/password auth and recovery, wedding create/edit/archive, vendor/booking/payment/expense CRUD flows, private document upload and signed downloads, email-bound invitations and role management, audit events, live financial dashboard, CSV export, and PWA static caching. CI run 146 passed unit tests, typecheck, lint and production build on current application code. A newly added test case is awaiting the next CI run. No live Supabase project or Vercel deployment has been configured. No live Supabase project or Vercel deployment has been configured.
 
 ## Hosting target
 
