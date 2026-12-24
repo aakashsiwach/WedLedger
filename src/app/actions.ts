@@ -161,6 +161,10 @@ export async function archiveVendor(formData: FormData) {
 export async function cancelBooking(formData: FormData) {
   const id=String(formData.get("booking_id")??"");if(!id)throw new Error("Booking id is required.");
   const supabase=await createSupabaseServerClient();const {data:{user}}=await supabase.auth.getUser();if(!user)redirect("/login");
+  const {data:booking}=await supabase.from("bookings").select("id,wedding_id").eq("id",id).maybeSingle();
+  if(!booking)throw new Error("Booking not found.");
+  const {count}=await supabase.from("payments").select("id",{count:"exact",head:true}).eq("booking_id",id).eq("status","posted");
+  if(count&&count>0)throw new Error("Reverse posted payments before cancelling this booking.");
   const {error}=await supabase.from("bookings").update({status:"cancelled"}).eq("id",id).neq("status","cancelled");
   if(error)throw new Error(error.message);revalidatePath("/bookings");revalidatePath("/dashboard");
 }
