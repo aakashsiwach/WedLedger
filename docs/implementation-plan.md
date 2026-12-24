@@ -12,12 +12,12 @@ Work is being committed directly to the default `main` branch as requested. No f
 - [x] Initial versioned PostgreSQL schema and RLS policies for core tables.
 - [x] Private wedding document bucket and member/role-based Storage policies.
 - [ ] Install dependencies locally and confirm npm lockfile.
-- [x] GitHub Actions install, type-check, lint, and production build passed on tested main commit (later changes are being rechecked).
+- [x] GitHub Actions install, type-check, lint, and production build passed on current application code; later changes are SQL migrations and documentation.
 - [x] Add GitHub Actions CI workflow for install, type-check, lint, and production build.
 - [x] Add email/password auth page, confirmation callback, sign-out route, and session refresh middleware.
 - [x] Add global loading/error states and responsive app shell.
 
-**Current limitation:** `/preview` is sample data; `/dashboard` is live and reconciles bookings, posted payments, expenses, budget allocation, vendor balances and audit events. Auth/recovery, wedding create/edit/archive, vendor/bookings/payments/expenses CRUD and cancellation/reversal, private uploads/downloads, invitation and role management, activity log, CSV export and PWA foundation are implemented. CI passed install/typecheck/lint/build on a tested commit; newer changes are in another run. Live Supabase/Vercel setup, automated RLS role-matrix and end-to-end security/reconciliation tests remain pending. Storage accepts PDF/JPG/PNG/WebP up to 10 MB.
+**Current limitation:** `/preview` is sample data; `/dashboard` is live and reconciles bookings, posted payments, expenses, budget allocation, vendor balances and audit events. Auth/recovery, wedding create/edit/archive, vendor/bookings/payments/expenses CRUD and cancellation/reversal, private uploads/downloads, invitation and role management, activity log, CSV export and PWA foundation are implemented. CI passed install/typecheck/lint/build on the current application code; subsequent changes are SQL migrations and documentation. Live Supabase/Vercel setup, automated RLS role-matrix and end-to-end security/reconciliation tests remain pending. Storage accepts PDF/JPG/PNG/WebP up to 10 MB.
 
 ## Phase 1 — Auth and workspace isolation
 
