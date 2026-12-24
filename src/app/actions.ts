@@ -256,3 +256,13 @@ export async function updateBooking(formData: FormData) {
   const {error}=await supabase.from("bookings").update({title,agreed_amount_paise:Math.round(amount*100),booking_date:bookingDate,due_date:dueDate,status}).eq("id",id);
   if(error)throw new Error(error.message);revalidatePath("/bookings");revalidatePath("/dashboard");
 }
+
+export async function updatePayment(formData: FormData) {
+  const id=String(formData.get("payment_id")??"");const amount=Number(formData.get("amount")??0);const paidAt=String(formData.get("paid_at")??"");const method=String(formData.get("method")??"");const reference=String(formData.get("reference")??"").trim();const notes=String(formData.get("notes")??"").trim();const paidBy=String(formData.get("paid_by")??"");
+  if(!id||!Number.isFinite(amount)||amount<=0||amount>9_000_000_000||!paidAt||!["cash","upi","paytm","bank_transfer","card","cheque","other"].includes(method))throw new Error("Enter valid payment details.");
+  const supabase=await createSupabaseServerClient();const {data:{user}}=await supabase.auth.getUser();if(!user)redirect("/login");
+  const {data:payment}=await supabase.from("payments").select("wedding_id,status").eq("id",id).maybeSingle();if(!payment)throw new Error("Payment not found.");if(payment.status!=="posted")throw new Error("Only posted payments can be edited; reverse records are retained.");
+  const payerId=paidBy||user.id;const {data:member}=await supabase.from("wedding_members").select("id").eq("wedding_id",payment.wedding_id).eq("user_id",payerId).maybeSingle();if(!member)throw new Error("Payer must belong to this wedding.");
+  const {error}=await supabase.from("payments").update({amount_paise:Math.round(amount*100),paid_at:paidAt,method,reference:reference||null,notes:notes||null,paid_by:payerId}).eq("id",id);
+  if(error)throw new Error(error.message);revalidatePath("/payments");revalidatePath("/dashboard");
+}
