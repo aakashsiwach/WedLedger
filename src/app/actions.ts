@@ -178,3 +178,18 @@ export async function cancelExpense(formData: FormData) {
   const {error}=await supabase.from("expenses").update({status:"cancelled"}).eq("id",id).neq("status","cancelled");
   if(error)throw new Error(error.message);revalidatePath("/expenses");revalidatePath("/dashboard");
 }
+
+export async function updateWedding(formData: FormData) {
+  const id=String(formData.get("wedding_id")??"");const name=String(formData.get("name")??"").trim();const eventDate=String(formData.get("event_date")??"")||null;const budget=String(formData.get("budget")??"").trim();const rupees=budget?Number(budget):null;
+  if(!id||name.length<2||name.length>120||rupees!==null&&(!Number.isFinite(rupees)||rupees<0||rupees>9_000_000_000))throw new Error("Enter a valid wedding name and budget.");
+  const supabase=await createSupabaseServerClient();const {data:{user}}=await supabase.auth.getUser();if(!user)redirect("/login");
+  const {error}=await supabase.from("weddings").update({name,event_date:eventDate,budget_paise:rupees===null?null:Math.round(rupees*100)}).eq("id",id);
+  if(error)throw new Error(error.message);revalidatePath("/weddings");revalidatePath("/dashboard");
+}
+
+export async function archiveWedding(formData: FormData) {
+  const id=String(formData.get("wedding_id")??"");if(!id)throw new Error("Wedding id is required.");
+  const supabase=await createSupabaseServerClient();const {data:{user}}=await supabase.auth.getUser();if(!user)redirect("/login");
+  const {error}=await supabase.from("weddings").update({status:"archived"}).eq("id",id).eq("status","active");
+  if(error)throw new Error(error.message);revalidatePath("/weddings");revalidatePath("/dashboard");
+}
