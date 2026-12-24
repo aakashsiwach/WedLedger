@@ -50,7 +50,7 @@ Exit: create a vendor and booking, upload contract, and show correct commitment.
 - [x] Payment method, reference, payer, and record creator capture.
 - [x] Payment proof upload against payment records via private document vault.
 - [x] General expense entry/category and list view.\n- [ ] Receipt upload and expense editing/archive.
-- [ ] Duplicate-payment warning and reversal flow.
+- [x] Database prevents posted installments exceeding booking total and duplicate transaction references.\n- [ ] User-friendly duplicate-payment warning and reversal workflow.
 - [x] Basic server-side amount/title validation on booking and payment creation.\n- [ ] Audit events, duplicate-payment warning, and reversal flow.
 
 Exit: three installments have distinct proofs; paid/due reconciles; payer and creator are distinct.
@@ -70,7 +70,7 @@ Exit: dashboard matches seeded/live data without double-counting.
 ## Phase 5 — PWA and hardening
 
 - [ ] Manifest/installability and static asset caching.
-- [ ] Responsive and accessibility tests.
+- [x] Basic global loading skeleton and friendly error boundary.\n- [ ] Responsive and accessibility tests.
 - [ ] Upload limits and quota feedback.
 - [ ] Security review: RLS, signed URLs, validation, secrets.
 - [ ] Backup/export and restore runbook.
