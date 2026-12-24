@@ -23,7 +23,7 @@ The dashboard currently uses illustrative sample data. Authentication screens, l
 - `/expenses`, `/expenses/edit` — general expense ledger, search, edit and cancellation
 - `/documents` — private attachment upload and listing; `/documents/download` issues short-lived signed links
 - `/invitations`, `/members` — hashed invite links, email-bound acceptance, member roles and revoke/remove actions
-- `/activity` — wedding-scoped audit timeline
+- `/activity` — wedding-scoped audit timeline\n- `/profile` — personal display name and contact settings
 - `/reports/export` — authenticated CSV export
 - `/preview` — sample dashboard for visual preview only
 
