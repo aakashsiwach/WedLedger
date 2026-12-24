@@ -6,10 +6,9 @@ WedLedger is a responsive wedding finance and document management app for famili
 
 ## Current implementation status
 
-**Initial app foundation committed to main.** The current app includes a responsive dashboard preview, Next.js/React/TypeScript project configuration, Supabase browser/server client helpers, an environment template, and an initial PostgreSQL schema with wedding membership and RLS policies.
+**Active MVP implementation committed directly to main.** Email/password auth and recovery, wedding workspace create/edit/archive, live vendor/booking/payment/expense entry and editing, private document uploads and signed downloads, family invitation/role management, audit timeline, live finance dashboard, CSV export and PWA static caching are implemented.
 
-The dashboard currently uses illustrative sample data. Authentication screens, live CRUD, document uploads, invitations, and real dashboard queries are not yet wired up.
-
+The `/preview` route is sample data. This early release has not been connected to a live Supabase project or deployed to Vercel; automated end-to-end RLS/security testing remains pending.
 
 ## Implemented routes
 
@@ -23,7 +22,8 @@ The dashboard currently uses illustrative sample data. Authentication screens, l
 - `/expenses`, `/expenses/edit` — general expense ledger, search, edit and cancellation
 - `/documents` — private attachment upload and listing; `/documents/download` issues short-lived signed links
 - `/invitations`, `/members` — hashed invite links, email-bound acceptance, member roles and revoke/remove actions
-- `/activity` — wedding-scoped audit timeline\n- `/profile` — personal display name and contact settings
+- `/activity` — wedding-scoped audit timeline
+- `/profile` — personal display name and contact settings\n- `/profile` — personal display name and contact settings
 - `/reports/export` — authenticated CSV export
 - `/preview` — sample dashboard for visual preview only
 
@@ -54,10 +54,10 @@ Available scripts: npm run dev, npm run build, npm run start, npm run lint, npm 
 ## Supabase setup
 
 1. Create a Supabase project.
-2. Run SQL migration(s) in supabase/migrations in order.
-3. Configure Auth site URL and allowed redirect URLs.
-4. Run all migrations in order. Migration 002 creates the private `wedding-documents` bucket and member/role-based Storage policies; migration 003 adds database audit triggers; migration 004 adds secure invitation acceptance; migration 005 enforces wedding-scoped parent/child links; migration 006 prevents overpayments and duplicate transaction references; migration 007 exposes only fellow wedding-member profile names; migration 008 grants authenticated database access with RLS still enforcing workspace roles; migrations 009 and 010 add workspace audit events and server-side Storage upload limits; migration 011 records invitation lifecycle events without logging token hashes.
-5. Copy project URL and public anon key to .env.local.
+2. Apply every SQL migration in `supabase/migrations` in filename order (001–011).
+3. Configure Auth site URL and allowed redirect URLs for `/auth/callback` and `/reset-password/update`.
+4. Set `NEXT_PUBLIC_APP_URL` to the deployed origin for invite link generation.
+5. Copy project URL and public anon key to `.env.local`.
 6. Do not expose the service-role key in browser code or commit secrets.
 
 ## Implemented MVP and roadmap
