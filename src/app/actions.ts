@@ -86,6 +86,8 @@ export async function createPayment(formData: FormData) {
   const supabase = await createSupabaseServerClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect("/login");
+  const { data: booking } = await supabase.from("bookings").select("status").eq("id",bookingId).eq("wedding_id",weddingId).maybeSingle();
+  if (!booking || (booking.status !== "booked" && booking.status !== "completed")) throw new Error("Payments can only be recorded against booked or completed agreements.");
   const payerId = paidBy || user.id;
   const { data: payerMembership } = await supabase.from("wedding_members").select("id").eq("wedding_id",weddingId).eq("user_id",payerId).maybeSingle();
   if (!payerMembership) throw new Error("The selected payer must be a member of this wedding workspace.");
