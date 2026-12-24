@@ -18,7 +18,8 @@ export default function LoginPage() {
     setMessage("");
     try {
       const supabase = createSupabaseBrowserClient();
-      const next = new URLSearchParams(window.location.search).get("next") || "/dashboard";
+      const requestedNext = new URLSearchParams(window.location.search).get("next") || "/dashboard";
+      const next = requestedNext.startsWith("/") && !requestedNext.startsWith("//") ? requestedNext : "/dashboard";
       const result = mode === "login"
         ? await supabase.auth.signInWithPassword({ email, password })
         : await supabase.auth.signUp({ email, password, options: { data: { display_name: name }, emailRedirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(next)}` } });
