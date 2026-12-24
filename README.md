@@ -6,9 +6,9 @@ WedLedger is a responsive wedding finance and document management app for famili
 
 ## Current implementation status
 
-**Active MVP implementation committed directly to main.** Email/password auth and recovery, wedding workspace create/edit/archive, live vendor/booking/payment/expense entry and editing, private document uploads and signed downloads, family invitation/role management, audit timeline, live finance dashboard, CSV export and PWA static caching are implemented.
+**Active MVP implementation committed to main.** Email/password auth and recovery, wedding workspace create/edit/archive, live vendor/booking/payment/expense entry and editing, private document uploads and signed downloads, family invitation/role management, audit timeline, live finance dashboard, CSV export and PWA static caching are implemented.
 
-The `/preview` route is sample data. Production is deployed at https://wed-ledger.vercel.app. Production smoke-test status (reported 24 Dec 2026): user signup and login both succeed. Creating a wedding workspace from `/weddings` currently fails and is under investigation. Vendor, booking, payment, expense, invitation, document upload/download, multi-role RLS, and storage flows have not yet been confirmed in production; do not treat implemented code as production-verified.
+The `/preview` route is sample data. Production is deployed at https://wed-ledger.vercel.app. Production smoke-test status (reported 24 Dec 2026): user signup and login succeed. Creating a wedding workspace from `/weddings` previously failed because the production Supabase PostgREST schema did not expose `public.weddings`; production database migration state and Vercel project configuration still require verification. Do not treat other data-management or storage flows as production-verified until exercised against the production project.
 
 ## Implemented routes
 
@@ -29,7 +29,7 @@ The `/preview` route is sample data. Production is deployed at https://wed-ledge
 
 ## Tech stack
 
-- Next.js 15.5.31 App Router, React 19.3.1, TypeScript (pinned patched versions)
+- Next.js 15.5.31 App Router, React 19.3.1, TypeScript
 - CSS responsive styling (Tailwind/shadcn are planned, not currently installed)
 - Supabase PostgreSQL, Auth, and Storage
 - Supabase SSR/browser client helpers
@@ -49,17 +49,21 @@ Requirements: Node.js 20.9+, npm, and a Supabase project.
 
 Open http://localhost:3000.
 
-Available scripts: npm run dev, npm run build, npm run start, npm run lint, npm run typecheck, npm run test.
+Available scripts: `npm run dev`, `npm run build`, `npm run start`, `npm run lint`, `npm run typecheck`, `npm run test`.
 
 ## Supabase setup
 
 1. Create a Supabase project.
-2. Apply every SQL migration in `supabase/migrations` in filename order (001–012).
-3. For local development, run `supabase start` then `supabase db reset` to apply migrations from the local config.
+2. Apply every SQL migration in `supabase/migrations` in filename order (001–020).
+3. For local development, run `supabase start` then `supabase db reset` to apply migrations from the local config. Never use `db reset` against production.
 4. Configure Auth site URL and allowed redirect URLs for `/auth/callback` and `/reset-password/update` on hosted Supabase.
-4. Set `NEXT_PUBLIC_APP_URL` to the deployed origin for invite link generation.
-5. Copy project URL and public anon key to `.env.local`.
-6. Do not expose the service-role key in browser code or commit secrets.
+5. Set `NEXT_PUBLIC_APP_URL` to the deployed origin for invite link generation.
+6. Copy project URL and public anon/publishable key to `.env.local`.
+7. Do not expose the service-role key in browser code or commit secrets.
+
+### Optional platform administrator
+
+Migration 019 introduced read-only cross-workspace visibility for a platform administrator. Migration 020 changes the check from a hard-coded email to the trusted JWT `app_metadata.platform_admin` claim. To grant this access, set `{"platform_admin":true}` in that user's Supabase Auth **app_metadata** using trusted administrator tooling. Do not put the claim in `user_metadata`, accept it from a client, or expose the service-role key. The claim grants read-only access only; it does not grant cross-workspace writes.
 
 ## Implemented MVP and roadmap
 
