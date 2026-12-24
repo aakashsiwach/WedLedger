@@ -116,3 +116,32 @@ export async function createExpense(formData: FormData) {
   if (error) throw new Error(error.message);
   revalidatePath("/expenses");
 }
+
+import { randomBytes, createHash } from "node:crypto";
+
+export async function createInvitation(formData: FormData) {
+  const weddingId = String(formData.get("wedding_id") ?? "");
+  const email = String(formData.get("email") ?? "").trim().toLowerCase();
+  const role = String(formData.get("role") ?? "member");
+  if (!weddingId || !/^\S+@\S+\.\S+$/.test(email) || !["admin","member","viewer"].includes(role)) throw new Error("Enter a valid email and invitation role.");
+  const supabase = await createSupabaseServerClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) redirect("/login");
+  const token = randomBytes(32).toString("hex");
+  const tokenHash = createHash("sha256").update(token).digest("hex");
+  const { error } = await supabase.from("invitations").insert({wedding_id:weddingId,email,role,token_hash:tokenHash,expires_at:new Date(Date.now()+7*24*60*60*1000).toISOString(),created_by:user.id});
+  if (error) throw new Error(error.message);
+  redirect("/invitations?token="+token+"&wedding="+weddingId);
+}
+
+export async function acceptInvitation(formData: FormData) {
+  const token = String(formData.get("token") ?? "");
+  if (!/^[a-f0-9]{64}$/.test(token)) throw new Error("Invalid invitation token.");
+  const supabase = await createSupabaseServerClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) redirect("/login");
+  const { data,error } = await supabase.rpc("accept_wedding_invitation",{invite_token:token});
+  if (error) throw new Error(error.message);
+  revalidatePath("/weddings");
+  redirect("/weddings");
+}
