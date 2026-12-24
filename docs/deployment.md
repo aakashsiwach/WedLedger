@@ -112,6 +112,33 @@ No deployment has been triggered as part of this implementation.
 - Opening/using /weddings to create a wedding workspace fails and displays the generic “We couldn’t load this page” error screen.
 - Workspace creation is **not** verified as working. Do not record the dashboard, vendors, bookings, payments, expenses, invitations, or document flows as production-working until each has been exercised successfully.
 
+### Confirmed root cause from Vercel Runtime Logs (24 Dec 2026)
+
+The `/weddings` runtime error is `Could not find the table 'public.weddings' in the schema cache`. This confirms the Supabase project currently queried by the deployed app does not expose the expected `public.weddings` table to PostgREST. The most likely cause is that the repository migrations have not been applied to that exact Supabase project, or Vercel is pointing at a different project than the one initialized.
+
+#### Apply the repository migrations
+
+Run these commands from the WedLedger repository root. Use the project reference that matches the Supabase URL configured in Vercel Production:
+
+```bash
+npx supabase login
+npx supabase link --project-ref YOUR_PROJECT_REF
+npx supabase migration list --linked
+npx supabase db push
+npx supabase migration list --linked
+```
+
+`db push` applies pending migrations from `supabase/migrations` in order. Confirm the migration list shows all expected migrations (001–012) as applied. Do not use `db reset` against production; it can drop and recreate database objects/data.
+
+Afterward, retry `/weddings`. If the table exists in the database but PostgREST still reports a stale schema cache, run this once in the Supabase SQL Editor:
+
+```sql
+NOTIFY pgrst, 'reload schema';
+```
+
+Then retry workspace creation. Keep RLS enabled; do not work around this by disabling policies.
+
+
 ### Investigation checklist for workspace creation
 
 1. In Vercel Runtime Logs, reproduce the failure and capture the server-action error and timestamp. The generic error boundary hides the underlying exception from the browser.
