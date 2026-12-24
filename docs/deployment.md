@@ -31,6 +31,7 @@ Scripts: npm run dev, build, start, lint, typecheck. GitHub Actions CI is config
 
     NEXT_PUBLIC_SUPABASE_URL=https://YOUR_PROJECT.supabase.co
     NEXT_PUBLIC_SUPABASE_ANON_KEY=YOUR_PUBLIC_ANON_OR_PUBLISHABLE_KEY
+NEXT_PUBLIC_APP_URL=https://YOUR_VERCEL_OR_CUSTOM_DOMAIN
 
 Optional server-only secret (not currently required by the app):
 
@@ -43,7 +44,7 @@ Never prefix service-role credentials with NEXT_PUBLIC_, expose them in client c
 1. Create a Supabase project.
 2. Apply SQL migrations in supabase/migrations in chronological order.
 3. Review the RLS policies against the expected role matrix.
-4. Configure Auth providers, site URL, and redirect allowlist.
+4. Configure Auth providers, site URL, and redirect allowlist; include `/auth/callback` and `/reset-password/update` routes. Set `NEXT_PUBLIC_APP_URL` to the deployed origin for invite link generation.
 5. Migration 202612240002 creates the private wedding-documents bucket and initial path-based Storage policies.
 6. Review and test Storage policies; object paths must start with the wedding UUID.
 7. Configure file-size and MIME restrictions in Supabase.
