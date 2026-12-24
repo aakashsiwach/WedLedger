@@ -3,36 +3,38 @@
 Wedding workspaces can contain contracts, personal contact information, payment screenshots, and financial details. Treat them as private.
 
 ## Identity and authorization
-- [ ] Authentication required for private routes and APIs.
-- [ ] Wedding membership checked on every read/write.
-- [ ] RLS enabled and tested on every wedding-owned table.
-- [ ] Roles enforced server-side/database-side, not only by hiding UI controls.
-- [ ] Owner/admin actions validated server-side.
-- [ ] Invitation tokens random, hashed at rest, expiring, and revocable.
+- [x] Authenticated Supabase session required on app data routes; server actions and download/export endpoints re-check the user.
+- [x] Wedding membership enforced through RLS for workspace tables and path-scoped Storage policies.
+- [x] RLS enabled on core workspace tables.
+- [ ] Automated RLS role matrix tests.
+- [x] Roles enforced database-side through RLS; UI controls are supplemental.
+- [x] Owner/admin operations use role-protected database policies and server actions.
+- [x] Invitation tokens are random, SHA-256 hashed at rest, email-bound, seven-day expiry and revocable.
 - [ ] Do not trust client-supplied wedding/user/role IDs without authorization.
 
 ## Files
-- [ ] Storage bucket private by default.
-- [ ] Storage policies validate membership and wedding scope.
-- [ ] Signed URLs short-lived if used.
-- [ ] Validate size, MIME type, and extension; browser MIME is not trusted alone.
+- [x] Storage bucket private by default.
+- [x] Storage policies validate member role and wedding UUID path.
+- [x] Downloads use 60-second signed URLs.
+- [x] Storage enforces 10 MB and PDF/JPG/PNG/WebP MIME restrictions; client checks are supplemental.
 - [ ] Sanitize filenames and avoid exposing storage paths as public identifiers.
 - [ ] Consider malware scanning before production at scale.
 - [ ] Clean orphan uploads through a controlled process.
 
 ## Financial records
-- [ ] Amounts stored as integer paise.
-- [ ] Posted payments not silently deleted.
-- [ ] Reversals/refunds have clear status and audit trail.
-- [ ] Server/database computes balances.
-- [ ] Duplicate payment warning and reconciliation tests.
+- [x] Amounts stored as integer paise.
+- [x] Posted payments use reversal status; no delete UI.
+- [x] Payment reversals have status and database audit events.
+- [x] Dashboard computes totals from database records; triggers prevent overpayments and duplicate non-empty references.
+- [x] Duplicate reference and overpayment errors are surfaced by payment actions.
+- [ ] Automated reconciliation and RLS tests.
 - [ ] Audit important changes without logging secrets or unnecessary sensitive content.
 
 ## Application and deployment
 - [ ] Service-role key never in client code, public env vars, Git, or logs.
-- [ ] Validate and normalize server inputs.
-- [ ] HTTPS in deployment.
-- [ ] Dependencies updated; lint/type-check/tests in CI.
+- [x] Server actions validate key fields and amounts; DB constraints/triggers enforce financial and wedding-link integrity.
+- [x] PWA service worker only registers on HTTPS; deployment must use HTTPS.
+- [x] GitHub Actions runs install, typecheck, lint and production build; latest verification should be checked on current main SHA.
 - [ ] Auth redirect URLs restricted.
 - [ ] Avoid logging full screenshots, access tokens, or personal documents.
 - [ ] Review provider privacy, retention, and backup settings.
