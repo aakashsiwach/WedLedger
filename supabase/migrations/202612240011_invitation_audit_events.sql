@@ -19,11 +19,13 @@ begin
   else
     event_wedding := new.wedding_id;
     event_entity := new.id;
-    event_action := case
-      when tg_op = 'INSERT' then 'invitation_create'
-      when old.accepted_at is null and new.accepted_at is not null then 'invitation_accept'
-      else 'invitation_update'
-    end;
+    if tg_op = 'INSERT' then
+      event_action := 'invitation_create';
+    elsif old.accepted_at is null and new.accepted_at is not null then
+      event_action := 'invitation_accept';
+    else
+      event_action := 'invitation_update';
+    end if;
     event_metadata := jsonb_build_object('email', new.email, 'role', new.role, 'expires_at', new.expires_at);
   end if;
   insert into public.audit_logs (wedding_id, actor_id, action, entity_type, entity_id, metadata)
