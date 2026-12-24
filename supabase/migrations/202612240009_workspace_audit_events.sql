@@ -45,7 +45,7 @@ end;
 $$;
 
 create trigger audit_wedding_workspace_changes
-after insert or update or delete on public.weddings
+after insert or update on public.weddings
 for each row execute function public.capture_workspace_audit_event();
 
 create trigger audit_wedding_member_changes
