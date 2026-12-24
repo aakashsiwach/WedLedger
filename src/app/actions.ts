@@ -55,3 +55,37 @@ export async function createVendor(formData: FormData) {
   if (error) throw new Error(error.message);
   revalidatePath("/vendors");
 }
+
+export async function createBooking(formData: FormData) {
+  const weddingId = String(formData.get("wedding_id") ?? "");
+  const vendorId = String(formData.get("vendor_id") ?? "");
+  const title = String(formData.get("title") ?? "").trim();
+  const amount = Number(formData.get("amount") ?? 0);
+  const bookingDate = String(formData.get("booking_date") ?? "") || null;
+  const dueDate = String(formData.get("due_date") ?? "") || null;
+  if (!weddingId || !vendorId || title.length < 2 || !Number.isFinite(amount) || amount <= 0 || amount > 9_000_000_000) throw new Error("Please provide a vendor, booking title and valid amount.");
+  const supabase = await createSupabaseServerClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) redirect("/login");
+  const { error } = await supabase.from("bookings").insert({ wedding_id:weddingId,vendor_id:vendorId,title,agreed_amount_paise:Math.round(amount*100),booking_date:bookingDate,due_date:dueDate,created_by:user.id });
+  if (error) throw new Error(error.message);
+  revalidatePath("/bookings");
+}
+
+export async function createPayment(formData: FormData) {
+  const weddingId = String(formData.get("wedding_id") ?? "");
+  const bookingId = String(formData.get("booking_id") ?? "");
+  const amount = Number(formData.get("amount") ?? 0);
+  const paidAt = String(formData.get("paid_at") ?? "") || new Date().toISOString().slice(0,10);
+  const method = String(formData.get("method") ?? "upi");
+  const reference = String(formData.get("reference") ?? "").trim();
+  const notes = String(formData.get("notes") ?? "").trim();
+  if (!weddingId || !bookingId || !Number.isFinite(amount) || amount <= 0 || amount > 9_000_000_000) throw new Error("Select a booking and enter a valid payment amount.");
+  const supabase = await createSupabaseServerClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) redirect("/login");
+  const { error } = await supabase.from("payments").insert({ wedding_id:weddingId,booking_id:bookingId,amount_paise:Math.round(amount*100),paid_at:paidAt,method,reference:reference||null,notes:notes||null,paid_by:user.id,recorded_by:user.id });
+  if (error) throw new Error(error.message);
+  revalidatePath("/payments");
+  revalidatePath("/bookings");
+}
