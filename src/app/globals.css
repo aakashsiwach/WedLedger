@@ -25,3 +25,4 @@
 
 .inline-role-form{display:flex;align-items:center;gap:7px}.inline-role-form select{height:34px;border:1px solid #e8e1ee;border-radius:8px;padding:0 8px;background:#fff;font-size:10px;color:#665b75}.archive-button{font-size:10px;padding:7px 10px;color:#a36a66;border-color:#f0e3e1}.manage-weddings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.manage-weddings .create-wedding{margin:0}.manage-weddings .text-button{display:inline-block;margin-top:14px}
 @media(max-width:760px){.inline-role-form{flex-wrap:wrap}.manage-weddings{grid-template-columns:1fr}}
+.workspace-filter input{height:40px;min-width:220px;background:#fff;border:1px solid #e8e1ee;border-radius:9px;padding:0 10px;color:#554b62;font:inherit;font-size:12px}
