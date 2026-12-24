@@ -2,7 +2,7 @@
 
 ## Current state
 
-The repository now has a Next.js app foundation, package scripts, Supabase client helpers, .env.example, and an initial SQL migration. **It has not yet been built locally or deployed to Vercel in this implementation session.** The dashboard uses demo data. Storage bucket setup, auth UI, live CRUD, and storage policies remain pending.
+The repository now has a Next.js app foundation, package scripts, Supabase client helpers, .env.example, and initial SQL migrations. **It has not yet been built locally or deployed to Vercel in this implementation session.** The dashboard uses demo data. Migrations create core tables, baseline RLS, a private wedding-documents bucket, and member/role-based Storage policies. Auth UI, live CRUD, and file upload flows remain pending.
 
 ## Hosting target
 
@@ -25,12 +25,7 @@ Requirements: Node.js 20.9+, npm, and a Supabase project.
 
 Open http://localhost:3000.
 
-Scripts:
-- npm run dev
-- npm run build
-- npm run start
-- npm run lint
-- npm run typecheck
+Scripts: npm run dev, build, start, lint, typecheck.
 
 ## Environment
 
@@ -49,9 +44,9 @@ Never prefix service-role credentials with NEXT_PUBLIC_, expose them in client c
 2. Apply SQL migrations in supabase/migrations in chronological order.
 3. Review the RLS policies against the expected role matrix.
 4. Configure Auth providers, site URL, and redirect allowlist.
-5. Create a private Storage bucket named wedding-documents.
-6. Add Storage access policies before uploading private user files; these are still pending in this codebase.
-7. Configure file-size and MIME restrictions.
+5. Migration 202612240002 creates the private wedding-documents bucket and initial path-based Storage policies.
+6. Review and test Storage policies; object paths must start with the wedding UUID.
+7. Configure file-size and MIME restrictions in Supabase.
 8. Test multiple accounts and wedding workspaces.
 
 ## Vercel deployment
@@ -64,7 +59,7 @@ Never prefix service-role credentials with NEXT_PUBLIC_, expose them in client c
 6. Deploy Production after smoke tests.
 7. Configure custom domain and Supabase Auth redirects if needed.
 
-No deployment has been triggered as part of this repository implementation.
+No deployment has been triggered as part of this implementation.
 
 ## Release smoke tests
 
