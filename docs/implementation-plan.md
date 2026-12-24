@@ -31,9 +31,10 @@ Work is being committed directly to the default `main` branch as requested. No f
 - [x] Membership/role schema and baseline RLS policies.
 - [ ] Test RLS as owner/admin/member/viewer/non-member with integration tests.
 - [x] Invitation creation with hashed one-time token, seven-day expiry, email-bound acceptance RPC, and share-link UI.
-- [ ] Invitation revocation and invitation listing/status.
+- [x] Invitation revocation and invitation status list.
 - [ ] Audit workspace/member changes.
-- [ ] Confirm owner transfer and membership management edge cases.
+- [x] Member role update/removal UI with owner protection.
+- [ ] Confirm owner transfer and last-admin edge cases.
 
 Exit: multiple users and weddings demonstrate strict isolation; role rules verified.
 
