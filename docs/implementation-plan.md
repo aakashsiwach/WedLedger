@@ -53,7 +53,7 @@ Exit: multiple users and weddings demonstrate strict isolation; role rules verif
 - [x] Upload PDF/JPG/PNG/WebP attachments against vendors, bookings, payments or expenses with private Storage and short-lived signed downloads.
 - [x] Admin-only attachment deletion and storage cleanup.
 - [ ] Contract-specific preview UX and attachment management.
-- [ ] Attachment metadata and ownership validation.
+- [x] Attachment metadata, exact-one-target constraint, same-wedding link and uploader attribution validation.
 - [x] Database trigger enforces parent/child wedding ownership consistency.
 
 Exit: create a vendor and booking, upload contract, and show correct commitment.
