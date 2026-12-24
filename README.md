@@ -56,7 +56,7 @@ Available scripts: npm run dev, npm run build, npm run start, npm run lint, npm 
 1. Create a Supabase project.
 2. Run SQL migration(s) in supabase/migrations in order.
 3. Configure Auth site URL and allowed redirect URLs.
-4. Run all migrations in order. Migration 002 creates the private `wedding-documents` bucket and member/role-based Storage policies; migration 003 adds database audit triggers; migration 004 adds secure invitation acceptance; migration 005 enforces wedding-scoped parent/child links; migration 006 prevents overpayments and duplicate transaction references; migration 007 exposes only fellow wedding-member profile names; migration 008 grants authenticated database access with RLS still enforcing workspace roles; migrations 009 and 010 add workspace audit events and server-side Storage upload limits.
+4. Run all migrations in order. Migration 002 creates the private `wedding-documents` bucket and member/role-based Storage policies; migration 003 adds database audit triggers; migration 004 adds secure invitation acceptance; migration 005 enforces wedding-scoped parent/child links; migration 006 prevents overpayments and duplicate transaction references; migration 007 exposes only fellow wedding-member profile names; migration 008 grants authenticated database access with RLS still enforcing workspace roles; migrations 009 and 010 add workspace audit events and server-side Storage upload limits; migration 011 records invitation lifecycle events without logging token hashes.
 5. Copy project URL and public anon key to .env.local.
 6. Do not expose the service-role key in browser code or commit secrets.
 
