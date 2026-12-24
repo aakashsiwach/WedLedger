@@ -63,7 +63,7 @@ Exit: create a vendor and booking, upload contract, and show correct commitment.
 - [x] Multiple installment payment entries per booking.
 - [x] Payment method, reference, payer, and record creator capture.
 - [x] Payment proof upload against payment records via private document vault.
-- [x] General expense entry/category and list view.
+- [x] General expense entry/category, payer attribution and list view.
 - [ ] Receipt upload and expense editing/archive.
 - [x] Database prevents posted installments exceeding booking total and duplicate transaction references.
 - [ ] User-friendly duplicate-payment warning and reversal workflow.
