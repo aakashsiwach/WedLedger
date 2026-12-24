@@ -16,7 +16,7 @@ Work is being committed directly to the default `main` branch as requested. No f
 - [ ] Add automated CI checks.
 - [x] Add email/password auth page, confirmation callback, sign-out route, and session refresh middleware.\n- [ ] Add loading/error states and production-ready app shell.
 
-**Current limitation:** dashboard metrics/activity/payment cards are illustrative static data. Auth, wedding creation/listing and vendor creation/listing are wired to Supabase. Booking/payment/expense CRUD, upload UI, invitations, and live dashboard aggregates are still pending. Build and automated tests have not yet been run.
+**Current limitation:** dashboard metrics/activity/payment cards are illustrative static data. Auth, wedding creation/listing and vendor creation/listing are wired to Supabase. Expense CRUD, upload UI, invitations, audit events, payment reversals/duplicate warnings, and live dashboard aggregates are still pending. Booking and installment creation/listing now use Supabase. Build and automated tests have not yet been run.
 
 ## Phase 1 — Auth and workspace isolation
 
@@ -35,7 +35,7 @@ Exit: multiple users and weddings demonstrate strict isolation; role rules verif
 
 - [x] Vendor and booking tables in initial migration.
 - [x] Vendor create/list, categories, contacts, wedding scoping.\n- [ ] Vendor edit/archive and search.
-- [ ] Booking forms/details, agreed amount, dates, status, notes.
+- [x] Booking creation/list details, agreed amount, dates, status.\n- [ ] Booking edit/archive and notes.
 - [ ] Vendor ledger: commitment, paid, due.
 - [ ] Contract upload and private preview/download.
 - [ ] Attachment metadata and ownership validation.
@@ -46,12 +46,12 @@ Exit: create a vendor and booking, upload contract, and show correct commitment.
 ## Phase 3 — Payments and expense capture
 
 - [x] Payment and expense tables in initial migration.
-- [ ] Multiple installments per booking.
-- [ ] Payment method, reference, payer, and record creator.
+- [x] Multiple installment payment entries per booking.
+- [x] Payment method, reference, payer, and record creator capture.
 - [ ] Proof upload per payment.
 - [ ] General expense entry/category and receipt upload.
 - [ ] Duplicate-payment warning and reversal flow.
-- [ ] Server-side validation and audit events.
+- [x] Basic server-side amount/title validation on booking and payment creation.\n- [ ] Audit events, duplicate-payment warning, and reversal flow.
 
 Exit: three installments have distinct proofs; paid/due reconciles; payer and creator are distinct.
 
