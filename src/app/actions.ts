@@ -117,7 +117,8 @@ export async function createExpense(formData: FormData) {
       categoryId = created.id;
     }
   }
-  const { error } = await supabase.from("expenses").insert({wedding_id:weddingId,title,amount_paise:Math.round(amount*100),expense_date:expenseDate,category_id:categoryId,payment_method:method,status:"paid",notes:notes||null,paid_by:user.id,recorded_by:user.id});
+  const payerId=paidBy||user.id;const {data:payerMembership}=await supabase.from("wedding_members").select("id").eq("wedding_id",weddingId).eq("user_id",payerId).maybeSingle();if(!payerMembership)throw new Error("Expense payer must belong to this wedding.");
+  const { error } = await supabase.from("expenses").insert({wedding_id:weddingId,title,amount_paise:Math.round(amount*100),expense_date:expenseDate,category_id:categoryId,payment_method:method,status:"paid",notes:notes||null,paid_by:payerId,recorded_by:user.id});
   if (error) throw new Error(error.message);
   revalidatePath("/expenses");
 }
