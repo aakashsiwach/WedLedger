@@ -12,7 +12,7 @@ Work is being committed directly to the default `main` branch as requested. No f
 - [x] Initial versioned PostgreSQL schema and RLS policies for core tables.
 - [x] Private wedding document bucket and member/role-based Storage policies.
 - [ ] Install dependencies locally and confirm npm lockfile.
-- [x] GitHub Actions install, type-check, lint, and production build passed on current application code; later changes are SQL migrations and documentation.
+- [x] GitHub Actions install, type-check, lint, and production build passed on tested application code; finance unit tests and their CI stage are newly added and awaiting a run.
 - [x] Add GitHub Actions CI workflow for install, type-check, lint, and production build.
 - [x] Add email/password auth page, confirmation callback, sign-out route, and session refresh middleware.
 - [x] Add global loading/error states and responsive app shell.
@@ -81,8 +81,10 @@ Exit: three installments have distinct proofs; paid/due reconciles; payer and cr
 - [x] Upcoming booking balances and overdue due-date highlighting.
 - [ ] Category/vendor/payer/date filters and pagination.
 - [x] Recent activity and authenticated CSV export.
-- [x] Basic empty/error/loading states.\n- [ ] Pagination and deeper filters.
-- [ ] Reconciliation tests.
+- [x] Basic empty/error/loading states.
+- [ ] Pagination and deeper filters.
+- [x] Unit tests for booking/payment/expense reconciliation logic.
+- [ ] End-to-end seeded database reconciliation tests.
 
 Exit: dashboard matches seeded/live data without double-counting.
 
@@ -91,8 +93,10 @@ Exit: dashboard matches seeded/live data without double-counting.
 - [x] Web app manifest, service worker registration, and static asset caching (no dynamic/private data cached).
 - [x] Basic global loading skeleton and friendly error boundary.
 - [ ] Responsive and accessibility tests.
-- [x] Storage-side 10 MB and MIME upload limits.\n- [ ] Quota feedback and storage cleanup tooling.
-- [x] Baseline security review: RLS, signed URLs, validation, security headers and secret separation.\n- [ ] Independent security audit and full RLS test matrix.
+- [x] Storage-side 10 MB and MIME upload limits.
+- [ ] Quota feedback and storage cleanup tooling.
+- [x] Baseline security review: RLS, signed URLs, validation, security headers and secret separation.
+- [ ] Independent security audit and full RLS test matrix.
 - [ ] Backup/export and restore runbook.
 - [ ] E2E smoke tests for login, invitation, payment, upload, and denied access.
 
