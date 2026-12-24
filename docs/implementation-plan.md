@@ -1,81 +1,92 @@
 # WedLedger — Implementation Plan
 
-Build incrementally. Each phase should ship only after acceptance checks and tests pass.
+Work is being committed directly to the default `main` branch as requested. No feature branches or pull requests are being created. Keep commits small and update this plan as code ships.
 
-## Phase 0 — Foundation
-- [ ] Confirm Next.js App Router, TypeScript strict mode, npm, Tailwind, shadcn/ui.
-- [ ] Scaffold app and commit lockfile.
-- [ ] Add ESLint, Prettier, type-check, test, and build scripts.
-- [ ] Add .env.example, .gitignore, and setup instructions.
-- [ ] Create Supabase development project and versioned SQL migrations.
-- [ ] Add GitHub Actions checks for pull requests.
-- [ ] Create app shell, responsive navigation, loading/error/not-found states.
+## Phase 0 — Foundation (initial slice committed)
 
-Exit: clean install, local run, lint/type-check/test/build succeed; no secrets committed.
+- [x] Next.js App Router, React, TypeScript project config and package scripts.
+- [x] Responsive dashboard preview and app shell.
+- [x] Basic responsive styling and app icon.
+- [x] Supabase browser and server client helpers.
+- [x] .env.example and .gitignore.
+- [x] Initial versioned PostgreSQL schema and RLS policies for core tables.
+- [ ] Install dependencies locally and confirm npm lockfile.
+- [ ] Run lint, type-check, and production build; fix any issues.
+- [ ] Add automated CI checks.
+- [ ] Add auth routes, loading/error states, and production-ready app shell.
+
+**Current limitation:** dashboard metrics and lists are illustrative static data. Supabase clients and schema exist, but UI does not yet fetch or mutate live records.
 
 ## Phase 1 — Auth and workspace isolation
+
 - [ ] Supabase Auth sign-in/sign-up/password reset.
-- [ ] Profile create/update.
+- [ ] Profile create/update and session-aware navigation.
 - [ ] Wedding create/edit/archive and workspace switcher.
-- [ ] Membership/role schema and RLS policies.
-- [ ] Automated cross-wedding isolation tests.
+- [x] Membership/role schema and baseline RLS policies.
+- [ ] Test RLS as owner/admin/member/viewer/non-member.
 - [ ] Invitation creation, expiry, acceptance, revocation.
 - [ ] Audit workspace/member changes.
+- [ ] Confirm owner transfer and membership management edge cases.
 
-Exit: two users and two weddings demonstrate strict isolation; all role rules verified.
+Exit: multiple users and weddings demonstrate strict isolation; role rules verified.
 
 ## Phase 2 — Vendors and bookings
-- [ ] Vendor CRUD/archive, categories, contacts, search.
-- [ ] Booking form/detail and agreed amount, dates, status, notes.
-- [ ] Vendor ledger: bookings, paid, due.
-- [ ] Upload booking agreement/confirmation.
-- [ ] Attachment metadata and private preview/download.
-- [ ] Validate file type, size, and ownership.
 
-Exit: create resort/photographer vendor and booking, upload contract, and show correct commitment.
+- [x] Vendor and booking tables in initial migration.
+- [ ] Vendor CRUD/archive, categories, contacts, search.
+- [ ] Booking forms/details, agreed amount, dates, status, notes.
+- [ ] Vendor ledger: commitment, paid, due.
+- [ ] Contract upload and private preview/download.
+- [ ] Attachment metadata and ownership validation.
+- [ ] Cross-wedding parent/child consistency constraints.
+
+Exit: create a vendor and booking, upload contract, and show correct commitment.
 
 ## Phase 3 — Payments and expense capture
+
+- [x] Payment and expense tables in initial migration.
 - [ ] Multiple installments per booking.
-- [ ] Payment method and transaction/reference ID.
-- [ ] Separate payer from record creator.
+- [ ] Payment method, reference, payer, and record creator.
 - [ ] Proof upload per payment.
 - [ ] General expense entry/category and receipt upload.
 - [ ] Duplicate-payment warning and reversal flow.
 - [ ] Server-side validation and audit events.
 
-Exit: a booking with three installments has separate proofs; paid/due reconciles; payer and creator are distinct.
+Exit: three installments have distinct proofs; paid/due reconciles; payer and creator are distinct.
 
 ## Phase 4 — Dashboard, search, export
-- [ ] Wedding dashboard and budget.
-- [ ] Commitment vs paid vs outstanding labels.
+
+- [x] Responsive dashboard UI preview (sample data only).
+- [ ] Live wedding dashboard and budget query.
+- [ ] Commitment vs paid vs outstanding labels based on real records.
 - [ ] Category/vendor/payer/date filters.
 - [ ] Recent activity and CSV export.
 - [ ] Pagination and empty/error states.
 - [ ] Reconciliation tests.
 
-Exit: dashboard totals match seeded data and booking payments are not double-counted as expenses.
+Exit: dashboard matches seeded/live data without double-counting.
 
 ## Phase 5 — PWA and hardening
-- [ ] Manifest, icons, installability, static asset caching.
-- [ ] Responsive tests on desktop and mobile viewports.
-- [ ] Keyboard/accessibility checks.
-- [ ] Upload limit and quota feedback.
-- [ ] Security review: RLS, signed URLs, input validation, secrets.
-- [ ] Backup/export and restore runbook.
-- [ ] E2E smoke tests for login, invite, payment, upload, and denied access.
 
-Exit: critical flows work on desktop, iOS Safari, and Android Chrome; security/recovery checklist reviewed.
+- [ ] Manifest/installability and static asset caching.
+- [ ] Responsive and accessibility tests.
+- [ ] Upload limits and quota feedback.
+- [ ] Security review: RLS, signed URLs, validation, secrets.
+- [ ] Backup/export and restore runbook.
+- [ ] E2E smoke tests for login, invitation, payment, upload, and denied access.
 
 ## Phase 6 — Deployment
-- [ ] Connect GitHub repo to Vercel.
-- [ ] Configure preview and production environment variables.
-- [ ] Apply migrations to production Supabase.
-- [ ] Verify auth redirects, email settings, Storage policies, and RLS.
-- [ ] Run deployment smoke tests.
+
+- [ ] Connect GitHub repo to Vercel and configure production environment.
+- [ ] Configure Preview and Production variables.
+- [ ] Apply migrations to Supabase and verify RLS/Storage.
+- [ ] Verify auth redirects and email settings.
+- [ ] Run smoke tests against deployed app.
 - [ ] Publish release notes and update docs.
 
-## Phase 7 — Later enhancements
-- [ ] OCR for invoices/payment screenshots with user review.
+## Later enhancements
+
+- [ ] OCR for receipts/screenshots with user review.
 - [ ] AI-assisted document tagging and search.
 - [ ] PDF reports and printable vendor ledger.
 - [ ] Due-date reminders.
@@ -85,8 +96,8 @@ Exit: critical flows work on desktop, iOS Safari, and Android Chrome; security/r
 
 ## Engineering workflow
 
-1. Feature branch per module.
-2. Implement migration, policies, types, server mutation, UI, and tests together.
+1. Commit directly to `main` as requested.
+2. Implement schema, RLS, types, server mutations, UI, and tests together.
 3. Test both allowed and denied access paths.
-4. Keep PRs small and update docs as schema/behavior changes.
-5. Do not merge financial features without reconciliation tests.
+4. Keep docs aligned with actual shipped behavior.
+5. Do not mark financial features complete without reconciliation tests.
