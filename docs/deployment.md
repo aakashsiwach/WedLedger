@@ -2,7 +2,7 @@
 
 ## Current state
 
-The repository now includes Supabase email/password auth, wedding create/list, vendor/booking/payment/expense entry and listing, private document upload with short-lived signed downloads, invitation link creation/acceptance, and an audit timeline. **It has not yet been installed, type-checked, linted, built locally, or deployed to Vercel in this implementation session.** The dashboard overview cards still use demo data.
+The repository includes email/password auth and recovery, wedding create/edit/archive, vendor/booking/payment/expense CRUD flows, private document upload and signed downloads, email-bound invitations and role management, audit events, live financial dashboard, CSV export, and PWA static caching. CI run 117 passed install, typecheck, lint and production build on its tested commit; run 124 is verifying later main changes. No live Supabase project or Vercel deployment has been configured.
 
 ## Hosting target
 
@@ -42,13 +42,21 @@ Never prefix service-role credentials with NEXT_PUBLIC_, expose them in client c
 ## Supabase initialization
 
 1. Create a Supabase project.
-2. Apply SQL migrations in supabase/migrations in chronological order.
-3. Review the RLS policies against the expected role matrix.
-4. Configure Auth providers, site URL, and redirect allowlist; include `/auth/callback` and `/reset-password/update` routes. Set `NEXT_PUBLIC_APP_URL` to the deployed origin for invite link generation.
-5. Migration 202612240002 creates the private wedding-documents bucket and initial path-based Storage policies.
-6. Review and test Storage policies; object paths must start with the wedding UUID.
-7. Configure file-size and MIME restrictions in Supabase.
-8. Test multiple accounts and wedding workspaces.
+2. Apply every SQL migration in `supabase/migrations` in filename order (001–011).
+3. Migration 001 creates the core schema, auth profile/owner triggers and wedding-scoped RLS.
+4. Migration 002 creates the private `wedding-documents` bucket and role/path-based Storage policies.
+5. Migration 003 adds audit events for vendors, bookings, payments, expenses and attachments.
+6. Migration 004 adds secure hashed-token, email-bound invitation acceptance.
+7. Migration 005 enforces same-wedding parent/child relationships.
+8. Migration 006 prevents booking overpayments and duplicate payment references.
+9. Migration 007 lets workspace members read display names of fellow members only.
+10. Migration 008 grants authenticated table access while RLS remains the guard.
+11. Migration 009 audits wedding and membership changes.
+12. Migration 010 enforces PDF/JPG/PNG/WebP and a 10 MB Storage limit.
+13. Migration 011 audits invitation lifecycle without storing raw tokens.
+14. Configure Auth site URL and redirect allowlist for `/auth/callback` and `/reset-password/update`.
+15. Set `NEXT_PUBLIC_APP_URL` to the deployed origin for invite links.
+16. Test RLS, role boundaries, Storage paths and financial reconciliation with multiple accounts.
 
 ## Vercel deployment
 
