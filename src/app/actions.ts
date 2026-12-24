@@ -201,3 +201,32 @@ export async function updateProfile(formData: FormData) {
   const {error}=await supabase.from("profiles").update({display_name:displayName,phone:phone||null}).eq("id",user.id);
   if(error)throw new Error(error.message);revalidatePath("/profile");revalidatePath("/payments");
 }
+
+export async function updateMemberRole(formData: FormData) {
+  const weddingId=String(formData.get("wedding_id")??"");const memberId=String(formData.get("member_id")??"");const role=String(formData.get("role")??"");
+  if(!weddingId||!memberId||!["admin","member","viewer"].includes(role))throw new Error("Choose a valid member role.");
+  const supabase=await createSupabaseServerClient();const {data:{user}}=await supabase.auth.getUser();if(!user)redirect("/login");
+  const {data:target}=await supabase.from("wedding_members").select("role").eq("id",memberId).eq("wedding_id",weddingId).maybeSingle();
+  if(!target)throw new Error("Member not found in this wedding.");
+  if(target.role==="owner")throw new Error("The workspace owner role cannot be changed here.");
+  const {error}=await supabase.from("wedding_members").update({role}).eq("id",memberId).eq("wedding_id",weddingId);
+  if(error)throw new Error(error.message);revalidatePath("/members");
+}
+
+export async function removeMember(formData: FormData) {
+  const weddingId=String(formData.get("wedding_id")??"");const memberId=String(formData.get("member_id")??"");
+  if(!weddingId||!memberId)throw new Error("Member and wedding ids are required.");
+  const supabase=await createSupabaseServerClient();const {data:{user}}=await supabase.auth.getUser();if(!user)redirect("/login");
+  const {data:target}=await supabase.from("wedding_members").select("role,user_id").eq("id",memberId).eq("wedding_id",weddingId).maybeSingle();
+  if(!target)throw new Error("Member not found.");
+  if(target.role==="owner"||target.user_id===user.id)throw new Error("The owner cannot be removed here, and you cannot remove your own access.");
+  const {error}=await supabase.from("wedding_members").delete().eq("id",memberId).eq("wedding_id",weddingId);
+  if(error)throw new Error(error.message);revalidatePath("/members");
+}
+
+export async function revokeInvitation(formData: FormData) {
+  const id=String(formData.get("invitation_id")??"");if(!id)throw new Error("Invitation id is required.");
+  const supabase=await createSupabaseServerClient();const {data:{user}}=await supabase.auth.getUser();if(!user)redirect("/login");
+  const {error}=await supabase.from("invitations").delete().eq("id",id).is("accepted_at",null);
+  if(error)throw new Error(error.message);revalidatePath("/members");revalidatePath("/invitations");
+}
