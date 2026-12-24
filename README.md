@@ -51,7 +51,7 @@ Available scripts: npm run dev, npm run build, npm run start, npm run lint, npm 
 - General expenses and receipts
 - Wedding dashboard, vendor ledger, due balances, search, and CSV reports
 - Activity/audit trail and invitations
-- Installable PWA experience
+- Installable PWA experience with static-only offline caching
 
 ## Documentation
 
