@@ -193,3 +193,11 @@ export async function archiveWedding(formData: FormData) {
   const {error}=await supabase.from("weddings").update({status:"archived"}).eq("id",id).eq("status","active");
   if(error)throw new Error(error.message);revalidatePath("/weddings");revalidatePath("/dashboard");
 }
+
+export async function updateProfile(formData: FormData) {
+  const displayName=String(formData.get("display_name")??"").trim();const phone=String(formData.get("phone")??"").trim();
+  if(displayName.length<2||displayName.length>100||phone.length>30)throw new Error("Enter a valid display name and phone number.");
+  const supabase=await createSupabaseServerClient();const {data:{user}}=await supabase.auth.getUser();if(!user)redirect("/login");
+  const {error}=await supabase.from("profiles").update({display_name:displayName,phone:phone||null}).eq("id",user.id);
+  if(error)throw new Error(error.message);revalidatePath("/profile");revalidatePath("/payments");
+}
