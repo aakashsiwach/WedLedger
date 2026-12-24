@@ -75,7 +75,8 @@ Exit: three installments have distinct proofs; paid/due reconciles; payer and cr
 - [x] Responsive dashboard UI preview (sample data only).
 - [ ] Live wedding dashboard and budget query.
 - [ ] Commitment vs paid vs outstanding labels based on real records.
-- [ ] Category/vendor/payer/date filters.
+- [x] Search vendors by name, bookings by title, payments by reference, and expenses by title.
+- [ ] Category/vendor/payer/date filters and pagination.
 - [ ] Recent activity and CSV export.
 - [ ] Pagination and empty/error states.
 - [ ] Reconciliation tests.
