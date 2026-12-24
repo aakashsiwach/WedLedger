@@ -266,3 +266,13 @@ export async function updatePayment(formData: FormData) {
   const {error}=await supabase.from("payments").update({amount_paise:Math.round(amount*100),paid_at:paidAt,method,reference:reference||null,notes:notes||null,paid_by:payerId}).eq("id",id);
   if(error)throw new Error(error.message);revalidatePath("/payments");revalidatePath("/dashboard");
 }
+
+export async function updateExpense(formData: FormData) {
+  const id=String(formData.get("expense_id")??"");const title=String(formData.get("title")??"").trim();const amount=Number(formData.get("amount")??0);const date=String(formData.get("expense_date")??"");const category=String(formData.get("category")??"").trim();const method=String(formData.get("payment_method")??"")||null;const notes=String(formData.get("notes")??"").trim();
+  if(!id||title.length<2||title.length>180||!Number.isFinite(amount)||amount<0||amount>9_000_000_000||!date)throw new Error("Enter valid expense details.");
+  const supabase=await createSupabaseServerClient();const {data:{user}}=await supabase.auth.getUser();if(!user)redirect("/login");
+  const {data:expense}=await supabase.from("expenses").select("wedding_id,status").eq("id",id).maybeSingle();if(!expense)throw new Error("Expense not found.");if(expense.status==="cancelled")throw new Error("Cancelled expenses are read-only.");
+  let categoryId:string|null=null;if(category){const {data:existing}=await supabase.from("categories").select("id").eq("wedding_id",expense.wedding_id).eq("name",category).eq("kind","expense").maybeSingle();if(existing)categoryId=existing.id;else{const {data:created,error:categoryError}=await supabase.from("categories").insert({wedding_id:expense.wedding_id,name:category,kind:"expense"}).select("id").single();if(categoryError)throw new Error(categoryError.message);categoryId=created.id;}}
+  const {error}=await supabase.from("expenses").update({title,amount_paise:Math.round(amount*100),expense_date:date,category_id:categoryId,payment_method:method,notes:notes||null}).eq("id",id);
+  if(error)throw new Error(error.message);revalidatePath("/expenses");revalidatePath("/dashboard");
+}
