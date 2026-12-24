@@ -25,7 +25,7 @@ Work is being committed directly to the default `main` branch as requested. No f
 - [x] Wedding list/create and workspace selection for vendor listing.\n- [ ] Wedding edit/archive and app-wide workspace switcher.
 - [x] Membership/role schema and baseline RLS policies.
 - [ ] Test RLS as owner/admin/member/viewer/non-member.
-- [ ] Invitation creation, expiry, acceptance, revocation.
+- [x] Invitation creation with hashed one-time token, seven-day expiry, email-bound acceptance RPC, and share-link UI.\n- [ ] Invitation revocation and invitation listing/status.
 - [ ] Audit workspace/member changes.
 - [ ] Confirm owner transfer and membership management edge cases.
 
