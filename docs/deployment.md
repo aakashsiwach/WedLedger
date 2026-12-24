@@ -42,6 +42,37 @@ Optional server-only secret (not currently required by the app):
 
 Never prefix service-role credentials with NEXT_PUBLIC_, expose them in client code, or commit them. Prefer user-scoped clients and RLS.
 
+## Automated production CI/CD
+
+Vercel is connected to GitHub and deploys application commits from `main` automatically. GitHub Actions also runs the repository CI workflow (tests, typecheck, lint, and production build).
+
+Production Supabase migrations are automated by `.github/workflows/supabase-migrations.yml`:
+
+- It runs on pushes to `main` that change files under `supabase/migrations/` (or the Supabase config/workflow), and can also be started manually from GitHub Actions using **Run workflow**.
+- It links the configured production Supabase project, applies only pending migrations with `supabase db push`, then prints migration status.
+- A concurrency group prevents two production migration runs from applying at the same time.
+- It does not reset the database or disable RLS.
+
+### One-time GitHub setup required
+
+In GitHub repository **Settings → Secrets and variables → Actions**, add these repository or `production` environment secrets (the workflow uses the `production` environment):
+
+| Secret | Value |
+| --- | --- |
+| `SUPABASE_ACCESS_TOKEN` | Supabase personal access token created in the Supabase account settings |
+| `SUPABASE_DB_PASSWORD` | Database password for the target Supabase project |
+| `SUPABASE_PROJECT_REF` | Project reference matching `NEXT_PUBLIC_SUPABASE_URL` in Vercel Production |
+
+Do not commit these values or paste them into source files. After adding the secrets, run the **Supabase Database Migrations** workflow once manually from **Actions** to initialize the current production database. Check the run logs and confirm all expected migrations are listed as applied. Future migration commits pushed to `main` will apply automatically. The workflow cannot access the database until these secrets are configured.
+
+### Normal developer workflow
+
+1. Add a new, forward-only SQL migration under `supabase/migrations/` with the next timestamp/versioned filename.
+2. Test it against a development Supabase project first.
+3. Merge the migration to `main` after review and CI checks.
+4. GitHub Actions applies pending production migrations; Vercel separately builds and deploys the app commit.
+5. Verify both GitHub Actions and Vercel deployment status. A successful Vercel build alone does not prove migrations succeeded.
+
 ## Supabase initialization
 
 1. Create a Supabase project.
