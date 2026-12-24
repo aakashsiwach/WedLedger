@@ -4,6 +4,7 @@ import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { calculateWeddingFinance, calculateBookingBalance } from "@/lib/finance";
 
 export default async function DashboardPage({searchParams}:{searchParams:Promise<{wedding?:string}>}) {
+ if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) redirect("/setup");
  const params=await searchParams;const supabase=await createSupabaseServerClient();const {data:{user}}=await supabase.auth.getUser();if(!user)redirect("/login");
  const {data:weddings}=await supabase.from("weddings").select("id,name,event_date,budget_paise,currency").order("created_at",{ascending:false});
  const weddingId=params.wedding&&weddings?.some(w=>w.id===params.wedding)?params.wedding:weddings?.[0]?.id;const wedding=weddings?.find(w=>w.id===weddingId);
