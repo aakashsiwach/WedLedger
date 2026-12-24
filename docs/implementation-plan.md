@@ -14,15 +14,15 @@ Work is being committed directly to the default `main` branch as requested. No f
 - [ ] Install dependencies locally and confirm npm lockfile.
 - [ ] Run lint, type-check, and production build; fix any issues.
 - [ ] Add automated CI checks.
-- [ ] Add auth routes, loading/error states, and production-ready app shell.
+- [x] Add email/password auth page, confirmation callback, sign-out route, and session refresh middleware.\n- [ ] Add loading/error states and production-ready app shell.
 
-**Current limitation:** dashboard metrics and lists are illustrative static data. Supabase clients and schema exist, but UI does not yet fetch or mutate live records.
+**Current limitation:** dashboard metrics/activity/payment cards are illustrative static data. Auth, wedding creation/listing and vendor creation/listing are wired to Supabase. Booking/payment/expense CRUD, upload UI, invitations, and live dashboard aggregates are still pending. Build and automated tests have not yet been run.
 
 ## Phase 1 — Auth and workspace isolation
 
-- [ ] Supabase Auth sign-in/sign-up/password reset.
-- [ ] Profile create/update and session-aware navigation.
-- [ ] Wedding create/edit/archive and workspace switcher.
+- [x] Supabase Auth email/password sign-in and sign-up.\n- [ ] Password reset and recovery flow.
+- [x] Auth callback/session-aware route protection for wedding/vendor screens.\n- [ ] Profile edit screen.
+- [x] Wedding list/create and workspace selection for vendor listing.\n- [ ] Wedding edit/archive and app-wide workspace switcher.
 - [x] Membership/role schema and baseline RLS policies.
 - [ ] Test RLS as owner/admin/member/viewer/non-member.
 - [ ] Invitation creation, expiry, acceptance, revocation.
@@ -34,7 +34,7 @@ Exit: multiple users and weddings demonstrate strict isolation; role rules verif
 ## Phase 2 — Vendors and bookings
 
 - [x] Vendor and booking tables in initial migration.
-- [ ] Vendor CRUD/archive, categories, contacts, search.
+- [x] Vendor create/list, categories, contacts, wedding scoping.\n- [ ] Vendor edit/archive and search.
 - [ ] Booking forms/details, agreed amount, dates, status, notes.
 - [ ] Vendor ledger: commitment, paid, due.
 - [ ] Contract upload and private preview/download.
