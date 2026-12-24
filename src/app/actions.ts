@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { randomBytes, createHash } from "node:crypto";
 
 export async function createWedding(formData: FormData) {
   const name = String(formData.get("name") ?? "").trim();
@@ -117,8 +118,6 @@ export async function createExpense(formData: FormData) {
   revalidatePath("/expenses");
 }
 
-import { randomBytes, createHash } from "node:crypto";
-
 export async function createInvitation(formData: FormData) {
   const weddingId = String(formData.get("wedding_id") ?? "");
   const email = String(formData.get("email") ?? "").trim().toLowerCase();
@@ -140,7 +139,7 @@ export async function acceptInvitation(formData: FormData) {
   const supabase = await createSupabaseServerClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect("/login");
-  const { data,error } = await supabase.rpc("accept_wedding_invitation",{invite_token:token});
+  const { error } = await supabase.rpc("accept_wedding_invitation",{invite_token:token});
   if (error) throw new Error(error.message);
   revalidatePath("/weddings");
   redirect("/weddings");
