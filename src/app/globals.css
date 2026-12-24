@@ -15,3 +15,5 @@
 .directory-vendor>strong:last-child{font-size:13px;color:#5c5268;white-space:nowrap}
 
 .upload-form{display:grid;gap:15px}.upload-form label{display:grid;gap:7px;font-size:11px;font-weight:700;color:#675d73}.upload-form input,.upload-form select{height:43px;border:1px solid #e8e1ee;border-radius:9px;padding:0 12px;font:inherit;font-size:13px;background:#fff;color:#302b3a}.upload-form input[type=file]{height:auto;padding:10px}.upload-form>small{font-size:10px;color:#a29baa}.upload-form .primary-button{justify-self:start}.document-list-title{font-size:15px;margin:30px 0 15px}
+
+.invite-created{background:#f8f5fc;border-color:#ded4ee}.invite-created p{font-size:12px;line-height:1.6;color:#8d8497}.invite-url{font-size:11px;word-break:break-all;padding:12px;background:#fff;border:1px solid #eee5f5;border-radius:8px;color:#7658c8;margin:10px 0 15px}.invite-created form{margin-top:12px}.workspace-note{margin-top:20px;padding:18px 20px;background:#f3f0f7;border-radius:12px}.workspace-note strong{font-size:12px}.workspace-note p{font-size:11px;line-height:1.6;color:#8c8298}
