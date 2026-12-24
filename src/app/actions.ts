@@ -90,6 +90,8 @@ export async function createPayment(formData: FormData) {
   const { data: payerMembership } = await supabase.from("wedding_members").select("id").eq("wedding_id",weddingId).eq("user_id",payerId).maybeSingle();
   if (!payerMembership) throw new Error("The selected payer must be a member of this wedding workspace.");
   const { error } = await supabase.from("payments").insert({ wedding_id:weddingId,booking_id:bookingId,amount_paise:Math.round(amount*100),paid_at:paidAt,method,reference:reference||null,notes:notes||null,paid_by:payerId,recorded_by:user.id });
+  if (error?.code === "23505") throw new Error("This transaction reference is already recorded in this wedding.");
+  if (error?.message.includes("Payment exceeds the booking balance")) throw new Error("This installment is larger than the remaining booking balance.");
   if (error) throw new Error(error.message);
   revalidatePath("/payments");
   revalidatePath("/bookings");
