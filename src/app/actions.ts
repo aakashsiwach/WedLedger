@@ -102,6 +102,7 @@ export async function createExpense(formData: FormData) {
   const expenseDate = String(formData.get("expense_date") ?? "") || new Date().toISOString().slice(0,10);
   const category = String(formData.get("category") ?? "").trim();
   const method = String(formData.get("payment_method") ?? "") || null;
+  const paidBy = String(formData.get("paid_by") ?? "");
   const notes = String(formData.get("notes") ?? "").trim();
   if (!weddingId || title.length < 2 || title.length > 180 || !Number.isFinite(amount) || amount < 0 || amount > 9_000_000_000) throw new Error("Enter a valid expense title and amount.");
   const supabase = await createSupabaseServerClient();
