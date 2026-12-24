@@ -32,7 +32,7 @@ Work is being committed directly to the default `main` branch as requested. No f
 - [ ] Test RLS as owner/admin/member/viewer/non-member with integration tests.
 - [x] Invitation creation with hashed one-time token, seven-day expiry, email-bound acceptance RPC, and share-link UI.
 - [x] Invitation revocation and invitation status list.
-- [ ] Audit workspace/member changes.
+- [x] Database audit triggers for workspace edits and family membership changes.
 - [x] Member role update/removal UI with owner protection.
 - [ ] Confirm owner transfer and last-admin edge cases.
 
