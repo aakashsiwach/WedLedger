@@ -23,7 +23,8 @@ The `/preview` route is sample data. This early release has not been connected t
 - `/documents` — private attachment upload and listing; `/documents/download` issues short-lived signed links
 - `/invitations`, `/members` — hashed invite links, email-bound acceptance, member roles and revoke/remove actions
 - `/activity` — wedding-scoped audit timeline
-- `/profile` — personal display name and contact settings\n- `/profile` — personal display name and contact settings
+- `/profile` — personal display name and contact settings
+- `/profile` — personal display name and contact settings
 - `/reports/export` — authenticated CSV export
 - `/preview` — sample dashboard for visual preview only
 
@@ -79,6 +80,7 @@ Available scripts: npm run dev, npm run build, npm run start, npm run lint, npm 
 - [Implementation plan and current status](docs/implementation-plan.md)
 - [Deployment guide](docs/deployment.md)
 - [Security and privacy](docs/security.md)
+- [Verification and release test plan](docs/testing.md)
 
 ## Financial and privacy principles
 
