@@ -32,10 +32,10 @@ export function MobileNavigation() {
           <span aria-hidden="true">{item.icon}</span><small>{item.label}</small>
         </Link>
       ))}
-      <button type="button" className={secondary.some(item => active(item.href)) ? "mobile-nav-link active" : "mobile-nav-link"} aria-expanded={moreOpen} onClick={() => setMoreOpen(value => !value)}>
+      <button type="button" className={secondary.some(item => active(item.href)) ? "mobile-nav-link active" : "mobile-nav-link"} aria-expanded={moreOpen} aria-controls="mobile-more-menu" onClick={() => setMoreOpen(value => !value)}>
         <span aria-hidden="true">•••</span><small>More</small>
       </button>
-      {moreOpen && <div className="mobile-more-menu">{secondary.map(item => <Link key={item.href} href={hrefFor(item.href)} onClick={() => setMoreOpen(false)} className={active(item.href) ? "active" : ""}><span>{item.icon}</span>{item.label}</Link>)}</div>}
+      {moreOpen && <div id="mobile-more-menu" className="mobile-more-menu">{secondary.map(item => <Link key={item.href} href={item.href} onClick={() => setMoreOpen(false)} className={active(item.href) ? "active" : ""}><span>{item.icon}</span>{item.label}</Link>)}</div>}
     </nav>
   );
 }
