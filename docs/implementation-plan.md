@@ -51,6 +51,7 @@ Exit: multiple users and weddings demonstrate strict isolation; role rules verif
 - [ ] Booking notes and change review.
 - [x] Live vendor ledger: commitment, paid, due.
 - [x] Upload PDF/JPG/PNG/WebP attachments against vendors, bookings, payments or expenses with private Storage and short-lived signed downloads.
+- [x] Admin-only attachment deletion and storage cleanup.
 - [ ] Contract-specific preview UX and attachment management.
 - [ ] Attachment metadata and ownership validation.
 - [x] Database trigger enforces parent/child wedding ownership consistency.
@@ -94,7 +95,8 @@ Exit: dashboard matches seeded/live data without double-counting.
 - [x] Basic global loading skeleton and friendly error boundary.
 - [ ] Responsive and accessibility tests.
 - [x] Storage-side 10 MB and MIME upload limits.
-- [ ] Quota feedback and storage cleanup tooling.
+- [x] Basic storage cleanup on admin deletion.
+- [ ] Quota feedback and orphan cleanup tooling.
 - [x] Baseline security review: RLS, signed URLs, validation, security headers and secret separation.
 - [ ] Independent security audit and full RLS test matrix.
 - [ ] Backup/export and restore runbook.
