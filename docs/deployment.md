@@ -76,7 +76,7 @@ Do not commit these values or paste them into source files. After adding the sec
 ## Supabase initialization
 
 1. Create a Supabase project.
-2. Apply every SQL migration in `supabase/migrations` in filename order (001–012).
+2. Apply every SQL migration in `supabase/migrations` in filename order (001–020).
 3. Migration 001 creates the core schema, auth profile/owner triggers and wedding-scoped RLS.
 4. Migration 002 creates the private `wedding-documents` bucket and role/path-based Storage policies.
 5. Migration 003 adds audit events for vendors, bookings, payments, expenses and attachments.
@@ -159,7 +159,7 @@ npx supabase db push
 npx supabase migration list --linked
 ```
 
-`db push` applies pending migrations from `supabase/migrations` in order. Confirm the migration list shows all expected migrations (001–012) as applied. Do not use `db reset` against production; it can drop and recreate database objects/data.
+`db push` applies pending migrations from `supabase/migrations` in order. Confirm the migration list shows all expected migrations (001–020) as applied. Do not use `db reset` against production; it can drop and recreate database objects/data.
 
 Afterward, retry `/weddings`. If the table exists in the database but PostgREST still reports a stale schema cache, run this once in the Supabase SQL Editor:
 
@@ -174,7 +174,7 @@ Then retry workspace creation. Keep RLS enabled; do not work around this by disa
 
 1. In Vercel Runtime Logs, reproduce the failure and capture the server-action error and timestamp. The generic error boundary hides the underlying exception from the browser.
 2. Confirm the Production environment contains NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY. The current browser/server Supabase clients read the latter variable; NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY alone is not read by this code.
-3. Confirm all 12 SQL migrations in supabase/migrations have been applied to the same Supabase project referenced by the Production URL. In particular, migration 001 creates profiles, weddings, the new-user profile trigger, the owner-membership trigger, and the initial RLS policies; migration 008 grants authenticated table privileges while RLS remains enabled.
+3. Confirm all 20 SQL migrations in supabase/migrations have been applied to the same Supabase project referenced by the Production URL. In particular, migration 001 creates profiles, weddings, the new-user profile trigger, the owner-membership trigger, and the initial RLS policies; migration 008 grants authenticated table privileges while RLS remains enabled.
 4. Check that the signed-in user's UUID has a corresponding row in public.profiles. The weddings.created_by column references profiles.id; a missing profile row can prevent workspace insertion.
 5. Verify the authenticated role has INSERT permission on public.weddings and that the authenticated users create wedding RLS policy is present and checks created_by = auth.uid().
 6. Verify the on_wedding_created trigger creates the owner's wedding_members row. The /weddings list query is restricted to workspaces where the signed-in user is a member.
