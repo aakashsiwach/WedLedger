@@ -42,7 +42,7 @@ Never prefix service-role credentials with NEXT_PUBLIC_, expose them in client c
 ## Supabase initialization
 
 1. Create a Supabase project.
-2. Apply every SQL migration in `supabase/migrations` in filename order (001–011).
+2. Apply every SQL migration in `supabase/migrations` in filename order (001–012).
 3. Migration 001 creates the core schema, auth profile/owner triggers and wedding-scoped RLS.
 4. Migration 002 creates the private `wedding-documents` bucket and role/path-based Storage policies.
 5. Migration 003 adds audit events for vendors, bookings, payments, expenses and attachments.
