@@ -22,7 +22,7 @@ Work is being committed directly to the default `main` branch as requested. No f
 ## Phase 1 — Auth and workspace isolation
 
 - [x] Supabase Auth email/password sign-in and sign-up.
-- [ ] Password reset and recovery flow.
+- [x] Password reset email and update-password flow.
 - [x] Auth callback/session-aware route protection for wedding/vendor screens.
 - [ ] Profile edit screen.
 - [x] Wedding list/create and workspace selection for vendor listing.
