@@ -266,7 +266,7 @@ export async function updatePayment(formData: FormData) {
   const {data:payment}=await supabase.from("payments").select("wedding_id,status").eq("id",id).maybeSingle();if(!payment)throw new Error("Payment not found.");if(payment.status!=="posted")throw new Error("Only posted payments can be edited; reverse records are retained.");
   const payerId=paidBy||user.id;const {data:member}=await supabase.from("wedding_members").select("id").eq("wedding_id",payment.wedding_id).eq("user_id",payerId).maybeSingle();if(!member)throw new Error("Payer must belong to this wedding.");
   const {error}=await supabase.from("payments").update({amount_paise:Math.round(amount*100),paid_at:paidAt,method,reference:reference||null,notes:notes||null,paid_by:payerId}).eq("id",id);
-  if(error)throw new Error(error.message);revalidatePath("/payments");revalidatePath("/dashboard");
+  if(error?.code==="23505")throw new Error("This transaction reference is already recorded in this wedding.");if(error?.message.includes("Payment exceeds the booking balance"))throw new Error("This installment is larger than the remaining booking balance.");if(error)throw new Error(error.message);revalidatePath("/payments");revalidatePath("/dashboard");
 }
 
 export async function updateExpense(formData: FormData) {
