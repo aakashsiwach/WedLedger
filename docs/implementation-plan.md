@@ -65,7 +65,7 @@ Exit: create a vendor and booking, upload contract, and show correct commitment.
 - [x] Payment proof upload against payment records via private document vault.
 - [x] General expense entry/category, payer attribution and list view.
 - [x] Receipt attachment and expense edit/cancel/archive flows.
-- [x] Database prevents posted installments exceeding booking total and duplicate transaction references.
+- [x] Database prevents posted installments exceeding booking total, duplicate transaction references, and payments against draft/cancelled bookings.
 - [x] Payment edit/reversal flows and user-friendly duplicate-reference/overpayment errors.
 - [x] Basic server-side amount/title validation on booking and payment creation.
 - [x] Database audit events for vendors, bookings, payments, expenses, attachments, weddings, members and invitations.
