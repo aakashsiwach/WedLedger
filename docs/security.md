@@ -32,7 +32,7 @@ Wedding workspaces can contain contracts, personal contact information, payment 
 
 ## Application and deployment
 - [ ] Service-role key never in client code, public env vars, Git, or logs.
-- [x] Server actions validate key fields and amounts; DB constraints/triggers enforce financial and wedding-link integrity.
+- [x] Server actions validate key fields and amounts; DB constraints/triggers enforce financial, wedding-link and actor/payer attribution integrity.
 - [x] PWA service worker only registers on HTTPS; deployment must use HTTPS.
 - [x] GitHub Actions runs install, typecheck, lint and production build; latest verification should be checked on current main SHA.
 - [ ] Auth redirect URLs restricted.
