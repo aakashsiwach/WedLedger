@@ -10,7 +10,7 @@ export async function createWedding(formData: FormData) {
   const name = String(formData.get("name") ?? "").trim();
   const eventDate = String(formData.get("event_date") ?? "").trim() || null;
   const budget = String(formData.get("budget") ?? "").trim();
-  if (name.length < 2 || name.length > 120) throw new Error("Wedding name must be between 2 and 120 characters.");
+  if (name.length < 2 || name.length > 120 || (eventDate !== null && !isValidIsoDate(eventDate))) throw new Error("Enter a valid wedding name and event date.");
   const budgetRupees = budget ? Number(budget) : null;
   if (budgetRupees !== null && (!Number.isFinite(budgetRupees) || budgetRupees < 0 || budgetRupees > 9_000_000_000)) {
     throw new Error("Enter a valid non-negative budget.");
@@ -25,7 +25,8 @@ export async function createWedding(formData: FormData) {
     created_by: user.id,
   });
   if (error) throw new Error(error.message);
-  revalidatePath("/");
+  revalidatePath("/weddings");
+  revalidatePath("/dashboard");
 }
 
 export async function createVendor(formData: FormData) {
@@ -196,7 +197,7 @@ export async function cancelExpense(formData: FormData) {
 
 export async function updateWedding(formData: FormData) {
   const id=String(formData.get("wedding_id")??"");const name=String(formData.get("name")??"").trim();const eventDate=String(formData.get("event_date")??"")||null;const budget=String(formData.get("budget")??"").trim();const rupees=budget?Number(budget):null;
-  if(!id||name.length<2||name.length>120||rupees!==null&&(!Number.isFinite(rupees)||rupees<0||rupees>9_000_000_000))throw new Error("Enter a valid wedding name and budget.");
+  if(!id||name.length<2||name.length>120||eventDate!==null&&!isValidIsoDate(eventDate)||rupees!==null&&(!Number.isFinite(rupees)||rupees<0||rupees>9_000_000_000))throw new Error("Enter a valid wedding name, event date and budget.");
   const supabase=await createSupabaseServerClient();const {data:{user}}=await supabase.auth.getUser();if(!user)redirect("/login");
   const {error}=await supabase.from("weddings").update({name,event_date:eventDate,budget_paise:rupees===null?null:Math.round(rupees*100)}).eq("id",id);
   if(error)throw new Error(error.message);revalidatePath("/weddings");revalidatePath("/dashboard");
@@ -259,10 +260,10 @@ export async function updateVendor(formData: FormData) {
 
 export async function updateBooking(formData: FormData) {
   const id=String(formData.get("booking_id")??"");const title=String(formData.get("title")??"").trim();const amount=Number(formData.get("amount")??0);const bookingDate=String(formData.get("booking_date")??"")||null;const dueDate=String(formData.get("due_date")??"")||null;const status=String(formData.get("status")??"booked");
-  if(!id||title.length<2||title.length>180||!Number.isFinite(amount)||amount<=0||amount>9_000_000_000||!["draft","booked","completed","cancelled"].includes(status))throw new Error("Enter valid booking details.");
+  if(!id||title.length<2||title.length>180||!Number.isFinite(amount)||amount<=0||amount>9_000_000_000||!["draft","booked","completed","cancelled"].includes(status)||bookingDate!==null&&!isValidIsoDate(bookingDate)||dueDate!==null&&!isValidIsoDate(dueDate))throw new Error("Enter valid booking details and dates.");
   const supabase=await createSupabaseServerClient();const {data:{user}}=await supabase.auth.getUser();if(!user)redirect("/login");
-  const {data:booking}=await supabase.from("bookings").select("wedding_id,status").eq("id",id).maybeSingle();if(!booking)throw new Error("Booking not found.");if(booking.status!=="booked"&&booking.status!=="completed")throw new Error("Payments can only be recorded against booked or completed agreements.");
-  const {data:payments}=await supabase.from("payments").select("amount_paise").eq("booking_id",id).eq("status","posted");const paid=(payments??[]).reduce((s,p)=>s+p.amount_paise,0);if(Math.round(amount*100)<paid)throw new Error("Booking total cannot be lower than posted payments. Reverse or reconcile payments first.");
+  const {data:booking}=await supabase.from("bookings").select("wedding_id").eq("id",id).maybeSingle();if(!booking)throw new Error("Booking not found.");
+  const {data:payments,error:paymentsError}=await supabase.from("payments").select("amount_paise").eq("booking_id",id).eq("status","posted");if(paymentsError)throw new Error(paymentsError.message);const paid=(payments??[]).reduce((s,p)=>s+p.amount_paise,0);if(Math.round(amount*100)<paid)throw new Error("Booking total cannot be lower than posted payments. Reverse or reconcile payments first.");
   if((status==="cancelled"||status==="draft")&&paid>0)throw new Error("Reverse posted payments before cancelling or returning this booking to draft.");
   const {error}=await supabase.from("bookings").update({title,agreed_amount_paise:Math.round(amount*100),booking_date:bookingDate,due_date:dueDate,status}).eq("id",id);
   if(error)throw new Error(error.message);revalidatePath("/bookings");revalidatePath("/dashboard");
@@ -270,7 +271,7 @@ export async function updateBooking(formData: FormData) {
 
 export async function updatePayment(formData: FormData) {
   const id=String(formData.get("payment_id")??"");const amount=Number(formData.get("amount")??0);const paidAt=String(formData.get("paid_at")??"");const method=String(formData.get("method")??"");const reference=String(formData.get("reference")??"").trim();const notes=String(formData.get("notes")??"").trim();const paidBy=String(formData.get("paid_by")??"");
-  if(!id||!Number.isFinite(amount)||amount<=0||amount>9_000_000_000||!paidAt||!isPaymentMethod(method))throw new Error("Enter valid payment details.");
+  if(!id||!Number.isFinite(amount)||amount<=0||amount>9_000_000_000||!isValidIsoDate(paidAt)||!isPaymentMethod(method)||reference.length>120||notes.length>2000)throw new Error("Enter valid payment details.");
   const supabase=await createSupabaseServerClient();const {data:{user}}=await supabase.auth.getUser();if(!user)redirect("/login");
   const {data:payment}=await supabase.from("payments").select("wedding_id,status").eq("id",id).maybeSingle();if(!payment)throw new Error("Payment not found.");if(payment.status!=="posted")throw new Error("Only posted payments can be edited; reverse records are retained.");
   const payerId=paidBy||user.id;const {data:member}=await supabase.from("wedding_members").select("id").eq("wedding_id",payment.wedding_id).eq("user_id",payerId).maybeSingle();if(!member)throw new Error("Payer must belong to this wedding.");
@@ -280,8 +281,7 @@ export async function updatePayment(formData: FormData) {
 
 export async function updateExpense(formData: FormData) {
   const id=String(formData.get("expense_id")??"");const title=String(formData.get("title")??"").trim();const amount=Number(formData.get("amount")??0);const date=String(formData.get("expense_date")??"");const category=String(formData.get("category")??"").trim();const method=String(formData.get("payment_method")??"")||null;const notes=String(formData.get("notes")??"").trim();
-  const validDate = (value: string) => /^\\d{4}-\\d{2}-\\d{2}$/.test(value) && !Number.isNaN(Date.parse(value)) && new Date(value).toISOString().slice(0, 10) === value;
-  if(!id||title.length<2||title.length>180||!Number.isFinite(amount)||amount<0||amount>9_000_000_000||!validDate(date)||method&&!["cash","upi","paytm","bank_transfer","card","cheque","other"].includes(method)||category.length>80||notes.length>2000)throw new Error("Enter valid expense details.");
+  if(!id||title.length<2||title.length>180||!Number.isFinite(amount)||amount<0||amount>9_000_000_000||!isValidIsoDate(date)||method&&!isPaymentMethod(method)||category.length>80||notes.length>2000)throw new Error("Enter valid expense details.");
   const supabase=await createSupabaseServerClient();const {data:{user}}=await supabase.auth.getUser();if(!user)redirect("/login");
   const {data:expense}=await supabase.from("expenses").select("wedding_id,status").eq("id",id).maybeSingle();if(!expense)throw new Error("Expense not found.");if(expense.status==="cancelled")throw new Error("Cancelled expenses are read-only.");
   let categoryId:string|null=null;if(category){const {data:existing}=await supabase.from("categories").select("id").eq("wedding_id",expense.wedding_id).eq("name",category).eq("kind","expense").maybeSingle();if(existing)categoryId=existing.id;else{const {data:created,error:categoryError}=await supabase.from("categories").insert({wedding_id:expense.wedding_id,name:category,kind:"expense"}).select("id").single();if(categoryError)throw new Error(categoryError.message);categoryId=created.id;}}
