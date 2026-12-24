@@ -2,12 +2,11 @@
 
 ## Current state
 
-The repository implements email/password auth and recovery, wedding create/edit/archive, vendor/booking/payment/expense CRUD flows, private document upload and signed downloads, email-bound invitations and role management, audit events, live financial dashboard, CSV export, and PWA static caching. Production is deployed at https://wed-ledger.vercel.app. Production verification reported 24 Dec 2026: signup succeeds and login succeeds; creating a wedding workspace from `/weddings` fails with the generic route error screen. Other data-management and storage flows are implemented but have not yet been confirmed in production. A successful Vercel build confirms compilation/deployment only, not database readiness or runtime behavior.
+The application is deployed at https://wed-ledger.vercel.app. Signup and login were reported working on 24 Dec 2026. Workspace creation previously failed with PostgREST reporting that `public.weddings` was missing from the schema cache. This is a production database/configuration issue and cannot be repaired by a frontend deployment alone: verify that Vercel Production points to the intended Supabase project and that its migrations are applied. Other production workflows remain unverified until exercised against that project.
+
+A Vercel Preview build for PR #1 initially failed during TypeScript validation because `src/app/components/mobile-navigation.tsx` called an undefined `hrefFor` function. The PR now replaces that call with the route's defined `item.href`; check the latest Preview deployment after the new commit. The same build reported an unused `wedding` variable warning in `src/app/invitations/page.tsx`; it was non-fatal and remains a cleanup item.
 
 ## Hosting target
-
-The app pins Next.js 15.5.31 and React 19.3.1, including the Next.js December 2026 security fixes. Re-check upstream advisories and update the pinned versions before every production release. See the [official Next.js December 2026 security release](https://nextjs.org/blog/december-2026-security-release).
-
 
 - **Vercel:** Next.js web app hosting and Git deployment. Check current plan terms/limits before commercial use.
 - **Supabase:** PostgreSQL, Auth, and private object storage. Review current quotas, backups, inactivity behavior, and file limits before production.
@@ -28,94 +27,119 @@ Requirements: Node.js 20.9+, npm, and a Supabase project.
 
 Open http://localhost:3000.
 
-Scripts: npm run dev, build, start, lint, typecheck. GitHub Actions CI is configured to run install, typecheck, lint and production build on main pushes and PRs; no successful run has yet been confirmed.
+Scripts: `npm run dev`, `npm run build`, `npm run start`, `npm run lint`, `npm run typecheck`, and `npm run test`. The repository currently has no committed npm lockfile, so CI and Vercel install dependencies with `npm install`; reproducible lockfile-based installs remain a follow-up.
 
 ## Environment
 
     NEXT_PUBLIC_SUPABASE_URL=https://YOUR_PROJECT.supabase.co
     NEXT_PUBLIC_SUPABASE_ANON_KEY=YOUR_PUBLIC_ANON_OR_PUBLISHABLE_KEY
-NEXT_PUBLIC_APP_URL=https://YOUR_VERCEL_OR_CUSTOM_DOMAIN
+    NEXT_PUBLIC_APP_URL=https://YOUR_VERCEL_OR_CUSTOM_DOMAIN
 
 Optional server-only secret (not currently required by the app):
 
     SUPABASE_SERVICE_ROLE_KEY=YOUR_SERVER_ONLY_SECRET
 
-Never prefix service-role credentials with NEXT_PUBLIC_, expose them in client code, or commit them. Prefer user-scoped clients and RLS.
+Never prefix service-role credentials with `NEXT_PUBLIC_`, expose them in client code, or commit them. Prefer user-scoped clients and RLS.
 
 ## Automated production CI/CD
 
-Vercel is connected to GitHub and deploys application commits from `main` automatically. GitHub Actions also runs the repository CI workflow (tests, typecheck, lint, and production build).
+Vercel is connected to GitHub and deploys commits from `main` automatically. Pull requests receive Preview deployments. GitHub Actions runs the repository CI workflow (unit tests, typecheck, lint, and production build).
 
 Production Supabase migrations are automated by `.github/workflows/supabase-migrations.yml`:
 
-- It runs on pushes to `main` that change files under `supabase/migrations/` (or the Supabase config/workflow), and can also be started manually from GitHub Actions using **Run workflow**.
-- It links the configured production Supabase project, applies only pending migrations with `supabase db push`, then prints migration status.
+- It runs after a successful `WedLedger CI` workflow on `main`, or can be started manually using **Run workflow**.
+- It links the configured production Supabase project, applies only pending migrations with `supabase db push --linked --yes`, then prints migration status.
 - A concurrency group prevents two production migration runs from applying at the same time.
 - It does not reset the database or disable RLS.
+- The migration workflow uses the `production` GitHub environment.
 
 ### One-time GitHub setup required
 
-In GitHub repository **Settings → Secrets and variables → Actions**, add these repository or `production` environment secrets (the workflow uses the `production` environment):
+In GitHub repository **Settings → Secrets and variables → Actions**, add these repository or `production` environment secrets:
 
 | Secret | Value |
 | --- | --- |
-| `SUPABASE_ACCESS_TOKEN` | Supabase personal access token created in the Supabase account settings |
+| `SUPABASE_ACCESS_TOKEN` | Supabase personal access token |
 | `SUPABASE_DB_PASSWORD` | Database password for the target Supabase project |
 | `SUPABASE_PROJECT_REF` | Project reference matching `NEXT_PUBLIC_SUPABASE_URL` in Vercel Production |
 
-Do not commit these values or paste them into source files. After adding the secrets, run the **Supabase Database Migrations** workflow once manually from **Actions** to initialize the current production database. Check the run logs and confirm all expected migrations are listed as applied. Future migration commits pushed to `main` will apply automatically. The workflow cannot access the database until these secrets are configured.
+Do not commit these values or paste them into source files. After adding the secrets, run the **Supabase Database Migrations** workflow once manually from **Actions**. Check the logs and confirm every migration is listed as applied. Future migrations merged to `main` will apply after CI succeeds. The workflow cannot access the database until these secrets are configured.
 
 ### Normal developer workflow
 
 1. Add a new, forward-only SQL migration under `supabase/migrations/` with the next timestamp/versioned filename.
 2. Test it against a development Supabase project first.
 3. Merge the migration to `main` after review and CI checks.
-4. GitHub Actions applies pending production migrations; Vercel separately builds and deploys the app commit.
+4. GitHub Actions applies pending migrations; Vercel separately builds and deploys the application commit.
 5. Verify both GitHub Actions and Vercel deployment status. A successful Vercel build alone does not prove migrations succeeded.
 
 ## Supabase initialization
 
-1. Create a Supabase project.
-2. Apply every SQL migration in `supabase/migrations` in filename order (001–020).
-3. Migration 001 creates the core schema, auth profile/owner triggers and wedding-scoped RLS.
-4. Migration 002 creates the private `wedding-documents` bucket and role/path-based Storage policies.
-5. Migration 003 adds audit events for vendors, bookings, payments, expenses and attachments.
-6. Migration 004 adds secure hashed-token, email-bound invitation acceptance.
-7. Migration 005 enforces same-wedding parent/child relationships.
-8. Migration 006 prevents booking overpayments and duplicate payment references.
-9. Migration 007 lets workspace members read display names of fellow members only.
-10. Migration 008 grants authenticated table access while RLS remains the guard.
-11. Migration 009 audits wedding and membership changes.
-12. Migration 010 enforces PDF/JPG/PNG/WebP and a 10 MB Storage limit.
-13. Migration 011 audits invitation lifecycle without storing raw tokens.
-14. Configure Auth site URL and redirect allowlist for `/auth/callback` and `/reset-password/update`.
-15. Set `NEXT_PUBLIC_APP_URL` to the deployed origin for invite links.
-16. Test RLS, role boundaries, Storage paths and financial reconciliation with multiple accounts.
+Apply every SQL migration in `supabase/migrations` in filename order. The current sequence is 001–020:
+
+1. **001** — Core schema, auth profile/owner triggers and wedding-scoped RLS.
+2. **002** — Private `wedding-documents` bucket and role/path-based Storage policies.
+3. **003** — Audit events for vendors, bookings, payments, expenses and attachments.
+4. **004** — Hashed-token, email-bound invitation acceptance.
+5. **005** — Same-wedding parent/child relationship constraints and triggers.
+6. **006** — Booking overpayment and duplicate payment-reference protection.
+7. **007** — Fellow-member display-name visibility.
+8. **008** — Authenticated table grants while RLS remains enabled.
+9. **009** — Wedding and membership audit events.
+10. **010** — PDF/JPG/PNG/WebP and 10 MB Storage upload limits.
+11. **011** — Invitation lifecycle audit events without storing raw tokens.
+12. **012** — Actor and payer attribution integrity.
+13. **013** — Corrected table-specific actor validation trigger.
+14. **014** — Backfill profiles for users created before the profile trigger.
+15. **015** — Secure owner-membership creation and prevent client-forged audit log writes.
+16. **016** — Preserve existing membership roles when an invitation is accepted.
+17. **017** — Harden membership and attachment RLS; protect owner membership.
+18. **018** — Permit owner-membership cascade deletion only when its wedding is being deleted.
+19. **019** — Add read-only platform-admin policies (initially email-based).
+20. **020** — Replace the hard-coded platform-admin email check with the trusted JWT `app_metadata.platform_admin` claim.
+
+After migrations 001–020, provision any platform administrator by setting boolean `{"platform_admin":true}` in that user's Supabase Auth **app_metadata** through trusted administrator tooling. Never set it in `user_metadata` or from client code. The user must refresh their session to receive the updated JWT claim. Remove the claim to revoke access.
+
+Configure Supabase Auth Site URL and redirect allowlist for `/auth/callback` and `/reset-password/update`, including only the exact production and required preview origins. Set `NEXT_PUBLIC_APP_URL` to the deployed origin for invite links.
+
+### Safe production migration procedure
+
+Use the project reference that matches the Supabase URL configured in Vercel Production:
+
+    npx supabase login
+    npx supabase link --project-ref YOUR_PROJECT_REF
+    npx supabase migration list --linked
+    npx supabase db push
+    npx supabase migration list --linked
+
+Confirm all expected migrations are applied to that exact project. Never run `supabase db reset` against production; it can drop and recreate database objects/data. If the table exists but PostgREST reports a stale schema cache, run this in the Supabase SQL Editor:
+
+    NOTIFY pgrst, 'reload schema';
+
+Keep RLS enabled. Do not work around missing tables or policy failures by disabling RLS.
 
 ## Vercel deployment
 
-1. Import aakashsiwach/WedLedger in Vercel.
-2. Select the Next.js preset and repository root.
-3. Add Supabase URL and public key to Preview and Production scopes.
+1. Confirm the Vercel project is linked to `aakashsiwach/WedLedger` and the correct root directory.
+2. Add `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, and `NEXT_PUBLIC_APP_URL` to Preview and Production scopes.
+3. Ensure the Production Supabase project reference matches the project URL configured in Vercel.
 4. Keep any server-only secrets in server environment settings only.
-5. Deploy Preview first and test auth, data access, and uploads.
-6. Deploy Production after smoke tests.
-7. Configure custom domain and Supabase Auth redirects if needed.
-
-No deployment has been triggered as part of this implementation.
+5. Deploy Preview first and verify CI and build logs.
+6. Deploy Production only after database migrations and smoke tests pass.
+7. Configure the custom domain and matching Supabase Auth redirects if needed.
 
 ## Release smoke tests
 
-- [ ] npm install completes and lockfile is committed.
-- [ ] npm run lint, typecheck, and build pass.
+- [ ] `npm install`, `npm run test`, `npm run typecheck`, `npm run lint`, and `npm run build` pass.
 - [ ] Sign in/out and password reset.
 - [ ] Create two wedding workspaces.
-- [ ] Invite user to only one wedding.
+- [ ] Invite a user to only one wedding and accept using the invited email.
 - [ ] Non-member cannot access another wedding's data.
+- [ ] Owner, admin, member, viewer and platform-admin permissions match policy.
 - [ ] Create vendor and booking.
 - [ ] Upload PDF booking document securely.
 - [ ] Add installments and individual proofs.
-- [ ] Paid/outstanding totals reconcile.
+- [ ] Paid/outstanding totals reconcile after partial payments and reversals.
 - [ ] Add expense and receipt; ensure no double counting.
 - [ ] Test file access with guessed UUID/path.
 - [ ] Test desktop and mobile browsers.
@@ -133,51 +157,15 @@ No deployment has been triggered as part of this implementation.
 ## Production verification log (24 Dec 2026)
 
 ### Confirmed working
-
 - Vercel production deployment is reachable at https://wed-ledger.vercel.app.
 - New user signup succeeds.
 - User login succeeds.
 
-### Known issue
+### Known production issue requiring external configuration
+The `/weddings` runtime error was `Could not find the table 'public.weddings' in the schema cache`. This means the Supabase project queried by the deployed app did not expose the expected table to PostgREST. Verify that the Production Vercel environment points to the intended Supabase project and apply the pending migrations to that exact project. The GitHub repository change cannot apply production migrations unless the required GitHub environment secrets are configured and the workflow is run successfully.
 
-- Opening/using /weddings to create a wedding workspace fails and displays the generic “We couldn’t load this page” error screen.
-- Workspace creation is **not** verified as working. Do not record the dashboard, vendors, bookings, payments, expenses, invitations, or document flows as production-working until each has been exercised successfully.
+### PR #1 Preview build issue
+The first Preview build for PR #1 failed with `Type error: Cannot find name 'hrefFor'` in `src/app/components/mobile-navigation.tsx`. The PR branch now uses the declared `item.href` property instead. Verify the latest Vercel Preview deployment and GitHub Actions run before merging; do not infer success from an earlier failed deployment or a later queued deployment.
 
-### Confirmed root cause from Vercel Runtime Logs (24 Dec 2026)
-
-The `/weddings` runtime error is `Could not find the table 'public.weddings' in the schema cache`. This confirms the Supabase project currently queried by the deployed app does not expose the expected `public.weddings` table to PostgREST. The most likely cause is that the repository migrations have not been applied to that exact Supabase project, or Vercel is pointing at a different project than the one initialized.
-
-#### Apply the repository migrations
-
-Run these commands from the WedLedger repository root. Use the project reference that matches the Supabase URL configured in Vercel Production:
-
-```bash
-npx supabase login
-npx supabase link --project-ref YOUR_PROJECT_REF
-npx supabase migration list --linked
-npx supabase db push
-npx supabase migration list --linked
-```
-
-`db push` applies pending migrations from `supabase/migrations` in order. Confirm the migration list shows all expected migrations (001–020) as applied. Do not use `db reset` against production; it can drop and recreate database objects/data.
-
-Afterward, retry `/weddings`. If the table exists in the database but PostgREST still reports a stale schema cache, run this once in the Supabase SQL Editor:
-
-```sql
-NOTIFY pgrst, 'reload schema';
-```
-
-Then retry workspace creation. Keep RLS enabled; do not work around this by disabling policies.
-
-
-### Investigation checklist for workspace creation
-
-1. In Vercel Runtime Logs, reproduce the failure and capture the server-action error and timestamp. The generic error boundary hides the underlying exception from the browser.
-2. Confirm the Production environment contains NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY. The current browser/server Supabase clients read the latter variable; NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY alone is not read by this code.
-3. Confirm all 20 SQL migrations in supabase/migrations have been applied to the same Supabase project referenced by the Production URL. In particular, migration 001 creates profiles, weddings, the new-user profile trigger, the owner-membership trigger, and the initial RLS policies; migration 008 grants authenticated table privileges while RLS remains enabled.
-4. Check that the signed-in user's UUID has a corresponding row in public.profiles. The weddings.created_by column references profiles.id; a missing profile row can prevent workspace insertion.
-5. Verify the authenticated role has INSERT permission on public.weddings and that the authenticated users create wedding RLS policy is present and checks created_by = auth.uid().
-6. Verify the on_wedding_created trigger creates the owner's wedding_members row. The /weddings list query is restricted to workspaces where the signed-in user is a member.
-7. After correcting the underlying issue, retry creating a test workspace and confirm it appears in /weddings and opens from the dashboard.
-
-Do not run migrations a second time manually if they are already recorded as applied. Use the Supabase migration history / CLI status to establish what has run first. Never share database passwords, service-role keys, or other secrets in issue reports.
+### Verification status
+Signup/login were reported working, but workspace creation, cross-workspace isolation, role boundaries, invitation flows, document upload/download, financial reconciliation and exports still need live tests against the correct Supabase project. Record each test only after it passes. Never share database passwords, service-role keys, or other secrets in issue reports.
