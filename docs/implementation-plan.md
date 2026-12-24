@@ -13,7 +13,7 @@ Work is being committed directly to the default `main` branch as requested. No f
 - [x] Private wedding document bucket and member/role-based Storage policies.
 - [ ] Install dependencies locally and confirm npm lockfile.
 - [ ] Run lint, type-check, and production build; fix any issues.
-- [ ] Add automated CI checks.
+- [x] Add GitHub Actions CI workflow for install, type-check, lint, and production build (not yet verified by a run).
 - [x] Add email/password auth page, confirmation callback, sign-out route, and session refresh middleware.\n- [ ] Add loading/error states and production-ready app shell.
 
 **Current limitation:** dashboard metrics/activity/payment cards are illustrative static data. Auth, wedding creation/listing and vendor creation/listing are wired to Supabase. Expense creation/listing now uses Supabase. Private upload/download UI now exists. Invitations, audit events, booking/payment/expense edits and reversals, duplicate warnings, and live dashboard aggregates are still pending. Uploads are limited to PDF/JPG/PNG/WebP and 10 MB. Booking and installment creation/listing now use Supabase. Build and automated tests have not yet been run.
