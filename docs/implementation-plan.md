@@ -10,6 +10,7 @@ Work is being committed directly to the default `main` branch as requested. No f
 - [x] Supabase browser and server client helpers.
 - [x] .env.example and .gitignore.
 - [x] Initial versioned PostgreSQL schema and RLS policies for core tables.
+- [x] Private wedding document bucket and member/role-based Storage policies.
 - [ ] Install dependencies locally and confirm npm lockfile.
 - [ ] Run lint, type-check, and production build; fix any issues.
 - [ ] Add automated CI checks.
