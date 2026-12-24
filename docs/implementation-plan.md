@@ -12,7 +12,7 @@ Work is being committed directly to the default `main` branch as requested. No f
 - [x] Initial versioned PostgreSQL schema and RLS policies for core tables.
 - [x] Private wedding document bucket and member/role-based Storage policies.
 - [ ] Install dependencies locally and confirm npm lockfile.
-- [x] GitHub Actions unit tests, type-check, lint, and production build passed on current application code (run 164); subsequent changes are documentation only.
+- [x] GitHub Actions unit tests, type-check, lint, and production build passed on current main code (run 172); subsequent changes are documentation only.
 - [x] Add GitHub Actions CI workflow for install, type-check, lint, and production build.
 - [x] Add email/password auth page, confirmation callback, sign-out route, and session refresh middleware.
 - [x] Add global loading/error states and responsive app shell.
