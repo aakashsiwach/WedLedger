@@ -2,7 +2,7 @@
 
 ## Current state
 
-The repository now has a Next.js app foundation, package scripts, Supabase client helpers, .env.example, and initial SQL migrations. **It has not yet been built locally or deployed to Vercel in this implementation session.** The dashboard uses demo data. Migrations create core tables, baseline RLS, a private wedding-documents bucket, and member/role-based Storage policies. Auth UI, live CRUD, and file upload flows remain pending.
+The repository now includes Supabase email/password auth, wedding create/list, vendor/booking/payment/expense entry and listing, private document upload with short-lived signed downloads, invitation link creation/acceptance, and an audit timeline. **It has not yet been installed, type-checked, linted, built locally, or deployed to Vercel in this implementation session.** The dashboard overview cards still use demo data.
 
 ## Hosting target
 
