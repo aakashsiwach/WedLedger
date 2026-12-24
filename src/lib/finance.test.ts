@@ -27,4 +27,13 @@ describe("wedding finance reconciliation", () => {
     expect(calculateWeddingFinance([{ id: "b1", agreed_amount_paise: 100, status: "booked" }], [], [], 50).budgetRemainingPaise).toBe(0);
     expect(calculateWeddingFinance([], [], [], null).allocationPercent).toBe(0);
   });
+  it("counts only posted payments and computes each booking balance", () => {
+    const balance = calculateBookingBalance(
+      { id: "b1", agreed_amount_paise: 90_000, status: "completed" },
+      [{ booking_id: "b1", amount_paise: 30_000, status: "posted" }, { booking_id: "b1", amount_paise: 15_000, status: "reversed" }],
+    );
+    expect(balance.paidPaise).toBe(30_000);
+    expect(balance.duePaise).toBe(60_000);
+  });
+
 });
