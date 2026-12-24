@@ -10,6 +10,8 @@ Wedding workspaces can contain contracts, personal contact information, payment 
 - [x] Roles enforced database-side through RLS; UI controls are supplemental.
 - [x] Owner/admin operations use role-protected database policies and server actions.
 - [x] Invitation tokens are random, SHA-256 hashed at rest, email-bound, seven-day expiry and revocable.
+- [x] Platform-wide read access is gated by an administrator-controlled `app_metadata.platform_admin` JWT claim, not a hard-coded email address.
+- [ ] Automated RLS role matrix tests.
 - [ ] Do not trust client-supplied wedding/user/role IDs without authorization.
 
 ## Files
@@ -32,6 +34,7 @@ Wedding workspaces can contain contracts, personal contact information, payment 
 
 ## Application and deployment
 - [ ] Service-role key never in client code, public env vars, Git, or logs.
+- [x] Platform admin status is read from trusted JWT app metadata; ordinary user-editable metadata is not used.
 - [x] Server actions validate key fields and amounts; DB constraints/triggers enforce financial, wedding-link and actor/payer attribution integrity.
 - [x] PWA service worker only registers on HTTPS; deployment must use HTTPS.
 - [x] GitHub Actions runs install, typecheck, lint and production build; latest verification should be checked on current main SHA.
