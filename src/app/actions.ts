@@ -25,3 +25,33 @@ export async function createWedding(formData: FormData) {
   if (error) throw new Error(error.message);
   revalidatePath("/");
 }
+
+export async function createVendor(formData: FormData) {
+  const weddingId = String(formData.get("wedding_id") ?? "").trim();
+  const name = String(formData.get("name") ?? "").trim();
+  const category = String(formData.get("category") ?? "").trim();
+  const contactPerson = String(formData.get("contact_person") ?? "").trim();
+  const phone = String(formData.get("phone") ?? "").trim();
+  const email = String(formData.get("email") ?? "").trim();
+  if (!weddingId || name.length < 2 || name.length > 160) throw new Error("Choose a wedding and enter a valid vendor name.");
+  const supabase = await createSupabaseServerClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) redirect("/login");
+  let categoryId: string | null = null;
+  if (category) {
+    const { data: existing } = await supabase.from("categories").select("id").eq("wedding_id", weddingId).eq("name", category).eq("kind", "vendor").maybeSingle();
+    if (existing) categoryId = existing.id;
+    else {
+      const { data: created, error: categoryError } = await supabase.from("categories").insert({ wedding_id: weddingId, name: category, kind: "vendor" }).select("id").single();
+      if (categoryError) throw new Error(categoryError.message);
+      categoryId = created.id;
+    }
+  }
+  const { error } = await supabase.from("vendors").insert({
+    wedding_id: weddingId, name, category_id: categoryId,
+    contact_person: contactPerson || null, phone: phone || null, email: email || null,
+    created_by: user.id,
+  });
+  if (error) throw new Error(error.message);
+  revalidatePath("/vendors");
+}
