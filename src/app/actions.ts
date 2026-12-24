@@ -85,7 +85,7 @@ export async function createPayment(formData: FormData) {
   const supabase = await createSupabaseServerClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect("/login");
-  const { error } = await supabase.from("payments").insert({ wedding_id:weddingId,booking_id:bookingId,amount_paise:Math.round(amount*100),paid_at:paidAt,method,reference:reference||null,notes:notes||null,paid_by:user.id,recorded_by:user.id });
+  const payerId = paidBy || user.id;\n  const { data: payerMembership } = await supabase.from("wedding_members").select("id").eq("wedding_id",weddingId).eq("user_id",payerId).maybeSingle();\n  if (!payerMembership) throw new Error("The selected payer must be a member of this wedding workspace.");\n  const { error } = await supabase.from("payments").insert({ wedding_id:weddingId,booking_id:bookingId,amount_paise:Math.round(amount*100),paid_at:paidAt,method,reference:reference||null,notes:notes||null,paid_by:payerId,recorded_by:user.id });
   if (error) throw new Error(error.message);
   revalidatePath("/payments");
   revalidatePath("/bookings");
