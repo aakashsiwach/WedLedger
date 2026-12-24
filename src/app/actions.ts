@@ -89,3 +89,30 @@ export async function createPayment(formData: FormData) {
   revalidatePath("/payments");
   revalidatePath("/bookings");
 }
+
+export async function createExpense(formData: FormData) {
+  const weddingId = String(formData.get("wedding_id") ?? "");
+  const title = String(formData.get("title") ?? "").trim();
+  const amount = Number(formData.get("amount") ?? 0);
+  const expenseDate = String(formData.get("expense_date") ?? "") || new Date().toISOString().slice(0,10);
+  const category = String(formData.get("category") ?? "").trim();
+  const method = String(formData.get("payment_method") ?? "") || null;
+  const notes = String(formData.get("notes") ?? "").trim();
+  if (!weddingId || title.length < 2 || title.length > 180 || !Number.isFinite(amount) || amount < 0 || amount > 9_000_000_000) throw new Error("Enter a valid expense title and amount.");
+  const supabase = await createSupabaseServerClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) redirect("/login");
+  let categoryId: string | null = null;
+  if (category) {
+    const { data: existing } = await supabase.from("categories").select("id").eq("wedding_id",weddingId).eq("name",category).eq("kind","expense").maybeSingle();
+    if (existing) categoryId = existing.id;
+    else {
+      const { data: created,error:categoryError } = await supabase.from("categories").insert({wedding_id:weddingId,name:category,kind:"expense"}).select("id").single();
+      if (categoryError) throw new Error(categoryError.message);
+      categoryId = created.id;
+    }
+  }
+  const { error } = await supabase.from("expenses").insert({wedding_id:weddingId,title,amount_paise:Math.round(amount*100),expense_date:expenseDate,category_id:categoryId,payment_method:method,status:"paid",notes:notes||null,paid_by:user.id,recorded_by:user.id});
+  if (error) throw new Error(error.message);
+  revalidatePath("/expenses");
+}
