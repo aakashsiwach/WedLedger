@@ -26,7 +26,8 @@ Work is being committed directly to the default `main` branch as requested. No f
 - [x] Auth callback/session-aware route protection for wedding/vendor screens.
 - [ ] Profile edit screen.
 - [x] Wedding list/create and workspace selection for vendor listing.
-- [ ] Wedding edit/archive and app-wide workspace switcher.
+- [x] Wedding edit/archive screens and active workspace list.
+- [ ] App-wide workspace switcher on every route.
 - [x] Membership/role schema and baseline RLS policies.
 - [ ] Test RLS as owner/admin/member/viewer/non-member with integration tests.
 - [x] Invitation creation with hashed one-time token, seven-day expiry, email-bound acceptance RPC, and share-link UI.
