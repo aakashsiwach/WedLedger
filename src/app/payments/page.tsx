@@ -9,7 +9,7 @@ export default async function PaymentsPage({ searchParams }: { searchParams: Pro
   const {data:weddings}=await supabase.from("weddings").select("id,name").order("created_at",{ascending:false});
   const weddingId=params.wedding&&weddings?.some(w=>w.id===params.wedding)?params.wedding:weddings?.[0]?.id;
   const {data:members}=weddingId?await supabase.from("wedding_members").select("user_id,profile:profiles(display_name)").eq("wedding_id",weddingId):{data:[]};
-  const {data:bookings}=weddingId?await supabase.from("bookings").select("id,title,agreed_amount_paise,vendor:vendors(name)").eq("wedding_id",weddingId).order("created_at",{ascending:false}):{data:[]};
+  const {data:bookings}=weddingId?await supabase.from("bookings").select("id,title,agreed_amount_paise,vendor:vendors(name)").eq("wedding_id",weddingId).in("status",["booked","completed"]).order("created_at",{ascending:false}):{data:[]};
   const paymentQuery=supabase.from("payments").select("id,amount_paise,paid_at,method,reference,notes,status,paid_by,payer:profiles(display_name),booking:bookings(title,vendor:vendors(name))").eq("wedding_id",weddingId??"");
   const paymentResult=weddingId?await (query?paymentQuery.ilike("reference","%"+query+"%"):paymentQuery).order("paid_at",{ascending:false}):null;const payments=paymentResult?.data??[];const error=paymentResult?.error??null;
   const money=(p:number)=>new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",maximumFractionDigits:0}).format(p/100);
