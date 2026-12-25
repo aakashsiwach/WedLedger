@@ -17,7 +17,7 @@ Work is being committed directly to the default `main` branch as requested. No f
 - [x] Add email/password auth page, confirmation callback, sign-out route, and session refresh middleware.
 - [x] Add global loading/error states and responsive app shell.
 
-**Current limitation:** `/preview` is sample data; `/dashboard` is live and reconciles bookings, posted payments, expenses, budget allocation, vendor balances and audit events. Auth/recovery, wedding create/edit/archive, vendor/bookings/payments/expenses CRUD and cancellation/reversal, private uploads/downloads, invitation and role management, activity log, CSV export and PWA foundation are implemented. CI passed unit tests, Playwright E2E discovery, type-check, lint and production build on commit 319fb9c; the 25 Dec 2026 latest CI run failed due to a literal escaped newline in the newly added email validation test. Fixed in commit `9adc412`; CI rerun is pending. Live Supabase/Vercel setup and authenticated integration/browser runs still require isolated environment secrets. Storage accepts PDF/JPG/PNG/WebP up to 10 MB.
+**Current limitation:** `/preview` is sample data; `/dashboard` is live and reconciles bookings, posted payments, expenses, budget allocation, vendor balances and audit events. Auth/recovery, wedding create/edit/archive, vendor/bookings/payments/expenses CRUD and cancellation/reversal, private uploads/downloads, invitation and role management, activity log, CSV export and PWA foundation are implemented. CI passed unit tests, Playwright E2E discovery, type-check, lint and production build on commit 319fb9c; the 25 Dec 2026 CI run 51766741528 on commit `9adc412` has completed unit tests, Playwright E2E discovery, type-check, lint, and production build successfully; workflow cleanup is still in progress, so final conclusion is pending. Live Supabase/Vercel setup and authenticated integration/browser runs still require isolated environment secrets. Storage accepts PDF/JPG/PNG/WebP up to 10 MB.
 
 ## Phase 1 — Auth and workspace isolation
 
@@ -98,20 +98,25 @@ Exit: dashboard matches seeded/live data without double-counting.
 
 - [x] Web app manifest, service worker registration, and static asset caching (no dynamic/private data cached).
 - [x] Basic global loading skeleton and friendly error boundary.
-- [x] Source-level responsive navigation, keyboard-focus and upload status accessibility regression tests.\n- [x] Unit tests for date/email/amount/payment-method validation and ledger pagination filter preservation.
+- [x] Source-level responsive navigation, keyboard-focus and upload status accessibility regression tests.
+- [x] Unit tests for date/email/amount/payment-method validation and ledger pagination filter preservation.
 - [ ] Browser-based WCAG/screen-reader automation and manual audit at supported breakpoints.
 - [x] Storage-side 10 MB and MIME upload limits.
 - [x] Basic storage cleanup on admin deletion.
 - [x] Storage quota feedback and clear orphan-cleanup failure message; upload metadata failure attempts immediate object cleanup.
 - [x] Automated storage inventory/dry-run orphan cleanup CLI (dry-run default; deletion requires explicit confirmation).
 - [x] Baseline security review: RLS, signed URLs, validation, security headers and secret separation.
-- [x] Security audit checklist and configurable RLS role-matrix integration tests added.\n- [x] Manual GitHub Actions workflows for isolated Supabase integration and Playwright E2E.
+- [x] Security audit checklist and configurable RLS role-matrix integration tests added.
+- [x] Manual GitHub Actions workflows for isolated Supabase integration and Playwright E2E.
 - [ ] Independent third-party security audit and execute full RLS matrix.
 - [x] Database/private-storage backup, restore rehearsal and orphan cleanup runbook.
 - [x] Authenticated E2E scenario/runbook for login, invitation, payment, upload and denied access; public route smoke script added.
 - [x] Playwright browser E2E suite and manually dispatched staging workflow for auth/invitation/finance/upload/denial plus mobile navigation checks (execution awaits staging secrets).
 
-## Phase 6 — Deployment\n\n- [x] Deployment smoke-test script and production Supabase URL/project-ref consistency verifier added.\n- [x] Production setup runbook and route smoke workflow documented.
+## Phase 6 — Deployment
+
+- [x] Deployment smoke-test script and production Supabase URL/project-ref consistency verifier added.
+- [x] Production setup runbook and route smoke workflow documented.
 
 - [ ] Verify live Vercel Production connection and settings (cannot be certified from source-only CI).
 - [ ] Configure/verify Preview and Production variables against the correct Supabase project.
@@ -119,7 +124,8 @@ Exit: dashboard matches seeded/live data without double-counting.
 - [ ] Verify auth redirects and email settings.
 - [x] Public deployment route smoke script added.
 - [ ] Run public smoke test against production and authenticated Playwright E2E against isolated staging.
-- [x] Update implementation, testing, deployment, and security docs with production migration and latest CI evidence.\n- [ ] Publish release notes after smoke and staging verification.
+- [x] Update implementation, testing, deployment, and security docs with production migration and latest CI evidence.
+- [ ] Publish release notes after smoke and staging verification.
 
 ## Later enhancements
 
