@@ -24,3 +24,14 @@ describe("responsive and accessibility guardrails",()=>{
     expect(css).toMatch(/\.global-workspace-switcher a:focus-visible/);
   });
 });
+
+  it("keeps active search and ledger filters when moving between pages",()=>{
+    const vendors=root("../src/app/vendors/page.tsx");
+    const bookings=root("../src/app/bookings/page.tsx");
+    const payments=root("../src/app/payments/page.tsx");
+    const expenses=root("../src/app/expenses/page.tsx");
+    expect(vendors).toMatch(/q=\$\{query\}&category=\$\{category\}&status=\$\{status\}&page=\$\{page\+1\}/);
+    expect(bookings).toMatch(/vendor=\$\{vendor\}&status=\$\{status\}&from=\$\{from\}&to=\$\{to\}&page=\$\{page\+1\}/);
+    expect(payments).toMatch(/payer=\$\{payer\}&status=\$\{status\}&vendor=\$\{vendor\}&page=\$\{page\+1\}/);
+    expect(expenses).toMatch(/payer=\$\{payer\}&status=\$\{status\}&category=\$\{category\}&vendor=\$\{vendor\}&page=\$\{page\+1\}/);
+  });
