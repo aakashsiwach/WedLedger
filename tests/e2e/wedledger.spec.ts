@@ -86,3 +86,17 @@ test("login → vendor/booking/payment → private upload → invitation → non
   expect(denied?.status()).toBe(404);
   await owner.close();await invitee.close();await outsider.close();
 });
+
+
+test("mobile layout exposes workspace switcher and bottom navigation",async({browser})=>{
+  test.skip(!configured,"Configure E2E secrets and use an isolated non-production Supabase workspace.");
+  const mobile=await browser.newPage({baseURL:base,viewport:{width:390,height:844}});
+  await signIn(mobile,ownerEmail!,ownerPassword!);
+  await mobile.goto(`/vendors?wedding=${weddingId}`);
+  await expect(mobile.locator(".mobile-navigation")).toBeVisible();
+  await expect(mobile.locator(".global-workspace-switcher")).toBeVisible();
+  await expect(mobile.getByRole("navigation",{name:"Main navigation"})).toBeVisible();
+  await mobile.keyboard.press("Tab");
+  await expect(mobile.locator(":focus")).toBeVisible();
+  await mobile.close();
+});
