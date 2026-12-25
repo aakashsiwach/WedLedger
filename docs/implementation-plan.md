@@ -12,12 +12,12 @@ Work is being committed directly to the default `main` branch as requested. No f
 - [x] Initial versioned PostgreSQL schema and RLS policies for core tables.
 - [x] Private wedding document bucket and member/role-based Storage policies.
 - [ ] Install dependencies locally and confirm npm lockfile.
-- [ ] Re-run CI on latest implementation and confirm unit tests, type-check, lint, production build all pass.
+- [ ] Re-run CI after the latest email-validation fix; latest run failed on the email-length regression test, now corrected in `src/lib/validation.ts` and `tests/validation.test.ts` (rerun pending).
 - [x] Add GitHub Actions CI workflow for install, type-check, lint, and production build.
 - [x] Add email/password auth page, confirmation callback, sign-out route, and session refresh middleware.
 - [x] Add global loading/error states and responsive app shell.
 
-**Current limitation:** `/preview` is sample data; `/dashboard` is live and reconciles bookings, posted payments, expenses, budget allocation, vendor balances and audit events. Auth/recovery, wedding create/edit/archive, vendor/bookings/payments/expenses CRUD and cancellation/reversal, private uploads/downloads, invitation and role management, activity log, CSV export and PWA foundation are implemented. CI passed unit tests, Playwright E2E discovery, type-check, lint and production build on commit 06cfa30; later pagination fixes are being revalidated. Live Supabase/Vercel setup and authenticated integration/browser runs still require isolated environment secrets. Storage accepts PDF/JPG/PNG/WebP up to 10 MB.
+**Current limitation:** `/preview` is sample data; `/dashboard` is live and reconciles bookings, posted payments, expenses, budget allocation, vendor balances and audit events. Auth/recovery, wedding create/edit/archive, vendor/bookings/payments/expenses CRUD and cancellation/reversal, private uploads/downloads, invitation and role management, activity log, CSV export and PWA foundation are implemented. CI passed unit tests, Playwright E2E discovery, type-check, lint and production build on commit 319fb9c; the 25 Dec 2026 latest CI run failed only in a new email validation boundary test, corrected on `main` and awaiting rerun. Live Supabase/Vercel setup and authenticated integration/browser runs still require isolated environment secrets. Storage accepts PDF/JPG/PNG/WebP up to 10 MB.
 
 ## Phase 1 — Auth and workspace isolation
 
@@ -115,11 +115,11 @@ Exit: dashboard matches seeded/live data without double-counting.
 
 - [ ] Verify live Vercel Production connection and settings (cannot be certified from source-only CI).
 - [ ] Configure/verify Preview and Production variables against the correct Supabase project.
-- [ ] Apply migrations 021–022 to the intended Supabase project and verify RLS/Storage.
+- [x] Apply migrations 021–022 to the intended Supabase project and verify migration status (GitHub Actions run 51766096079 succeeded on 25 Dec 2026; remote DB reported up to date and 021/022 plus 202612240001–020 were recorded).
 - [ ] Verify auth redirects and email settings.
 - [x] Public deployment route smoke script added.
 - [ ] Run public smoke test against production and authenticated Playwright E2E against isolated staging.
-- [ ] Publish release notes and update docs.
+- [x] Update implementation, testing, deployment, and security docs with production migration and latest CI evidence.\n- [ ] Publish release notes after smoke and staging verification.
 
 ## Later enhancements
 
