@@ -75,7 +75,20 @@ Migration 019 introduced read-only cross-workspace visibility for a platform adm
 - Activity/audit trail and invitations
 - Installable PWA experience with static-only offline caching
 
-## Recent roadmap implementation (main)\n\n- Global workspace shortcut switcher on authenticated routes.\n- Vendor category/status/search filters; booking vendor/status/date filters; payment payer/status/date filters; expense payer/status/date filters; 25-record server-side pagination.\n- Booking notes for service scope and change review; private signed PDF contract preview and admin attachment management.\n- Atomic owner transfer (former owner becomes admin) and last-admin safeguards.\n- Configurable Supabase RLS role matrix and seeded financial reconciliation integration tests.\n- Responsive/accessibility regression guards, public deployment route smoke script, storage quota/orphan error feedback.\n- Playwright E2E suite and manual workflow for login, vendor/booking/payment, PDF upload, viewer invite/accept and non-member denial; RLS integration workflow; security audit checklist, backup/restore runbook, production env validation, and dry-run-first storage orphan cleanup CLI.\n- Migration 021 provides atomic owner transfer; migration 022 enforces last-admin continuity in the database.\n\nIntegration suites skip without isolated test-project credentials; this is not a pass. Production migrations are now confirmed applied by GitHub Actions, but live workspace/route smoke, isolated role and financial integration tests, authenticated staging browser E2E, independent audit, and actual backup restore rehearsal still require verification. Latest CI run found an overlong email local-part validation test failure; validator and regression test were fixed directly on `main`, and rerun is pending.\n\n## Documentation
+## Recent roadmap implementation (main)
+
+- Global workspace shortcut switcher on authenticated routes.
+- Vendor category/status/search filters; booking vendor/status/date filters; payment payer/status/date filters; expense payer/status/date filters; 25-record server-side pagination.
+- Booking notes for service scope and change review; private signed PDF contract preview and admin attachment management.
+- Atomic owner transfer (former owner becomes admin) and last-admin safeguards.
+- Configurable Supabase RLS role matrix and seeded financial reconciliation integration tests.
+- Responsive/accessibility regression guards, public deployment route smoke script, storage quota/orphan error feedback.
+- Playwright E2E suite and manual workflow for login, vendor/booking/payment, PDF upload, viewer invite/accept and non-member denial; RLS integration workflow; security audit checklist, backup/restore runbook, production env validation, and dry-run-first storage orphan cleanup CLI.
+- Migration 021 provides atomic owner transfer; migration 022 enforces last-admin continuity in the database.
+
+Integration suites skip without isolated test-project credentials; this is not a pass. Production migrations are now confirmed applied by GitHub Actions, but live workspace/route smoke, isolated role and financial integration tests, authenticated staging browser E2E, independent audit, and actual backup restore rehearsal still require verification. CI run 51766741528 on commit `9adc412` has completed unit tests, Playwright E2E discovery, type-check, lint, and production build successfully; the workflow is still finishing post-job cleanup, so its final conclusion is not yet recorded.
+
+## Documentation
 
 - [Product requirements](docs/requirements.md)
 - [Technology and architecture](docs/architecture.md)
@@ -83,7 +96,8 @@ Migration 019 introduced read-only cross-workspace visibility for a platform adm
 - [Database schema and ER model](docs/database.md)
 - [Implementation plan and current status](docs/implementation-plan.md)
 - [Deployment guide](docs/deployment.md)
-- [Security and privacy](docs/security.md)\n- [Static security review and release gates](docs/security-review.md)
+- [Security and privacy](docs/security.md)
+- [Static security review and release gates](docs/security-review.md)
 - [Verification and release test plan](docs/testing.md)
 
 ## Financial and privacy principles
