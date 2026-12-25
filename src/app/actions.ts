@@ -261,7 +261,7 @@ export async function revokeInvitation(formData: FormData) {
 
 export async function updateVendor(formData: FormData) {
   const id=String(formData.get("vendor_id")??"");const name=String(formData.get("name")??"").trim();const category=String(formData.get("category")??"").trim();const contact=String(formData.get("contact_person")??"").trim();const phone=String(formData.get("phone")??"").trim();const email=String(formData.get("email")??"").trim();
-  if(!id||name.length<2||name.length>160||email&&!/^\S+@\S+\.\S+$/.test(email)||phone.length>30)throw new Error("Enter valid vendor details.");
+  if(!id||name.length<2||name.length>160||category.length>80||contact.length>120||email.length>254||email&&!/^\\S+@\\S+\\.\\S+$/.test(email)||phone.length>30)throw new Error("Enter valid vendor details.");
   const supabase=await createSupabaseServerClient();const {data:{user}}=await supabase.auth.getUser();if(!user)redirect("/login");
   const {data:vendor}=await supabase.from("vendors").select("wedding_id").eq("id",id).maybeSingle();if(!vendor)throw new Error("Vendor not found.");
   let categoryId:string|null=null;
