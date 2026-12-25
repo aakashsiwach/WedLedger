@@ -171,15 +171,14 @@ From the repository **Actions** tab, run **WedLedger Production Route Smoke**. T
 - New user signup succeeds.
 - User login succeeds.
 
-### Known production issue requiring external configuration
-The `/weddings` runtime error was `Could not find the table 'public.weddings' in the schema cache`. This means the Supabase project queried by the deployed app did not expose the expected table to PostgREST. Verify that the Production Vercel environment points to the intended Supabase project and apply the pending migrations to that exact project. The GitHub repository change cannot apply production migrations unless the required GitHub environment secrets are configured and the workflow is run successfully.
+### Previously observed production issue (retest pending)
+The `/weddings` route previously reported `Could not find the table 'public.weddings' in the schema cache`. The production migration workflow subsequently completed successfully and reported the database up to date. The historical error is therefore no longer a known pending-migration blocker, but workspace creation has not yet been re-tested with an authenticated user. If it recurs, verify the Vercel Production project reference and table visibility before considering a PostgREST schema reload.
 
 ### PR #1 Preview build issue
 The first Preview build for PR #1 failed with `Type error: Cannot find name 'hrefFor'` in `src/app/components/mobile-navigation.tsx`. The PR branch now uses the declared `item.href` property instead. Verify the latest Vercel Preview deployment and GitHub Actions run before merging; do not infer success from an earlier failed deployment or a later queued deployment.
 
 ### Latest verification status (25 Dec 2026)
 
-- CI run 51766741528: unit tests, Playwright E2E discovery, type-check, lint and production build completed successfully; final workflow conclusion/cleanup was still in progress at last check. [Run](https://github.com/aakashsiwach/WedLedger/actions/runs/51766741528)
 - Public deployment fetch returned the WedLedger sign-in page at `/login`; protected `/weddings`, `/documents` and `/dashboard` routes require authentication. This is a route availability signal, not a full deployment-smoke script pass or authenticated workflow test.
 - Production migration run 51766096079 is successful, but workspace creation and authenticated RLS/financial/document workflows remain release checks.
 
