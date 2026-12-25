@@ -1,0 +1,47 @@
+name: WedLedger Authenticated Browser E2E
+
+on:
+  workflow_dispatch:
+
+jobs:
+  browser-e2e:
+    runs-on: ubuntu-latest
+    environment: supabase-test
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install dependencies
+        run: npm install
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Verify E2E fixture configuration
+        env:
+          E2E_BASE_URL: ${{ secrets.E2E_BASE_URL }}
+          E2E_OWNER_EMAIL: ${{ secrets.E2E_OWNER_EMAIL }}
+          E2E_OWNER_PASSWORD: ${{ secrets.E2E_OWNER_PASSWORD }}
+          E2E_WEDDING_ID: ${{ secrets.E2E_WEDDING_ID }}
+          E2E_INVITEE_EMAIL: ${{ secrets.E2E_INVITEE_EMAIL }}
+          E2E_INVITEE_PASSWORD: ${{ secrets.E2E_INVITEE_PASSWORD }}
+          E2E_NON_MEMBER_EMAIL: ${{ secrets.E2E_NON_MEMBER_EMAIL }}
+          E2E_NON_MEMBER_PASSWORD: ${{ secrets.E2E_NON_MEMBER_PASSWORD }}
+        run: |
+          test -n "$E2E_BASE_URL" && test -n "$E2E_OWNER_EMAIL" && test -n "$E2E_OWNER_PASSWORD"
+          test -n "$E2E_WEDDING_ID" && test -n "$E2E_INVITEE_EMAIL" && test -n "$E2E_INVITEE_PASSWORD"
+          test -n "$E2E_NON_MEMBER_EMAIL" && test -n "$E2E_NON_MEMBER_PASSWORD"
+      - name: Run browser E2E
+        env:
+          E2E_BASE_URL: ${{ secrets.E2E_BASE_URL }}
+          E2E_OWNER_EMAIL: ${{ secrets.E2E_OWNER_EMAIL }}
+          E2E_OWNER_PASSWORD: ${{ secrets.E2E_OWNER_PASSWORD }}
+          E2E_WEDDING_ID: ${{ secrets.E2E_WEDDING_ID }}
+          E2E_INVITEE_EMAIL: ${{ secrets.E2E_INVITEE_EMAIL }}
+          E2E_INVITEE_PASSWORD: ${{ secrets.E2E_INVITEE_PASSWORD }}
+          E2E_NON_MEMBER_EMAIL: ${{ secrets.E2E_NON_MEMBER_EMAIL }}
+          E2E_NON_MEMBER_PASSWORD: ${{ secrets.E2E_NON_MEMBER_PASSWORD }}
+        run: npm run test:e2e
