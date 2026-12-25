@@ -15,9 +15,10 @@ describe.skipIf(!(url&&key&&weddingId&&email&&password))("seeded Supabase financ
     const active=(bookingsResult.data??[]).filter(b=>b.status!=="cancelled");
     const commitment=active.reduce((sum,b)=>sum+b.agreed_amount_paise,0);
     const posted=(paymentsResult.data??[]).filter(p=>p.status==="posted");
-    const paid=posted.reduce((sum,p)=>sum+p.amount_paise,0);
     const paidByBooking=new Map<string,number>();
-    for(const payment of posted){if(payment.booking_id)paidByBooking.set(payment.booking_id,(paidByBooking.get(payment.booking_id)??0)+payment.amount_paise);}
+    const activeBookingIds=new Set(active.map(b=>b.id));
+    for(const payment of posted){if(payment.booking_id){expect(activeBookingIds.has(payment.booking_id)).toBe(true);paidByBooking.set(payment.booking_id,(paidByBooking.get(payment.booking_id)??0)+payment.amount_paise);}}
+    const paid=[...paidByBooking.values()].reduce((sum,amount)=>sum+amount,0);
     for(const booking of active){expect(paidByBooking.get(booking.id)??0).toBeLessThanOrEqual(booking.agreed_amount_paise);}
     const outstanding=active.reduce((sum,b)=>sum+b.agreed_amount_paise-(paidByBooking.get(b.id)??0),0);
     expect(commitment-paid).toBe(outstanding);
