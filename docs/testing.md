@@ -17,7 +17,10 @@ Use separate owner, admin, member, viewer, and non-member accounts.
 - [ ] Owner/admin can invite, revoke, change roles, and remove members.
 - [ ] Member can create/edit finance records but cannot manage roles or invitations.
 - [ ] Viewer can read workspace data but cannot create, edit, archive, or delete records.
-- [x] Owner cannot be demoted or removed through member-management UI.\n- [x] Ownership transfer uses a database RPC; former owner becomes admin.\n- [x] Last admin cannot be demoted or removed through server actions.\n- [ ] Run RLS integration tests with five configured test accounts.
+- [x] Owner cannot be demoted or removed through member-management UI.
+- [x] Ownership transfer uses a database RPC; former owner becomes admin.
+- [x] Last admin cannot be demoted or removed through server actions.
+- [ ] Run RLS integration tests with five configured test accounts.
 - [ ] Invitation is email-bound, hashed at rest, expires after seven days, and can be accepted only once.
 - [ ] Revoked, expired, already accepted, or wrong-email invitations fail safely.
 
@@ -34,7 +37,8 @@ Use separate owner, admin, member, viewer, and non-member accounts.
 - [ ] Cancelled expenses and bookings remain auditable and do not inflate active budget totals.
 
 ## Documents and exports
-- [x] Upload client reports size/MIME errors, quota errors and orphan cleanup failures.\n- [ ] Upload valid PDF, JPG, PNG and WebP files under 10 MB.
+- [x] Upload client reports size/MIME errors, quota errors and orphan cleanup failures.
+- [ ] Upload valid PDF, JPG, PNG and WebP files under 10 MB.
 - [ ] Oversized and unsupported MIME files are rejected by Storage itself.
 - [ ] Storage object paths are wedding UUID scoped; cross-wedding object access fails.
 - [ ] Signed download links expire after 60 seconds and require member access to generate.
@@ -48,6 +52,8 @@ Use separate owner, admin, member, viewer, and non-member accounts.
 - [x] Verify production migration workflow reports remote database up to date and versions 021, 022 plus 202612240001–020 applied (run 51766096079, 25 Dec 2026); still run workspace creation smoke test.
 - [ ] If workspace creation still reports `public.weddings` missing from schema cache after the successful production migration run, verify the Vercel Supabase project reference and table existence, then run `NOTIFY pgrst, 'reload schema';` in Supabase SQL Editor. Never disable RLS as a workaround.
 - [ ] Confirm workspace creation surfaces a helpful setup error for `PGRST205`/`42P01` and a permission-specific message for RLS denial.
-- [ ] Re-run GitHub Actions after the email-validation fix. Latest CI run failed on a test expecting an overlong 245-character local-part to be rejected; validator now enforces the 64-character local-part and domain-label limits.\n- [ ] Run configured RLS and financial integration suites (not skipped).\n- [ ] Run `SMOKE_BASE_URL=https://wed-ledger.vercel.app npm run smoke:deployment`.
+- [x] Re-run GitHub Actions after the email-validation fix: run 51766741528 completed unit tests, Playwright E2E discovery, type-check, lint, and production build successfully on commit `9adc412`; workflow final cleanup/conclusion was still pending at last check.
+- [ ] Run configured RLS and financial integration suites (not skipped).
+- [x] Public production page fetch: `/login` returned the WedLedger sign-in page; `/weddings`, `/documents`, and `/dashboard` require authentication (fetch tool reported login-required). Full script smoke run with direct HTTP status assertions remains pending: `SMOKE_BASE_URL=https://wed-ledger.vercel.app npm run smoke:deployment`.
 - [ ] Deploy to Vercel with public Supabase URL/key and app origin only; no service-role key in client env.
 - [ ] Run smoke tests against deployed environment before inviting family users.
