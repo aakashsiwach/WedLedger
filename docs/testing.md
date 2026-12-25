@@ -49,10 +49,10 @@ Use separate owner, admin, member, viewer, and non-member accounts.
 - [ ] Apply migrations 001–022 to a fresh Supabase project.
 - [ ] Verify Auth redirect URLs, email templates, RLS policies, and private bucket policies.
 - [ ] Confirm the Vercel Production Supabase URL and GitHub migration-workflow project reference identify the same project.
-- [x] Verify production migration workflow reports remote database up to date and versions 021, 022 plus 202612240001–020 applied (run 51766096079, 25 Dec 2026); still run workspace creation smoke test.
+- [x] Verify production migration workflow reports remote database up to date (run [51767356559](https://github.com/aakashsiwach/WedLedger/actions/runs/51767356559)); still run authenticated workspace creation smoke test.
 - [ ] If workspace creation still reports `public.weddings` missing from schema cache after the successful production migration run, verify the Vercel Supabase project reference and table existence, then run `NOTIFY pgrst, 'reload schema';` in Supabase SQL Editor. Never disable RLS as a workaround.
 - [ ] Confirm workspace creation surfaces a helpful setup error for `PGRST205`/`42P01` and a permission-specific message for RLS denial.
-- [x] Re-run GitHub Actions after the email-validation fix: run 51766768751 passed unit tests, Playwright E2E discovery, type-check, lint, and production build on commit `349cb258`.
+- [x] GitHub Actions run [51766768751](https://github.com/aakashsiwach/WedLedger/actions/runs/51766768751) passed unit tests, Playwright E2E discovery, type-check, lint, and production build on commit `349cb258`.
 - [ ] Run configured RLS and financial integration suites (not skipped).
 - [x] Public production page fetch: `/login` returned the WedLedger sign-in page; `/weddings`, `/documents`, and `/dashboard` require authentication (fetch tool reported login-required). Full script smoke run with direct HTTP status assertions remains pending: `SMOKE_BASE_URL=https://wed-ledger.vercel.app npm run smoke:deployment`.
 - [ ] Deploy to Vercel with public Supabase URL/key and app origin only; no service-role key in client env.
