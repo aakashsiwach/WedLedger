@@ -1,13 +1,6 @@
 import { NextResponse } from "next/server";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
-
-function csvCell(value:unknown) {
-  let text=String(value??"");
-  // Prevent spreadsheet formula execution in exported user-controlled fields.
-  if(/^[=+@-]/.test(text))text="'"+text;
-  return '"'+text.replace(/"/g,'""')+'"';
-}
-function csvRow(values:unknown[]){return values.map(csvCell).join(",");}
+import { csvRow } from "@/lib/csv";
 
 export async function GET(request:Request){
  const url=new URL(request.url);const weddingId=url.searchParams.get("wedding");
