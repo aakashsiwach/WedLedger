@@ -27,11 +27,11 @@ This runbook covers Supabase Postgres and the private `wedding-documents` bucket
 ## Orphan object investigation and cleanup
 An orphan is an object in `wedding-documents` without a matching `public.attachments.storage_path` row. An attachment row with a missing object is a broken reference, not an orphan.
 
-1. Use a trusted Supabase admin session or storage inventory export to enumerate object paths. Do not use a service-role key in the browser or commit it.
+1. Use the built-in CLI inventory in a trusted operator shell. Set `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` in a secure secret manager/shell only; never use this key in the browser or commit it.\n   ```sh\n   npm run storage:orphans\n   ```\n   The command is dry-run by default, uses a minimum seven-day grace period, and prints candidate paths only. Review the output with a workspace admin.
 2. Compare the inventory with attachment paths from a database export. Retain the comparison as an audit artifact.
 3. Review candidates with workspace owner/admin and check upload failure logs; use a conservative grace period (at least 7 days) so interrupted uploads or concurrent writes are not mistaken for orphans.
 4. Move approved candidates to a quarantined manifest/list first; delete only after a second review and fresh comparison.
-5. Never bulk-delete by path prefix alone. Keep RLS enabled and ensure files remain wedding-scoped.
+5. After review, remove only the approved candidates using the explicit guarded mode:\n   ```sh\n   npm run storage:orphans -- --delete --confirm\n   ```\n   Never bulk-delete by path prefix alone. Keep RLS enabled and ensure files remain wedding-scoped.
 6. After cleanup, verify all attachment rows have objects and all remaining objects have valid metadata.
 
 ## Incident response
