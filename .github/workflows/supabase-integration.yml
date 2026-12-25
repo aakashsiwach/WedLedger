@@ -34,5 +34,12 @@ jobs:
           RLS_NON_MEMBER_EMAIL: ${{ secrets.RLS_NON_MEMBER_EMAIL }}
           RLS_NON_MEMBER_PASSWORD: ${{ secrets.RLS_NON_MEMBER_PASSWORD }}
         run: |
-          test -n "$SUPABASE_TEST_URL" && test -n "$SUPABASE_TEST_ANON_KEY" && test -n "$SUPABASE_TEST_WEDDING_ID"
+          test -n "$SUPABASE_TEST_URL"
+          test -n "$SUPABASE_TEST_ANON_KEY"
+          test -n "$SUPABASE_TEST_WEDDING_ID"
+          test -n "$RLS_OWNER_EMAIL" && test -n "$RLS_OWNER_PASSWORD"
+          test -n "$RLS_ADMIN_EMAIL" && test -n "$RLS_ADMIN_PASSWORD"
+          test -n "$RLS_MEMBER_EMAIL" && test -n "$RLS_MEMBER_PASSWORD"
+          test -n "$RLS_VIEWER_EMAIL" && test -n "$RLS_VIEWER_PASSWORD"
+          test -n "$RLS_NON_MEMBER_EMAIL" && test -n "$RLS_NON_MEMBER_PASSWORD"
           npm run test -- tests/supabase-rls.integration.test.ts tests/supabase-financial-reconciliation.integration.test.ts
