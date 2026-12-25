@@ -105,7 +105,7 @@ Exit: dashboard matches seeded/live data without double-counting.
 - [x] Storage quota feedback and clear orphan-cleanup failure message; upload metadata failure attempts immediate object cleanup.
 - [ ] Automated storage inventory/dry-run orphan cleanup command.
 - [x] Baseline security review: RLS, signed URLs, validation, security headers and secret separation.
-- [x] Security audit checklist and configurable RLS role-matrix integration tests added.
+- [x] Security audit checklist and configurable RLS role-matrix integration tests added.\n- [x] Manual GitHub Actions workflows for isolated Supabase integration and Playwright E2E.
 - [ ] Independent third-party security audit and execute full RLS matrix.
 - [x] Database/private-storage backup, restore rehearsal and orphan cleanup runbook.
 - [x] Authenticated E2E scenario/runbook for login, invitation, payment, upload and denied access; public route smoke script added.
