@@ -134,6 +134,10 @@ Run `npm run verify:production-config` with the required public app/Supabase env
 6. Deploy Production only after database migrations and smoke tests pass.
 7. Configure the custom domain and matching Supabase Auth redirects if needed.
 
+## Public route smoke workflow
+
+From the repository **Actions** tab, run **WedLedger Production Route Smoke**. The default target is `https://wed-ledger.vercel.app`; optionally provide another deployed origin. It checks the login page and that the workspace, documents and dashboard routes respond without server errors. This does not authenticate a user or validate RLS, financial operations, uploads or invitation flows.
+
 ## Release smoke tests
 
 - [ ] `npm install`, `npm run test`, `npm run typecheck`, `npm run lint`, and `npm run build` pass.
@@ -178,6 +182,11 @@ The first Preview build for PR #1 failed with `Type error: Cannot find name 'hre
 - CI run 51766741528: unit tests, Playwright E2E discovery, type-check, lint and production build completed successfully; final workflow conclusion/cleanup was still in progress at last check. [Run](https://github.com/aakashsiwach/WedLedger/actions/runs/51766741528)
 - Public deployment fetch returned the WedLedger sign-in page at `/login`; protected `/weddings`, `/documents` and `/dashboard` routes require authentication. This is a route availability signal, not a full deployment-smoke script pass or authenticated workflow test.
 - Production migration run 51766096079 is successful, but workspace creation and authenticated RLS/financial/document workflows remain release checks.
+
+## Latest CI verification
+
+- [CI run 51766768751](https://github.com/aakashsiwach/WedLedger/actions/runs/51766768751) passed unit tests, Playwright E2E discovery, type-check, lint and production build on commit `349cb258`.
+- Manual public route smoke workflow was added in commit `eaf5e818`; awaiting a manual run.
 
 ## Verification status
 Signup/login were reported working, but workspace creation, cross-workspace isolation, role boundaries, invitation flows, document upload/download, financial reconciliation and exports still need live tests against the correct Supabase project. Record each test only after it passes. Never share database passwords, service-role keys, or other secrets in issue reports.
