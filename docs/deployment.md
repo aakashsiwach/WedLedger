@@ -4,7 +4,7 @@
 
 The application is deployed at https://wed-ledger.vercel.app. Signup and login were reported working on 24 Dec 2026. Workspace creation previously failed with PostgREST reporting that `public.weddings` was missing from the schema cache. On 25 Dec 2026, the production Supabase migration workflow (run 51766096079) completed successfully, reported the remote database up to date, and listed migrations 021, 022, and 202612240001–020 as applied. This is evidence the migration step is resolved; a live workspace-create smoke test is still required to confirm the earlier schema-cache error is gone. Other production workflows remain unverified.
 
-The earlier Preview build issues (undefined `hrefFor`, unused invitation variable, and CSS alignment warning) were addressed in the source changes already on `main`. The latest CI run on 25 Dec 2026 then failed in a new email-validation boundary test; the validator and test have been corrected in commits `d151343` and `b339839`, and CI rerun is pending.
+The earlier Preview build issues (undefined `hrefFor`, unused invitation variable, and CSS alignment warning) and the email-validation boundary test failure were addressed on `main`. CI run [51766768751](https://github.com/aakashsiwach/WedLedger/actions/runs/51766768751) subsequently passed unit tests, Playwright E2E discovery, type-check, lint and production build. A newer documentation-only CI run is being tracked separately.
 
 ## Hosting target
 
@@ -180,12 +180,12 @@ The first Preview build for PR #1 failed with `Type error: Cannot find name 'hre
 ### Latest verification status (25 Dec 2026)
 
 - Public deployment fetch returned the WedLedger sign-in page at `/login`; protected `/weddings`, `/documents` and `/dashboard` routes require authentication. This is a route availability signal, not a full deployment-smoke script pass or authenticated workflow test.
-- Production migration run 51766096079 is successful, but workspace creation and authenticated RLS/financial/document workflows remain release checks.
+- Production migration run [51767356559](https://github.com/aakashsiwach/WedLedger/actions/runs/51767356559) is successful, but workspace creation and authenticated RLS/financial/document workflows remain release checks.
 
 ## Latest CI verification
 
 - [CI run 51766768751](https://github.com/aakashsiwach/WedLedger/actions/runs/51766768751) passed unit tests, Playwright E2E discovery, type-check, lint and production build on commit `349cb258`.
-- Manual public route smoke workflow was added in commit `eaf5e818`; awaiting a manual run.
+- Manual public route smoke workflow was added in commit `eaf5e818`; awaiting a manual run. The production page fetch confirmed login content and login-required responses for protected routes, but did not execute the status-code smoke script.
 
 ## Verification status
 Signup/login were reported working, but workspace creation, cross-workspace isolation, role boundaries, invitation flows, document upload/download, financial reconciliation and exports still need live tests against the correct Supabase project. Record each test only after it passes. Never share database passwords, service-role keys, or other secrets in issue reports.
