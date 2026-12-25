@@ -11,7 +11,7 @@ Work is being committed directly to the default `main` branch as requested. No f
 - [x] .env.example and .gitignore.
 - [x] Initial versioned PostgreSQL schema and RLS policies for core tables.
 - [x] Private wedding document bucket and member/role-based Storage policies.
-- [ ] Install dependencies locally and confirm npm lockfile.
+- [ ] Install dependencies locally and confirm npm lockfile (repository execution environment currently lacks npm registry/network access).
 - [x] CI verification on current main commit `65faa5fe`; run [51767500130](https://github.com/aakashsiwach/WedLedger/actions/runs/51767500130) passed unit tests, Playwright E2E discovery, type-check, lint and production build.
 - [x] Add GitHub Actions CI workflow for install, type-check, lint, and production build.
 - [x] Add email/password auth page, confirmation callback, sign-out route, and session refresh middleware.
@@ -51,11 +51,11 @@ Exit: multiple users and weddings demonstrate strict isolation; role rules verif
 - [x] Booking cancellation with a guard requiring posted payments to be reversed first.
 - [x] Booking agreement editing with guard against lowering agreed total below posted payments.
 - [x] Booking notes captured/edited/displayed for scope and change review.
-- [x] Booking amendments link to audit timeline for change review; immutable before/after version snapshots remain a future enhancement.
+- [x] Booking amendments link to audit timeline for change review; database migration `202612250001` now records immutable before/after row snapshots and changed-field deltas.
 - [x] Live vendor ledger: commitment, paid, due.
 - [x] Upload PDF/JPG/PNG/WebP attachments against vendors, bookings, payments or expenses with private Storage and short-lived signed downloads.
 - [x] Admin-only attachment deletion and storage cleanup.
-- [x] Inline PDF contract preview via 60-second private signed URL; admin attachment delete remains available.
+- [x] Inline PDF contract preview and image proof preview via 60-second private signed URLs; admin attachment delete remains available.
 - [x] Admin attachment description editing and delete; replacement can be uploaded as a separate file. Image proof preview/version grouping remains a future enhancement.
 - [x] Attachment metadata, exact-one-target constraint, same-wedding link and uploader attribution validation.
 - [x] Database trigger enforces parent/child wedding ownership consistency.
