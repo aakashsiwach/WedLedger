@@ -27,7 +27,7 @@ export async function createWedding(formData: FormData) {
   if (error) {
     // A missing table/schema-cache error is an environment migration problem, not invalid form input.
     if (error.code === "PGRST205" || error.code === "42P01" || /public\.weddings.*schema cache|relation .*weddings.* does not exist/i.test(error.message)) {
-      throw new Error("Wedding workspace creation is temporarily unavailable because the database schema is not up to date. Ask the administrator to apply Supabase migrations 001–022 to the production project and reload the PostgREST schema cache (NOTIFY pgrst, 'reload schema'). Do not disable Row Level Security.");
+      throw new Error("Wedding workspace creation is temporarily unavailable because the database schema is not up to date. Ask the administrator to apply Supabase migrations 001–023 to the production project and reload the PostgREST schema cache (NOTIFY pgrst, 'reload schema'). Do not disable Row Level Security.");
     }
     if (error.code === "42501" || /row-level security/i.test(error.message)) {
       throw new Error("You do not have permission to create a wedding workspace. Confirm your account is signed in and the Supabase workspace-creation RLS policy is applied.");
