@@ -34,7 +34,9 @@ Work is being committed directly to the default `main` branch as requested. No f
 - [x] Invitation revocation and invitation status list.
 - [x] Database audit triggers for workspace edits and family membership changes.
 - [x] Member role update/removal UI with owner protection.
-- [x] Atomic owner transfer RPC; former owner becomes admin.\n- [x] Server actions and a database trigger prevent demoting/removing the last admin, with serialized role changes.\n- [ ] Run configured RLS role matrix in isolated Supabase test project.
+- [x] Atomic owner transfer RPC; former owner becomes admin.
+- [x] Server actions and a database trigger prevent demoting/removing the last admin, with serialized role changes.
+- [ ] Run configured RLS role matrix in isolated Supabase test project.
 
 Exit: multiple users and weddings demonstrate strict isolation; role rules verified.
 
@@ -48,11 +50,13 @@ Exit: multiple users and weddings demonstrate strict isolation; role rules verif
 - [x] Booking creation/list details, agreed amount, dates, status.
 - [x] Booking cancellation with a guard requiring posted payments to be reversed first.
 - [x] Booking agreement editing with guard against lowering agreed total below posted payments.
-- [x] Booking notes captured/edited/displayed for scope and change review.\n- [ ] Immutable change-review history/versioning for booking amendments.
+- [x] Booking notes captured/edited/displayed for scope and change review.
+- [ ] Immutable change-review history/versioning for booking amendments.
 - [x] Live vendor ledger: commitment, paid, due.
 - [x] Upload PDF/JPG/PNG/WebP attachments against vendors, bookings, payments or expenses with private Storage and short-lived signed downloads.
 - [x] Admin-only attachment deletion and storage cleanup.
-- [x] Inline PDF contract preview via 60-second private signed URL; admin attachment delete remains available.\n- [ ] Attachment metadata edit/replace UX and preview for image proofs.
+- [x] Inline PDF contract preview via 60-second private signed URL; admin attachment delete remains available.
+- [ ] Attachment metadata edit/replace UX and preview for image proofs.
 - [x] Attachment metadata, exact-one-target constraint, same-wedding link and uploader attribution validation.
 - [x] Database trigger enforces parent/child wedding ownership consistency.
 
@@ -85,7 +89,8 @@ Exit: three installments have distinct proofs; paid/due reconciles; payer and cr
 - [x] Basic empty/error/loading states.
 - [x] Server-side pagination and query-preserving previous/next links on vendor, booking, payment and expense ledgers.
 - [x] Unit tests for booking/payment/expense reconciliation logic.
-- [x] Configurable seeded Supabase financial reconciliation integration test.\n- [ ] Execute against an isolated seeded Supabase project in CI/release (credentials are not configured in repository CI).
+- [x] Configurable seeded Supabase financial reconciliation integration test.
+- [ ] Execute against an isolated seeded Supabase project in CI/release (credentials are not configured in repository CI).
 
 Exit: dashboard matches seeded/live data without double-counting.
 
@@ -93,14 +98,18 @@ Exit: dashboard matches seeded/live data without double-counting.
 
 - [x] Web app manifest, service worker registration, and static asset caching (no dynamic/private data cached).
 - [x] Basic global loading skeleton and friendly error boundary.
-- [x] Source-level responsive navigation, keyboard-focus and upload status accessibility regression tests.\n- [ ] Browser-based WCAG/screen-reader automation and manual audit at supported breakpoints.
+- [x] Source-level responsive navigation, keyboard-focus and upload status accessibility regression tests.
+- [ ] Browser-based WCAG/screen-reader automation and manual audit at supported breakpoints.
 - [x] Storage-side 10 MB and MIME upload limits.
 - [x] Basic storage cleanup on admin deletion.
-- [x] Storage quota feedback and clear orphan-cleanup failure message; upload metadata failure attempts immediate object cleanup.\n- [ ] Automated storage inventory/dry-run orphan cleanup command.
+- [x] Storage quota feedback and clear orphan-cleanup failure message; upload metadata failure attempts immediate object cleanup.
+- [ ] Automated storage inventory/dry-run orphan cleanup command.
 - [x] Baseline security review: RLS, signed URLs, validation, security headers and secret separation.
-- [x] Security audit checklist and configurable RLS role-matrix integration tests added.\n- [ ] Independent third-party security audit and execute full RLS matrix.
+- [x] Security audit checklist and configurable RLS role-matrix integration tests added.
+- [ ] Independent third-party security audit and execute full RLS matrix.
 - [x] Database/private-storage backup, restore rehearsal and orphan cleanup runbook.
-- [x] Authenticated E2E scenario/runbook for login, invitation, payment, upload and denied access; public route smoke script added.\n- [ ] Automated browser E2E suite for complete auth/invitation/finance/upload/denial flows.
+- [x] Authenticated E2E scenario/runbook for login, invitation, payment, upload and denied access; public route smoke script added.
+- [ ] Automated browser E2E suite for complete auth/invitation/finance/upload/denial flows.
 
 ## Phase 6 — Deployment
 
@@ -108,7 +117,8 @@ Exit: dashboard matches seeded/live data without double-counting.
 - [ ] Configure Preview and Production variables.
 - [ ] Apply migrations to Supabase and verify RLS/Storage.
 - [ ] Verify auth redirects and email settings.
-- [x] Public deployment route smoke script added.\n- [ ] Run smoke test against production and authenticated E2E flows.
+- [x] Public deployment route smoke script added.
+- [ ] Run smoke test against production and authenticated E2E flows.
 - [ ] Publish release notes and update docs.
 
 ## Later enhancements
