@@ -86,7 +86,7 @@ Migration 019 introduced read-only cross-workspace visibility for a platform adm
 - Playwright E2E suite and manual workflow for login, vendor/booking/payment, PDF upload, viewer invite/accept and non-member denial; RLS integration workflow; security audit checklist, backup/restore runbook, production env validation, and dry-run-first storage orphan cleanup CLI.
 - Migration 021 provides atomic owner transfer; migration 022 enforces last-admin continuity in the database.
 
-Integration suites skip without isolated test-project credentials; this is not a pass. Production migrations are now confirmed applied by GitHub Actions, but live workspace/route smoke, isolated role and financial integration tests, authenticated staging browser E2E, independent audit, and actual backup restore rehearsal still require verification. CI run 51766741528 on commit `9adc412` has completed unit tests, Playwright E2E discovery, type-check, lint, and production build successfully; the workflow is still finishing post-job cleanup, so its final conclusion is not yet recorded.
+Integration suites skip without isolated test-project credentials; this is not a pass. Production migrations are now confirmed applied by GitHub Actions, but live workspace/route smoke, isolated role and financial integration tests, authenticated staging browser E2E, independent audit, and actual backup restore rehearsal still require verification. CI run 51766768751 on commit `349cb258` passed unit tests, Playwright E2E discovery, type-check, lint, and production build.
 
 ## Documentation
 
