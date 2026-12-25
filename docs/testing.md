@@ -45,9 +45,9 @@ Use separate owner, admin, member, viewer, and non-member accounts.
 - [ ] Apply migrations 001–022 to a fresh Supabase project.
 - [ ] Verify Auth redirect URLs, email templates, RLS policies, and private bucket policies.
 - [ ] Confirm the Vercel Production Supabase URL and GitHub migration-workflow project reference identify the same project.
-- [ ] Verify `supabase migration list --linked` shows every migration 001–022 applied before smoke testing workspace creation.
-- [ ] If PostgREST reports `public.weddings` missing from schema cache, verify the table exists in the linked database, apply pending migrations, then run `NOTIFY pgrst, 'reload schema';` in Supabase SQL Editor. Never disable RLS as a workaround.
+- [x] Verify production migration workflow reports remote database up to date and versions 021, 022 plus 202612240001–020 applied (run 51766096079, 25 Dec 2026); still run workspace creation smoke test.
+- [ ] If workspace creation still reports `public.weddings` missing from schema cache after the successful production migration run, verify the Vercel Supabase project reference and table existence, then run `NOTIFY pgrst, 'reload schema';` in Supabase SQL Editor. Never disable RLS as a workaround.
 - [ ] Confirm workspace creation surfaces a helpful setup error for `PGRST205`/`42P01` and a permission-specific message for RLS denial.
-- [ ] Run GitHub Actions; unit tests, typecheck, lint, and production build all pass.\n- [ ] Run configured RLS and financial integration suites (not skipped).\n- [ ] Run `SMOKE_BASE_URL=https://wed-ledger.vercel.app npm run smoke:deployment`.
+- [ ] Re-run GitHub Actions after the email-validation fix. Latest CI run failed on a test expecting an overlong 245-character local-part to be rejected; validator now enforces the 64-character local-part and domain-label limits.\n- [ ] Run configured RLS and financial integration suites (not skipped).\n- [ ] Run `SMOKE_BASE_URL=https://wed-ledger.vercel.app npm run smoke:deployment`.
 - [ ] Deploy to Vercel with public Supabase URL/key and app origin only; no service-role key in client env.
 - [ ] Run smoke tests against deployed environment before inviting family users.
