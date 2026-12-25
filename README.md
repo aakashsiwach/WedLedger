@@ -75,7 +75,7 @@ Migration 019 introduced read-only cross-workspace visibility for a platform adm
 - Activity/audit trail and invitations
 - Installable PWA experience with static-only offline caching
 
-## Documentation
+## Recent roadmap implementation (main)\n\n- Global workspace shortcut switcher on authenticated routes.\n- Vendor category/status/search filters; booking vendor/status/date filters; payment payer/status/date filters; expense payer/status/date filters; 25-record server-side pagination.\n- Booking notes for service scope and change review; private signed PDF contract preview and admin attachment management.\n- Atomic owner transfer (former owner becomes admin) and last-admin safeguards.\n- Configurable Supabase RLS role matrix and seeded financial reconciliation integration tests.\n- Responsive/accessibility regression guards, public deployment route smoke script, storage quota/orphan error feedback.\n- Security audit checklist, authenticated E2E scenario guide, and database/private-storage backup/restore runbook.\n\nIntegration suites skip without isolated test-project credentials; this is not a pass. Production migrations, secrets, live role verification, browser E2E, independent audit, and actual backup restore rehearsal still require environment setup and execution.\n\n## Documentation
 
 - [Product requirements](docs/requirements.md)
 - [Technology and architecture](docs/architecture.md)
