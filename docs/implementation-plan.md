@@ -27,14 +27,14 @@ Work is being committed directly to the default `main` branch as requested. No f
 - [x] Profile edit screen.
 - [x] Wedding list/create and workspace selection for vendor listing.
 - [x] Wedding edit/archive screens and active workspace list.
-- [ ] App-wide workspace switcher on every route.
+- [x] App-wide workspace switcher in the authenticated global app shell on every route.
 - [x] Membership/role schema and baseline RLS policies.
 - [ ] Test RLS as owner/admin/member/viewer/non-member with integration tests.
 - [x] Invitation creation with hashed one-time token, seven-day expiry, email-bound acceptance RPC, and share-link UI.
 - [x] Invitation revocation and invitation status list.
 - [x] Database audit triggers for workspace edits and family membership changes.
 - [x] Member role update/removal UI with owner protection.
-- [ ] Confirm owner transfer and last-admin edge cases.
+- [x] Atomic owner transfer RPC; former owner becomes admin.\n- [x] Server actions prevent demoting/removing the last admin.\n- [ ] Run configured RLS role matrix in isolated Supabase test project.
 
 Exit: multiple users and weddings demonstrate strict isolation; role rules verified.
 
@@ -44,15 +44,15 @@ Exit: multiple users and weddings demonstrate strict isolation; role rules verif
 - [x] Vendor create/list, categories, contacts, wedding scoping.
 - [x] Vendor archive (history retained).
 - [x] Vendor detail editing for name, category and contacts.
-- [ ] Advanced vendor filters and search refinements.
+- [x] Vendor name search, category/status filters and 25-row pagination.
 - [x] Booking creation/list details, agreed amount, dates, status.
 - [x] Booking cancellation with a guard requiring posted payments to be reversed first.
 - [x] Booking agreement editing with guard against lowering agreed total below posted payments.
-- [ ] Booking notes and change review.
+- [x] Booking notes captured/edited/displayed for scope and change review.\n- [ ] Immutable change-review history/versioning for booking amendments.
 - [x] Live vendor ledger: commitment, paid, due.
 - [x] Upload PDF/JPG/PNG/WebP attachments against vendors, bookings, payments or expenses with private Storage and short-lived signed downloads.
 - [x] Admin-only attachment deletion and storage cleanup.
-- [ ] Contract-specific preview UX and attachment management.
+- [x] Inline PDF contract preview via 60-second private signed URL; admin attachment delete remains available.\n- [ ] Attachment metadata edit/replace UX and preview for image proofs.
 - [x] Attachment metadata, exact-one-target constraint, same-wedding link and uploader attribution validation.
 - [x] Database trigger enforces parent/child wedding ownership consistency.
 
@@ -80,12 +80,12 @@ Exit: three installments have distinct proofs; paid/due reconciles; payer and cr
 - [x] Commitment vs paid vs outstanding labels based on real records.
 - [x] Search vendors by name, bookings by title, payments by reference, and expenses by title.
 - [x] Upcoming booking balances and overdue due-date highlighting.
-- [ ] Category/vendor/payer/date filters and pagination.
+- [x] Vendor, booking, payment and expense filters (category/status/vendor/payer/date as applicable) and 25-row server-side pagination.
 - [x] Recent activity and authenticated CSV export.
 - [x] Basic empty/error/loading states.
-- [ ] Pagination and deeper filters.
+- [x] Server-side pagination and query-preserving previous/next links on vendor, booking, payment and expense ledgers.
 - [x] Unit tests for booking/payment/expense reconciliation logic.
-- [ ] End-to-end seeded database reconciliation tests.
+- [x] Configurable seeded Supabase financial reconciliation integration test.\n- [ ] Execute against an isolated seeded Supabase project in CI/release (credentials are not configured in repository CI).
 
 Exit: dashboard matches seeded/live data without double-counting.
 
@@ -93,14 +93,14 @@ Exit: dashboard matches seeded/live data without double-counting.
 
 - [x] Web app manifest, service worker registration, and static asset caching (no dynamic/private data cached).
 - [x] Basic global loading skeleton and friendly error boundary.
-- [ ] Responsive and accessibility tests.
+- [x] Source-level responsive navigation, keyboard-focus and upload status accessibility regression tests.\n- [ ] Browser-based WCAG/screen-reader automation and manual audit at supported breakpoints.
 - [x] Storage-side 10 MB and MIME upload limits.
 - [x] Basic storage cleanup on admin deletion.
-- [ ] Quota feedback and orphan cleanup tooling.
+- [x] Storage quota feedback and clear orphan-cleanup failure message; upload metadata failure attempts immediate object cleanup.\n- [ ] Automated storage inventory/dry-run orphan cleanup command.
 - [x] Baseline security review: RLS, signed URLs, validation, security headers and secret separation.
-- [ ] Independent security audit and full RLS test matrix.
-- [ ] Backup/export and restore runbook.
-- [ ] E2E smoke tests for login, invitation, payment, upload, and denied access.
+- [x] Security audit checklist and configurable RLS role-matrix integration tests added.\n- [ ] Independent third-party security audit and execute full RLS matrix.
+- [x] Database/private-storage backup, restore rehearsal and orphan cleanup runbook.
+- [x] Authenticated E2E scenario/runbook for login, invitation, payment, upload and denied access; public route smoke script added.\n- [ ] Automated browser E2E suite for complete auth/invitation/finance/upload/denial flows.
 
 ## Phase 6 — Deployment
 
@@ -108,7 +108,7 @@ Exit: dashboard matches seeded/live data without double-counting.
 - [ ] Configure Preview and Production variables.
 - [ ] Apply migrations to Supabase and verify RLS/Storage.
 - [ ] Verify auth redirects and email settings.
-- [ ] Run smoke tests against deployed app.
+- [x] Public deployment route smoke script added.\n- [ ] Run smoke test against production and authenticated E2E flows.
 - [ ] Publish release notes and update docs.
 
 ## Later enhancements
