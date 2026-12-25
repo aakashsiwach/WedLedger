@@ -35,3 +35,21 @@ describe("responsive and accessibility guardrails",()=>{
     expect(payments).toMatch(/payer=\$\{payer\}&status=\$\{status\}&vendor=\$\{vendor\}&page=\$\{page\+1\}/);
     expect(expenses).toMatch(/payer=\$\{payer\}&status=\$\{status\}&category=\$\{category\}&vendor=\$\{vendor\}&page=\$\{page\+1\}/);
   });
+
+describe("document upload and preview security", () => {
+  it("validates file signatures server-side before storing attachments", () => {
+    const uploadRoute = root("../src/app/documents/upload/route.ts");
+    expect(uploadRoute).toMatch(/MAX_FILE_SIZE = 10 \* 1024 \* 1024/);
+    expect(uploadRoute).toMatch(/hasExpectedSignature/);
+    expect(uploadRoute).toMatch(/file\.arrayBuffer\(\)/);
+    expect(uploadRoute).toMatch(/createSupabaseServerClient/);
+  });
+
+  it("allows previews only for supported PDF and raster image formats", () => {
+    const downloadRoute = root("../src/app/documents/download/route.ts");
+    const documentsPage = root("../src/app/documents/page.tsx");
+    expect(downloadRoute).toMatch(/application\/pdf.*image\/jpeg.*image\/png.*image\/webp/);
+    expect(documentsPage).toMatch(/Preview/);
+    expect(documentsPage).toMatch(/<Image/);
+  });
+});
