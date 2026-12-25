@@ -35,7 +35,7 @@ describe.skipIf(!configured)("Supabase RLS role matrix (configured isolated test
     expect(readError).toBeNull();
     expect(wedding?.id).toBe(weddingId);
 
-    const { data: membership, error: membershipError } = await client.from("wedding_members").select("role").eq("wedding_id", weddingId!).maybeSingle();
+    const { data: { user } } = await client.auth.getUser();\n    const { data: membership, error: membershipError } = await client.from("wedding_members").select("role").eq("wedding_id", weddingId!).eq("user_id", user!.id).maybeSingle();
     expect(membershipError).toBeNull();
     expect(membership?.role).toBe(fixture.role);
 
