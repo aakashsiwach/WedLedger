@@ -75,7 +75,7 @@ Do not commit these values or paste them into source files. After adding the sec
 
 ## Supabase initialization
 
-Apply every SQL migration in `supabase/migrations` in filename order. The current sequence is 001–022:
+Apply every SQL migration in `supabase/migrations` in filename order. The current sequence is 001–023:
 
 1. **001** — Core schema, auth profile/owner triggers and wedding-scoped RLS.
 2. **002** — Private `wedding-documents` bucket and role/path-based Storage policies.
@@ -100,7 +100,7 @@ Apply every SQL migration in `supabase/migrations` in filename order. The curren
 21. **021** — Atomic owner transfer RPC; transfer target becomes owner and former owner becomes admin.
 22. **022** — Database trigger prevents deleting/demoting the last admin, serialized by wedding row lock.
 
-After migrations 001–022, provision any platform administrator by setting boolean `{"platform_admin":true}` in that user's Supabase Auth **app_metadata** through trusted administrator tooling. Never set it in `user_metadata` or from client code. The user must refresh their session to receive the updated JWT claim. Remove the claim to revoke access.
+After migrations 001–023, provision any platform administrator by setting boolean `{"platform_admin":true}` in that user's Supabase Auth **app_metadata** through trusted administrator tooling. Never set it in `user_metadata` or from client code. The user must refresh their session to receive the updated JWT claim. Remove the claim to revoke access.
 
 Configure Supabase Auth Site URL and redirect allowlist for `/auth/callback` and `/reset-password/update`, including only the exact production and required preview origins. Set `NEXT_PUBLIC_APP_URL` to the deployed origin for invite links.
 
