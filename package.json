@@ -11,7 +11,8 @@
     "test": "vitest run",
     "smoke:deployment": "node scripts/deployment-smoke.mjs",
     "verify:production-config": "node scripts/verify-production-config.mjs",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "storage:orphans": "node scripts/storage-orphan-cleanup.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.6.1",
