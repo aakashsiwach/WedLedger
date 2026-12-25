@@ -98,7 +98,7 @@ Exit: dashboard matches seeded/live data without double-counting.
 
 - [x] Web app manifest, service worker registration, and static asset caching (no dynamic/private data cached).
 - [x] Basic global loading skeleton and friendly error boundary.
-- [x] Source-level responsive navigation, keyboard-focus and upload status accessibility regression tests.
+- [x] Source-level responsive navigation, keyboard-focus and upload status accessibility regression tests.\n- [x] Unit tests for date/email/amount/payment-method validation and ledger pagination filter preservation.
 - [ ] Browser-based WCAG/screen-reader automation and manual audit at supported breakpoints.
 - [x] Storage-side 10 MB and MIME upload limits.
 - [x] Basic storage cleanup on admin deletion.
