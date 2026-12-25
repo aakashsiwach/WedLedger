@@ -54,7 +54,7 @@ Available scripts: `npm run dev`, `npm run build`, `npm run start`, `npm run lin
 ## Supabase setup
 
 1. Create a Supabase project.
-2. Apply every SQL migration in `supabase/migrations` in filename order (001–020).
+2. Apply every SQL migration in `supabase/migrations` in filename order (001–021).
 3. For local development, run `supabase start` then `supabase db reset` to apply migrations from the local config. Never use `db reset` against production.
 4. Configure Auth site URL and allowed redirect URLs for `/auth/callback` and `/reset-password/update` on hosted Supabase.
 5. Set `NEXT_PUBLIC_APP_URL` to the deployed origin for invite link generation.
