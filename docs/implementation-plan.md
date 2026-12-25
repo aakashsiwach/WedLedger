@@ -12,12 +12,12 @@ Work is being committed directly to the default `main` branch as requested. No f
 - [x] Initial versioned PostgreSQL schema and RLS policies for core tables.
 - [x] Private wedding document bucket and member/role-based Storage policies.
 - [ ] Install dependencies locally and confirm npm lockfile.
-- [ ] Re-run CI after the latest email-validation fix; latest run failed on the email-length regression test, now corrected in `src/lib/validation.ts` and `tests/validation.test.ts` (rerun pending).
+- [x] Re-run CI after the email-validation fix; run [51766768751](https://github.com/aakashsiwach/WedLedger/actions/runs/51766768751) passed unit tests, Playwright E2E discovery, type-check, lint and production build.
 - [x] Add GitHub Actions CI workflow for install, type-check, lint, and production build.
 - [x] Add email/password auth page, confirmation callback, sign-out route, and session refresh middleware.
 - [x] Add global loading/error states and responsive app shell.
 
-**Current limitation:** `/preview` is sample data; `/dashboard` is live and reconciles bookings, posted payments, expenses, budget allocation, vendor balances and audit events. Auth/recovery, wedding create/edit/archive, vendor/bookings/payments/expenses CRUD and cancellation/reversal, private uploads/downloads, invitation and role management, activity log, CSV export and PWA foundation are implemented. CI passed unit tests, Playwright E2E discovery, type-check, lint and production build on commit 319fb9c; the 25 Dec 2026 CI run 51766741528 on commit `9adc412` has completed unit tests, Playwright E2E discovery, type-check, lint, and production build successfully; workflow cleanup is still in progress, so final conclusion is pending. Live Supabase/Vercel setup and authenticated integration/browser runs still require isolated environment secrets. Storage accepts PDF/JPG/PNG/WebP up to 10 MB.
+**Current limitation:** `/preview` is sample data; `/dashboard` is live and reconciles bookings, posted payments, expenses, budget allocation, vendor balances and audit events. Auth/recovery, wedding create/edit/archive, vendor/bookings/payments/expenses CRUD and cancellation/reversal, private uploads/downloads, invitation and role management, activity log, CSV export and PWA foundation are implemented. CI passed unit tests, Playwright E2E discovery, type-check, lint and production build on run 51766768751 (commit `349cb258`). A newer documentation-only CI run is in progress; it does not invalidate the earlier successful code verification. Live Supabase/Vercel setup and authenticated integration/browser runs still require isolated environment secrets. Storage accepts PDF/JPG/PNG/WebP up to 10 MB.
 
 ## Phase 1 — Auth and workspace isolation
 
@@ -120,11 +120,11 @@ Exit: dashboard matches seeded/live data without double-counting.
 
 - [ ] Verify live Vercel Production connection and settings (cannot be certified from source-only CI).
 - [ ] Configure/verify Preview and Production variables against the correct Supabase project.
-- [x] Apply migrations 021–022 to the intended Supabase project and verify migration status (GitHub Actions run 51766096079 succeeded on 25 Dec 2026; remote DB reported up to date and 021/022 plus 202612240001–020 were recorded).
+- [x] Apply migrations 021–022 to the intended Supabase project and verify migration status (GitHub Actions run [51767356559](https://github.com/aakashsiwach/WedLedger/actions/runs/51767356559) succeeded; remote DB reported up to date).
 - [ ] Verify auth redirects and email settings.
 - [x] Public deployment route smoke script and manual GitHub Actions workflow added.
 - [ ] Run public smoke test against production and authenticated Playwright E2E against isolated staging.
-- [x] Update implementation, testing, deployment, and security docs with production migration and latest CI evidence.
+- [x] Update implementation, testing, deployment, and security docs with production migration and CI evidence.
 - [ ] Publish release notes after smoke and staging verification.
 
 ## Later enhancements
