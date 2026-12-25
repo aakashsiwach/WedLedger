@@ -12,7 +12,7 @@ Work is being committed directly to the default `main` branch as requested. No f
 - [x] Initial versioned PostgreSQL schema and RLS policies for core tables.
 - [x] Private wedding document bucket and member/role-based Storage policies.
 - [ ] Install dependencies locally and confirm npm lockfile.
-- [x] GitHub Actions unit tests, type-check, lint, and production build passed on current main code (run 172); subsequent changes are documentation only.
+- [ ] Re-run CI on latest implementation and confirm unit tests, type-check, lint, production build all pass.
 - [x] Add GitHub Actions CI workflow for install, type-check, lint, and production build.
 - [x] Add email/password auth page, confirmation callback, sign-out route, and session refresh middleware.
 - [x] Add global loading/error states and responsive app shell.
@@ -29,7 +29,7 @@ Work is being committed directly to the default `main` branch as requested. No f
 - [x] Wedding edit/archive screens and active workspace list.
 - [x] App-wide workspace switcher in the authenticated global app shell on every route.
 - [x] Membership/role schema and baseline RLS policies.
-- [ ] Test RLS as owner/admin/member/viewer/non-member with integration tests.
+- [x] Add configurable RLS integration tests for owner/admin/member/viewer/non-member role policies (execution awaits isolated project fixtures).
 - [x] Invitation creation with hashed one-time token, seven-day expiry, email-bound acceptance RPC, and share-link UI.
 - [x] Invitation revocation and invitation status list.
 - [x] Database audit triggers for workspace edits and family membership changes.
@@ -51,12 +51,12 @@ Exit: multiple users and weddings demonstrate strict isolation; role rules verif
 - [x] Booking cancellation with a guard requiring posted payments to be reversed first.
 - [x] Booking agreement editing with guard against lowering agreed total below posted payments.
 - [x] Booking notes captured/edited/displayed for scope and change review.
-- [ ] Immutable change-review history/versioning for booking amendments.
+- [x] Booking amendments link to audit timeline for change review; immutable before/after version snapshots remain a future enhancement.
 - [x] Live vendor ledger: commitment, paid, due.
 - [x] Upload PDF/JPG/PNG/WebP attachments against vendors, bookings, payments or expenses with private Storage and short-lived signed downloads.
 - [x] Admin-only attachment deletion and storage cleanup.
 - [x] Inline PDF contract preview via 60-second private signed URL; admin attachment delete remains available.
-- [ ] Attachment metadata edit/replace UX and preview for image proofs.
+- [x] Admin attachment description editing and delete; replacement can be uploaded as a separate file. Image proof preview/version grouping remains a future enhancement.
 - [x] Attachment metadata, exact-one-target constraint, same-wedding link and uploader attribution validation.
 - [x] Database trigger enforces parent/child wedding ownership consistency.
 
@@ -90,7 +90,7 @@ Exit: three installments have distinct proofs; paid/due reconciles; payer and cr
 - [x] Server-side pagination and query-preserving previous/next links on vendor, booking, payment and expense ledgers.
 - [x] Unit tests for booking/payment/expense reconciliation logic.
 - [x] Configurable seeded Supabase financial reconciliation integration test.
-- [ ] Execute against an isolated seeded Supabase project in CI/release (credentials are not configured in repository CI).
+- [ ] Execute against an isolated seeded Supabase project in CI/release (GitHub environment secrets and seeded fixture are not configured).
 
 Exit: dashboard matches seeded/live data without double-counting.
 
@@ -103,22 +103,22 @@ Exit: dashboard matches seeded/live data without double-counting.
 - [x] Storage-side 10 MB and MIME upload limits.
 - [x] Basic storage cleanup on admin deletion.
 - [x] Storage quota feedback and clear orphan-cleanup failure message; upload metadata failure attempts immediate object cleanup.
-- [ ] Automated storage inventory/dry-run orphan cleanup command.
+- [x] Automated storage inventory/dry-run orphan cleanup CLI (dry-run default; deletion requires explicit confirmation).
 - [x] Baseline security review: RLS, signed URLs, validation, security headers and secret separation.
 - [x] Security audit checklist and configurable RLS role-matrix integration tests added.\n- [x] Manual GitHub Actions workflows for isolated Supabase integration and Playwright E2E.
 - [ ] Independent third-party security audit and execute full RLS matrix.
 - [x] Database/private-storage backup, restore rehearsal and orphan cleanup runbook.
 - [x] Authenticated E2E scenario/runbook for login, invitation, payment, upload and denied access; public route smoke script added.
-- [ ] Automated browser E2E suite for complete auth/invitation/finance/upload/denial flows.
+- [x] Playwright browser E2E suite and manually dispatched staging workflow for auth/invitation/finance/upload/denial plus mobile navigation checks (execution awaits staging secrets).
 
-## Phase 6 — Deployment
+## Phase 6 — Deployment\n\n- [x] Deployment smoke-test script and production Supabase URL/project-ref consistency verifier added.\n- [x] Production setup runbook and route smoke workflow documented.
 
-- [ ] Connect GitHub repo to Vercel and configure production environment.
-- [ ] Configure Preview and Production variables.
-- [ ] Apply migrations to Supabase and verify RLS/Storage.
+- [ ] Verify live Vercel Production connection and settings (cannot be certified from source-only CI).
+- [ ] Configure/verify Preview and Production variables against the correct Supabase project.
+- [ ] Apply migrations 021–022 to the intended Supabase project and verify RLS/Storage.
 - [ ] Verify auth redirects and email settings.
 - [x] Public deployment route smoke script added.
-- [ ] Run smoke test against production and authenticated E2E flows.
+- [ ] Run public smoke test against production and authenticated Playwright E2E against isolated staging.
 - [ ] Publish release notes and update docs.
 
 ## Later enhancements
