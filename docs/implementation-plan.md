@@ -12,7 +12,7 @@ Work is being committed directly to the default `main` branch as requested. No f
 - [x] Initial versioned PostgreSQL schema and RLS policies for core tables.
 - [x] Private wedding document bucket and member/role-based Storage policies.
 - [ ] Install dependencies locally and confirm npm lockfile.
-- [x] Re-run CI after the email-validation fix; run [51766768751](https://github.com/aakashsiwach/WedLedger/actions/runs/51766768751) passed unit tests, Playwright E2E discovery, type-check, lint and production build.
+- [x] CI verification on current main commit `65faa5fe`; run [51767500130](https://github.com/aakashsiwach/WedLedger/actions/runs/51767500130) passed unit tests, Playwright E2E discovery, type-check, lint and production build.
 - [x] Add GitHub Actions CI workflow for install, type-check, lint, and production build.
 - [x] Add email/password auth page, confirmation callback, sign-out route, and session refresh middleware.
 - [x] Add global loading/error states and responsive app shell.
@@ -120,7 +120,7 @@ Exit: dashboard matches seeded/live data without double-counting.
 
 - [ ] Verify live Vercel Production connection and settings (cannot be certified from source-only CI).
 - [ ] Configure/verify Preview and Production variables against the correct Supabase project.
-- [x] Apply migrations 021–022 to the intended Supabase project and verify migration status (GitHub Actions run [51767356559](https://github.com/aakashsiwach/WedLedger/actions/runs/51767356559) succeeded; remote DB reported up to date).
+- [x] Apply migrations 021–022 to the intended Supabase project and verify migration status (GitHub Actions run [51767679636](https://github.com/aakashsiwach/WedLedger/actions/runs/51767679636) succeeded; remote DB reported up to date).
 - [ ] Verify auth redirects and email settings.
 - [x] Public deployment route smoke script and manual GitHub Actions workflow added.
 - [ ] Run public smoke test against production and authenticated Playwright E2E against isolated staging.
