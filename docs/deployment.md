@@ -75,7 +75,7 @@ Do not commit these values or paste them into source files. After adding the sec
 
 ## Supabase initialization
 
-Apply every SQL migration in `supabase/migrations` in filename order. The current sequence is 001–020:
+Apply every SQL migration in `supabase/migrations` in filename order. The current sequence is 001–021:
 
 1. **001** — Core schema, auth profile/owner triggers and wedding-scoped RLS.
 2. **002** — Private `wedding-documents` bucket and role/path-based Storage policies.
@@ -96,9 +96,9 @@ Apply every SQL migration in `supabase/migrations` in filename order. The curren
 17. **017** — Harden membership and attachment RLS; protect owner membership.
 18. **018** — Permit owner-membership cascade deletion only when its wedding is being deleted.
 19. **019** — Add read-only platform-admin policies (initially email-based).
-20. **020** — Replace the hard-coded platform-admin email check with the trusted JWT `app_metadata.platform_admin` claim.
+20. **020** — Replace the hard-coded platform-admin email check with the trusted JWT `app_metadata.platform_admin` claim.\n21. **021** — Atomic owner transfer RPC; transfer target becomes owner and former owner becomes admin.
 
-After migrations 001–020, provision any platform administrator by setting boolean `{"platform_admin":true}` in that user's Supabase Auth **app_metadata** through trusted administrator tooling. Never set it in `user_metadata` or from client code. The user must refresh their session to receive the updated JWT claim. Remove the claim to revoke access.
+After migrations 001–021, provision any platform administrator by setting boolean `{"platform_admin":true}` in that user's Supabase Auth **app_metadata** through trusted administrator tooling. Never set it in `user_metadata` or from client code. The user must refresh their session to receive the updated JWT claim. Remove the claim to revoke access.
 
 Configure Supabase Auth Site URL and redirect allowlist for `/auth/callback` and `/reset-password/update`, including only the exact production and required preview origins. Set `NEXT_PUBLIC_APP_URL` to the deployed origin for invite links.
 
