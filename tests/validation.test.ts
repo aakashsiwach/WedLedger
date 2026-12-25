@@ -11,7 +11,12 @@ describe("server mutation validation helpers",()=>{
   });
 
   it("bounds valid email strings and rejects malformed or whitespace input",()=>{
-    expect(isValidEmail("family@example.in")).toBe(true);\n    expect(isValidEmail("a".repeat(64) + "@example.in")).toBe(true);\n    expect(isValidEmail("a".repeat(65) + "@example.in")).toBe(false);\n    expect(isValidEmail("family@-example.in")).toBe(false);\n    expect(isValidEmail("family@example..in")).toBe(false);\n    expect(isValidEmail("family@@example.in")).toBe(false);
+    expect(isValidEmail("family@example.in")).toBe(true);
+    expect(isValidEmail("a".repeat(64) + "@example.in")).toBe(true);
+    expect(isValidEmail("a".repeat(65) + "@example.in")).toBe(false);
+    expect(isValidEmail("family@-example.in")).toBe(false);
+    expect(isValidEmail("family@example..in")).toBe(false);
+    expect(isValidEmail("family@@example.in")).toBe(false);
     expect(isValidEmail("family name@example.in")).toBe(false);
     expect(isValidEmail("missing-domain@")).toBe(false);
     expect(isValidEmail("x".repeat(245)+"@a.com")).toBe(false);
