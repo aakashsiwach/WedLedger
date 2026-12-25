@@ -83,7 +83,7 @@ Migration 019 introduced read-only cross-workspace visibility for a platform adm
 - [Database schema and ER model](docs/database.md)
 - [Implementation plan and current status](docs/implementation-plan.md)
 - [Deployment guide](docs/deployment.md)
-- [Security and privacy](docs/security.md)
+- [Security and privacy](docs/security.md)\n- [Static security review and release gates](docs/security-review.md)
 - [Verification and release test plan](docs/testing.md)
 
 ## Financial and privacy principles
