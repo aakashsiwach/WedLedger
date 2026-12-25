@@ -15,10 +15,10 @@
 - Public route smoke script and production environment URL/project-ref validation script are present.
 
 ## Outstanding risk / verification
-- [x] Apply migrations 021 and 022 to the intended Supabase project and verify migration status (GitHub Actions run 51766096079, 25 Dec 2026; remote DB up to date).
+- [x] Apply migrations 021 and 022 to the intended Supabase project and verify migration status (GitHub Actions run [51767356559](https://github.com/aakashsiwach/WedLedger/actions/runs/51767356559); remote DB up to date).
 - [ ] Configure and run the isolated Supabase role matrix, including viewer denial, non-member isolation, owner transfer, last-admin prevention and storage-path access.
 - [ ] Configure and run Playwright E2E against a dedicated staging deployment with fresh owner/invitee/non-member test accounts.
-- [ ] Run deployed route smoke and manually compare Vercel Production Supabase URL to GitHub migration workflow project reference.
+- [ ] Run deployed route smoke script and manually compare Vercel Production Supabase URL to GitHub migration workflow project reference. Page-content fetch confirmed login and protected-route authentication behavior, but is not a substitute for the script.
 - [ ] Independent reviewer should inspect live RLS policies, Storage policies, Auth redirects, CSP/security headers, dependencies, CSV formula handling, rate limiting, logging, backup/restore and incident response.
 - [ ] Malware scanning is not included in upload processing; consider a quarantine/scan flow before wider production use.
 - [ ] Restore rehearsal and orphan cleanup should be run in a non-production project before relying on operational recovery.
