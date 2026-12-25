@@ -30,12 +30,12 @@ test("login → vendor/booking/payment → private upload → invitation → non
 
   await owner.goto(`/vendors?wedding=${weddingId}`);
   await owner.getByLabel("Vendor / business name").fill(vendorName);
-  await owner.getByLabel("Category").fill("E2E Test");
+  await owner.locator(".create-wedding").getByLabel("Category").fill("E2E Test");
   await owner.getByRole("button",{name:/Save vendor/}).click();
   await expect(owner.getByText(vendorName)).toBeVisible();
 
   await owner.goto(`/bookings?wedding=${weddingId}`);
-  await owner.getByLabel("Vendor",{exact:true}).selectOption({label:vendorName});
+  await owner.locator(".create-wedding").getByLabel("Vendor",{exact:true}).selectOption({label:vendorName});
   await owner.getByLabel("Booking / service title").fill(bookingTitle);
   await owner.getByLabel("Agreed amount (INR)").fill("1000");
   await owner.getByLabel("Notes / scope / change review").fill("Playwright test booking; scope approved.");
@@ -47,7 +47,7 @@ test("login → vendor/booking/payment → private upload → invitation → non
   const bookingOption=await bookingSelect.locator("option").evaluateAll(options=>options.map(o=>({value:(o as HTMLOptionElement).value,label:o.textContent??""})).find(o=>o.label.includes(bookingTitle)));
   expect(bookingOption?.value).toBeTruthy();
   await bookingSelect.selectOption(bookingOption!.value);
-  await owner.getByLabel("Paid by family member").selectOption({index:1});
+  await owner.getByLabel("Paid by family member").selectOption({index:0});
   await owner.getByLabel("Amount paid (INR)").fill("1");
   await owner.getByLabel("Payment date").fill(new Date().toISOString().slice(0,10));
   await owner.getByLabel("Transaction reference").fill(reference);
