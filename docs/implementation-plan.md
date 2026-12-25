@@ -17,7 +17,7 @@ Work is being committed directly to the default `main` branch as requested. No f
 - [x] Add email/password auth page, confirmation callback, sign-out route, and session refresh middleware.
 - [x] Add global loading/error states and responsive app shell.
 
-**Current limitation:** `/preview` is sample data; `/dashboard` is live and reconciles bookings, posted payments, expenses, budget allocation, vendor balances and audit events. Auth/recovery, wedding create/edit/archive, vendor/bookings/payments/expenses CRUD and cancellation/reversal, private uploads/downloads, invitation and role management, activity log, CSV export and PWA foundation are implemented. CI passed install/typecheck/lint/build on the current application code; subsequent changes are SQL migrations and documentation. Live Supabase/Vercel setup, automated RLS role-matrix and end-to-end security/reconciliation tests remain pending. Storage accepts PDF/JPG/PNG/WebP up to 10 MB.
+**Current limitation:** `/preview` is sample data; `/dashboard` is live and reconciles bookings, posted payments, expenses, budget allocation, vendor balances and audit events. Auth/recovery, wedding create/edit/archive, vendor/bookings/payments/expenses CRUD and cancellation/reversal, private uploads/downloads, invitation and role management, activity log, CSV export and PWA foundation are implemented. CI passed unit tests, Playwright E2E discovery, type-check, lint and production build on commit 06cfa30; later pagination fixes are being revalidated. Live Supabase/Vercel setup and authenticated integration/browser runs still require isolated environment secrets. Storage accepts PDF/JPG/PNG/WebP up to 10 MB.
 
 ## Phase 1 — Auth and workspace isolation
 
