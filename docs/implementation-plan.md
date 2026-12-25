@@ -34,7 +34,7 @@ Work is being committed directly to the default `main` branch as requested. No f
 - [x] Invitation revocation and invitation status list.
 - [x] Database audit triggers for workspace edits and family membership changes.
 - [x] Member role update/removal UI with owner protection.
-- [x] Atomic owner transfer RPC; former owner becomes admin.\n- [x] Server actions prevent demoting/removing the last admin.\n- [ ] Run configured RLS role matrix in isolated Supabase test project.
+- [x] Atomic owner transfer RPC; former owner becomes admin.\n- [x] Server actions and a database trigger prevent demoting/removing the last admin, with serialized role changes.\n- [ ] Run configured RLS role matrix in isolated Supabase test project.
 
 Exit: multiple users and weddings demonstrate strict isolation; role rules verified.
 
