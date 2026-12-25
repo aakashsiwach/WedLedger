@@ -25,3 +25,10 @@
 
 ## Release decision
 **Not security-certified for production financial documents yet.** The code has meaningful defense-in-depth and test/runbook coverage, but live configuration and smoke checks, seeded integration execution, browser E2E execution, restore rehearsal and independent review are still release gates. Do not mark those gates passed until evidence is recorded.
+
+
+## Additional hardening (25 Dec 2026)
+
+- CSV exports now neutralize spreadsheet formula prefixes after leading whitespace/control characters and apply standard CSV quote escaping; regression tests cover the attack shapes.
+- Document uploads now pass through an authenticated server route that enforces the 10 MB limit, allowlisted MIME types, and matching PDF/JPEG/PNG/WebP file signatures before private Storage writes. This is file-type validation, not malware scanning; production malware quarantine remains a release gate until a scanner and worker are configured.
+- Booking updates now produce database-triggered audit events with immutable before/after row snapshots and changed-field deltas through migration `202612250001`.
