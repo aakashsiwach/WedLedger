@@ -101,7 +101,7 @@ Exit: dashboard matches seeded/live data without double-counting.
 - [x] Source-level responsive navigation, keyboard-focus and upload status accessibility regression tests.
 - [x] Unit tests for date/email/amount/payment-method validation and ledger pagination filter preservation.
 - [ ] Browser-based WCAG/screen-reader automation and manual audit at supported breakpoints.
-- [x] Storage-side 10 MB and MIME upload limits.
+- [x] Storage-side 10 MB and MIME upload limits; server upload route additionally validates PDF/JPEG/PNG/WebP file signatures before storing.
 - [x] Basic storage cleanup on admin deletion.
 - [x] Storage quota feedback and clear orphan-cleanup failure message; upload metadata failure attempts immediate object cleanup.
 - [x] Automated storage inventory/dry-run orphan cleanup CLI (dry-run default; deletion requires explicit confirmation).
