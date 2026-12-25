@@ -1,6 +1,6 @@
 # WedLedger — Verification & Release Test Plan
 
-The repository currently has unit tests for the shared integer-paise reconciliation helpers and GitHub Actions for unit tests, type-check, lint and production build. The following tests require a configured Supabase project and multiple test accounts; they are not automated yet.
+The repository has unit/regression tests, configurable Supabase RLS and seeded financial integration suites, and GitHub Actions for unit tests, type-check, lint and production build. Integration suites skip when test-project environment credentials are absent; a skip is not a pass. See [authenticated E2E guide](e2e-testing.md), [security audit checklist](security-audit.md), and [backup/restore runbook](backup-restore.md).
 
 ## Authentication
 - [ ] Sign up, verify email, and sign in.
@@ -17,7 +17,7 @@ Use separate owner, admin, member, viewer, and non-member accounts.
 - [ ] Owner/admin can invite, revoke, change roles, and remove members.
 - [ ] Member can create/edit finance records but cannot manage roles or invitations.
 - [ ] Viewer can read workspace data but cannot create, edit, archive, or delete records.
-- [ ] Owner cannot be demoted or removed through member-management UI.
+- [x] Owner cannot be demoted or removed through member-management UI.\n- [x] Ownership transfer uses a database RPC; former owner becomes admin.\n- [x] Last admin cannot be demoted or removed through server actions.\n- [ ] Run RLS integration tests with five configured test accounts.
 - [ ] Invitation is email-bound, hashed at rest, expires after seven days, and can be accepted only once.
 - [ ] Revoked, expired, already accepted, or wrong-email invitations fail safely.
 
@@ -34,7 +34,7 @@ Use separate owner, admin, member, viewer, and non-member accounts.
 - [ ] Cancelled expenses and bookings remain auditable and do not inflate active budget totals.
 
 ## Documents and exports
-- [ ] Upload valid PDF, JPG, PNG and WebP files under 10 MB.
+- [x] Upload client reports size/MIME errors, quota errors and orphan cleanup failures.\n- [ ] Upload valid PDF, JPG, PNG and WebP files under 10 MB.
 - [ ] Oversized and unsupported MIME files are rejected by Storage itself.
 - [ ] Storage object paths are wedding UUID scoped; cross-wedding object access fails.
 - [ ] Signed download links expire after 60 seconds and require member access to generate.
@@ -48,6 +48,6 @@ Use separate owner, admin, member, viewer, and non-member accounts.
 - [ ] Verify `supabase migration list --linked` shows every migration 001–020 applied before smoke testing workspace creation.
 - [ ] If PostgREST reports `public.weddings` missing from schema cache, verify the table exists in the linked database, apply pending migrations, then run `NOTIFY pgrst, 'reload schema';` in Supabase SQL Editor. Never disable RLS as a workaround.
 - [ ] Confirm workspace creation surfaces a helpful setup error for `PGRST205`/`42P01` and a permission-specific message for RLS denial.
-- [ ] Run GitHub Actions; unit tests, typecheck, lint, and production build all pass.
+- [ ] Run GitHub Actions; unit tests, typecheck, lint, and production build all pass.\n- [ ] Run configured RLS and financial integration suites (not skipped).\n- [ ] Run `SMOKE_BASE_URL=https://wed-ledger.vercel.app npm run smoke:deployment`.
 - [ ] Deploy to Vercel with public Supabase URL/key and app origin only; no service-role key in client env.
 - [ ] Run smoke tests against deployed environment before inviting family users.
