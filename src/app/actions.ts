@@ -234,6 +234,7 @@ export async function updateMemberRole(formData: FormData) {
   const {data:target}=await supabase.from("wedding_members").select("role").eq("id",memberId).eq("wedding_id",weddingId).maybeSingle();
   if(!target)throw new Error("Member not found in this wedding.");
   if(target.role==="owner")throw new Error("The workspace owner role cannot be changed here.");
+  if(target.role==="admin" && role!=="admin") { const {count,error:countError}=await supabase.from("wedding_members").select("id",{count:"exact",head:true}).eq("wedding_id",weddingId).eq("role","admin"); if(countError)throw new Error(countError.message); if((count??0)<=1)throw new Error("Keep at least one administrator. Promote another member before demoting the last admin."); }
   const {error}=await supabase.from("wedding_members").update({role}).eq("id",memberId).eq("wedding_id",weddingId);
   if(error)throw new Error(error.message);revalidatePath("/members");
 }
@@ -245,6 +246,7 @@ export async function removeMember(formData: FormData) {
   const {data:target}=await supabase.from("wedding_members").select("role,user_id").eq("id",memberId).eq("wedding_id",weddingId).maybeSingle();
   if(!target)throw new Error("Member not found.");
   if(target.role==="owner"||target.user_id===user.id)throw new Error("The owner cannot be removed here, and you cannot remove your own access.");
+  if(target.role==="admin") { const {count,error:countError}=await supabase.from("wedding_members").select("id",{count:"exact",head:true}).eq("wedding_id",weddingId).eq("role","admin"); if(countError)throw new Error(countError.message); if((count??0)<=1)throw new Error("Keep at least one administrator. Promote another member before removing the last admin."); }
   const {error}=await supabase.from("wedding_members").delete().eq("id",memberId).eq("wedding_id",weddingId);
   if(error)throw new Error(error.message);revalidatePath("/members");
 }
@@ -307,4 +309,12 @@ export async function deleteAttachment(formData: FormData) {
   const {error:storageError}=await supabase.storage.from("wedding-documents").remove([attachment.storage_path]);if(storageError)throw new Error(storageError.message);
   const {error}=await supabase.from("attachments").delete().eq("id",id);if(error)throw new Error(error.message);
   revalidatePath("/documents");revalidatePath("/activity");
+}
+
+export async function transferWeddingOwner(formData: FormData) {
+  const weddingId=String(formData.get("wedding_id")??"");const memberId=String(formData.get("member_id")??"");
+  if(!weddingId||!memberId)throw new Error("Choose a wedding member to receive ownership.");
+  const supabase=await createSupabaseServerClient();const {data:{user}}=await supabase.auth.getUser();if(!user)redirect("/login");
+  const {error}=await supabase.rpc("transfer_wedding_owner",{target_member_id:memberId,target_wedding_id:weddingId});
+  if(error)throw new Error(error.message);revalidatePath("/weddings");revalidatePath("/members");revalidatePath("/dashboard");
 }
