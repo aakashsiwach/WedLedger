@@ -122,7 +122,7 @@ Exit: dashboard matches seeded/live data without double-counting.
 - [ ] Configure/verify Preview and Production variables against the correct Supabase project.
 - [x] Apply migrations 021–022 to the intended Supabase project and verify migration status (GitHub Actions run 51766096079 succeeded on 25 Dec 2026; remote DB reported up to date and 021/022 plus 202612240001–020 were recorded).
 - [ ] Verify auth redirects and email settings.
-- [x] Public deployment route smoke script added.
+- [x] Public deployment route smoke script and manual GitHub Actions workflow added.
 - [ ] Run public smoke test against production and authenticated Playwright E2E against isolated staging.
 - [x] Update implementation, testing, deployment, and security docs with production migration and latest CI evidence.
 - [ ] Publish release notes after smoke and staging verification.
