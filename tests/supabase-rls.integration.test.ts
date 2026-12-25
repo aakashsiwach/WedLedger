@@ -46,7 +46,7 @@ describe.skipIf(!configured)("Supabase RLS role matrix (configured isolated test
       expect(write.error).not.toBeNull();
     } else {
       expect(write.error).toBeNull();
-      if (write.data?.id) await client.from("vendors").delete().eq("id", write.data.id);
+      if (write.data?.id) await client.from("vendors").update({ status: "archived" }).eq("id", write.data.id);
     }
   });
 });
