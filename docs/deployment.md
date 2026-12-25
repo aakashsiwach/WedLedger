@@ -2,9 +2,9 @@
 
 ## Current state
 
-The application is deployed at https://wed-ledger.vercel.app. Signup and login were reported working on 24 Dec 2026. Workspace creation previously failed with PostgREST reporting that `public.weddings` was missing from the schema cache. This is a production database/configuration issue and cannot be repaired by a frontend deployment alone: verify that Vercel Production points to the intended Supabase project and that its migrations are applied. Other production workflows remain unverified until exercised against that project.
+The application is deployed at https://wed-ledger.vercel.app. Signup and login were reported working on 24 Dec 2026. Workspace creation previously failed with PostgREST reporting that `public.weddings` was missing from the schema cache. On 25 Dec 2026, the production Supabase migration workflow (run 51766096079) completed successfully, reported the remote database up to date, and listed migrations 021, 022, and 202612240001–020 as applied. This is evidence the migration step is resolved; a live workspace-create smoke test is still required to confirm the earlier schema-cache error is gone. Other production workflows remain unverified.
 
-A Vercel Preview build for PR #1 initially failed during TypeScript validation because `src/app/components/mobile-navigation.tsx` called an undefined `hrefFor` function. The PR now replaces that call with the route's defined `item.href`; check the latest Preview deployment after the new commit. That build also reported an unused variable in `src/app/invitations/page.tsx` and an Autoprefixer alignment warning; the latest PR head removes the unused variable and changes the CSS alignment to `flex-end`.
+The earlier Preview build issues (undefined `hrefFor`, unused invitation variable, and CSS alignment warning) were addressed in the source changes already on `main`. The latest CI run on 25 Dec 2026 then failed in a new email-validation boundary test; the validator and test have been corrected in commits `d151343` and `b339839`, and CI rerun is pending.
 
 ## Hosting target
 
