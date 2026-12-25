@@ -118,6 +118,10 @@ Confirm all expected migrations are applied to that exact project. Never run `su
 
 Keep RLS enabled. Do not work around missing tables or policy failures by disabling RLS.
 
+## Local production configuration check
+
+Run `npm run verify:production-config` with the required public app/Supabase environment values and `SUPABASE_PROJECT_REF`. It validates URL formats and compares the Supabase URL project reference with the migration target reference without printing the anon key. It cannot read Vercel's stored environment values or GitHub Actions secrets; manually compare those in provider settings.
+
 ## Vercel deployment
 
 1. Confirm the Vercel project is linked to `aakashsiwach/WedLedger` and the correct root directory.
