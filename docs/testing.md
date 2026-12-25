@@ -42,8 +42,12 @@ Use separate owner, admin, member, viewer, and non-member accounts.
 - [ ] CSV export is scoped to the current member's wedding and user-controlled cells cannot execute spreadsheet formulas.
 
 ## Release checks
-- [ ] Apply migrations 001–012 to a fresh Supabase project.
+- [ ] Apply migrations 001–020 to a fresh Supabase project.
 - [ ] Verify Auth redirect URLs, email templates, RLS policies, and private bucket policies.
+- [ ] Confirm the Vercel Production Supabase URL and GitHub migration-workflow project reference identify the same project.
+- [ ] Verify `supabase migration list --linked` shows every migration 001–020 applied before smoke testing workspace creation.
+- [ ] If PostgREST reports `public.weddings` missing from schema cache, verify the table exists in the linked database, apply pending migrations, then run `NOTIFY pgrst, 'reload schema';` in Supabase SQL Editor. Never disable RLS as a workaround.
+- [ ] Confirm workspace creation surfaces a helpful setup error for `PGRST205`/`42P01` and a permission-specific message for RLS denial.
 - [ ] Run GitHub Actions; unit tests, typecheck, lint, and production build all pass.
 - [ ] Deploy to Vercel with public Supabase URL/key and app origin only; no service-role key in client env.
 - [ ] Run smoke tests against deployed environment before inviting family users.
