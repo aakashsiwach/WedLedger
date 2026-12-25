@@ -9,7 +9,7 @@ declare
   admin_count integer;
 begin
   if old.role <> 'admin' then
-    return case when tg_op = 'DELETE' then old else new end;
+    if tg_op = 'DELETE' then return old; else return new; end if;
   end if;
 
   if tg_op = 'UPDATE' and new.role = 'admin' then
@@ -29,7 +29,7 @@ begin
       using errcode = '23514';
   end if;
 
-  return case when tg_op = 'DELETE' then old else new end;
+  if tg_op = 'DELETE' then return old; else return new; end if;
 end;
 $$;
 
