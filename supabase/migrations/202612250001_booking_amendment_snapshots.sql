@@ -11,10 +11,6 @@ as $$
 declare
   changed_fields jsonb;
 begin
-  if tg_op <> 'UPDATE' then
-    return coalesce(new, old);
-  end if;
-
   select coalesce(jsonb_object_agg(key, jsonb_build_object('before', old_value, 'after', new_value)), '{}'::jsonb)
     into changed_fields
   from (
