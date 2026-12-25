@@ -1,6 +1,6 @@
 # WedLedger Authenticated E2E & Production Smoke Guide
 
-## Required isolated test fixtures
+## Automated Playwright suite\n\nThe repository includes `tests/e2e/wedledger.spec.ts` and a manually dispatched GitHub Actions workflow (`.github/workflows/e2e.yml`). It automates sign-in, vendor and booking creation, payment entry, private PDF upload, viewer invitation/acceptance, and non-member download denial. Configure `E2E_BASE_URL`, `E2E_OWNER_EMAIL`, `E2E_OWNER_PASSWORD`, `E2E_WEDDING_ID`, `E2E_INVITEE_EMAIL`, `E2E_INVITEE_PASSWORD`, `E2E_NON_MEMBER_EMAIL`, and `E2E_NON_MEMBER_PASSWORD` as `supabase-test` environment secrets. The base URL must be a staging deployment linked to a dedicated non-production Supabase project; this flow creates test records and sends a one-time invitation.\n\nRun locally with `npm run test:e2e` after setting those variables and installing Chromium with `npx playwright install chromium`.\n\n## Required isolated test fixtures
 Use a non-production Supabase project with five separate confirmed email/password users: owner, admin, member, viewer and non-member. Seed one wedding owned by the owner and memberships for admin/member/viewer; keep the non-member out of every workspace. Configure:
 
 ```sh
