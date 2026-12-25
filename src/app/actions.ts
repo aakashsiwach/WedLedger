@@ -319,3 +319,15 @@ export async function transferWeddingOwner(formData: FormData) {
   const {error}=await supabase.rpc("transfer_wedding_owner",{target_member_id:memberId,target_wedding_id:weddingId});
   if(error)throw new Error(error.message);revalidatePath("/weddings");revalidatePath("/members");revalidatePath("/dashboard");
 }
+
+
+export async function updateAttachmentDescription(formData: FormData) {
+  const id=String(formData.get("attachment_id")??"");const description=String(formData.get("description")??"").trim();
+  if(!id||description.length>300)throw new Error("Choose an attachment and enter a description up to 300 characters.");
+  const supabase=await createSupabaseServerClient();const {data:{user}}=await supabase.auth.getUser();if(!user)redirect("/login");
+  const {data:attachment}=await supabase.from("attachments").select("id,wedding_id").eq("id",id).maybeSingle();if(!attachment)throw new Error("Attachment not found.");
+  const {data:membership}=await supabase.from("wedding_members").select("role").eq("wedding_id",attachment.wedding_id).eq("user_id",user.id).maybeSingle();
+  if(!membership||!["owner","admin"].includes(membership.role))throw new Error("Only workspace admins can edit attachment metadata.");
+  const {error}=await supabase.from("attachments").update({description:description||null}).eq("id",id);
+  if(error)throw new Error(error.message);revalidatePath("/documents");revalidatePath("/activity");
+}
