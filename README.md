@@ -6,7 +6,7 @@ WedLedger is a responsive wedding finance and document management app for famili
 
 ## Current implementation status
 
-**Active MVP implementation committed to main.** Email/password auth and recovery, wedding workspace create/edit/archive, live vendor/booking/payment/expense entry and editing, private document uploads and signed downloads, family invitation/role management, audit timeline, live finance dashboard, CSV export and PWA static caching are implemented.
+**Active MVP implementation committed to main.** Email/password auth and recovery, wedding workspace create/edit/archive, live vendor/booking/payment/expense entry and editing, private document uploads (server-side signature validation) and signed downloads, family invitation/role management, audit timeline, live finance dashboard, CSV export and PWA static caching are implemented.
 
 The `/preview` route is sample data. Production is deployed at https://wed-ledger.vercel.app. User signup and login were reported working on 24 Dec 2026. Production migration workflow run 51766096079 completed successfully on 25 Dec 2026 and reported the remote database up to date, with migrations 021–022 and 202612240001–020 recorded as applied. A previous `/weddings` attempt reported that `public.weddings` was missing from the PostgREST schema cache; the successful migration run removes pending migrations as the known blocker, but a live workspace-create smoke test is still needed to confirm the route now works. Do not treat other data-management or storage flows as production-verified until exercised against the production project.
 
@@ -82,7 +82,7 @@ Migration 019 introduced read-only cross-workspace visibility for a platform adm
 - Booking notes for service scope and change review; private signed PDF contract preview and admin attachment management.
 - Atomic owner transfer (former owner becomes admin) and last-admin safeguards.
 - Configurable Supabase RLS role matrix and seeded financial reconciliation integration tests.
-- Responsive/accessibility regression guards, public deployment route smoke script, storage quota/orphan error feedback.
+- Responsive/accessibility regression guards, public deployment route smoke script, storage quota/orphan error feedback; CSV formula-injection hardening and server-side file-signature validation for document uploads.
 - Playwright E2E suite and manual workflow for login, vendor/booking/payment, PDF upload, viewer invite/accept and non-member denial; RLS integration workflow; security audit checklist, backup/restore runbook, production env validation, and dry-run-first storage orphan cleanup CLI.
 - Migration 021 provides atomic owner transfer; migration 022 enforces last-admin continuity in the database.
 
