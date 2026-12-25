@@ -41,7 +41,7 @@ describe.skipIf(!configured)("Supabase RLS role matrix (configured isolated test
     expect(membership?.role).toBe(fixture.role);
 
     const probe = `RLS probe ${fixture.role} ${Date.now()}`;
-    const write = await client.from("vendors").insert({ wedding_id: weddingId, name: probe, status: "active" }).select("id").maybeSingle();
+    const write = await client.from("vendors").insert({ wedding_id: weddingId, name: probe, status: "active", created_by: user!.id }).select("id").maybeSingle();
     if (fixture.role === "viewer") {
       expect(write.error).not.toBeNull();
     } else {
