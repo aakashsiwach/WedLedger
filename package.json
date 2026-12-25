@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "smoke:deployment": "node scripts/deployment-smoke.mjs",
-    "verify:production-config": "node scripts/verify-production-config.mjs"
+    "verify:production-config": "node scripts/verify-production-config.mjs",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@supabase/ssr": "^0.6.1",
@@ -27,7 +28,8 @@
     "eslint-config-next": "15.5.31",
     "typescript": "^5.8.2",
     "@eslint/eslintrc": "^3.3.0",
-    "vitest": "^3.0.8"
+    "vitest": "^3.0.8",
+    "@playwright/test": "^1.52.0"
   },
   "engines": {
     "node": ">=20.9.0"
