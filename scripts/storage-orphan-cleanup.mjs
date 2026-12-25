@@ -9,7 +9,7 @@ if(!url||!serviceKey){console.error("Set SUPABASE_URL and server-only SUPABASE_S
 if(!Number.isFinite(graceDays)||graceDays<7){console.error("ORPHAN_GRACE_DAYS must be at least 7.");process.exit(2);}
 if(deleteMode&&!confirmed){console.error("Deletion requires both --delete and --confirm. Dry-run is the default.");process.exit(2);}
 const supabase=createClient(url,serviceKey,{auth:{persistSession:false,autoRefreshToken:false}});
-const attachmentPaths=new Set<string>();
+const attachmentPaths=new Set();
 for(let offset=0;;offset+=1000){
   const {data,error}=await supabase.from("attachments").select("storage_path").range(offset,offset+999);
   if(error){console.error("Could not read attachment inventory:",error.message);process.exit(1);}
