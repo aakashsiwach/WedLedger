@@ -45,7 +45,7 @@ export async function createVendor(formData: FormData) {
   const contactPerson = String(formData.get("contact_person") ?? "").trim();
   const phone = String(formData.get("phone") ?? "").trim();
   const email = String(formData.get("email") ?? "").trim();
-  if (!weddingId || name.length < 2 || name.length > 160 || email && !isValidEmail(email) || phone.length > 30) throw new Error("Choose a wedding and enter a valid vendor name, email and phone.");
+  if (!weddingId || name.length < 2 || name.length > 160 || category.length > 80 || contactPerson.length > 120 || email.length > 254 || email && !isValidEmail(email) || phone.length > 30) throw new Error("Choose a wedding and enter valid vendor name, category, contact, email and phone details.");
   const supabase = await createSupabaseServerClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect("/login");
