@@ -1,0 +1,28 @@
+name: WedLedger Production Route Smoke
+
+on:
+  workflow_dispatch:
+    inputs:
+      base_url:
+        description: "Deployed WedLedger origin"
+        required: false
+        default: "https://wed-ledger.vercel.app"
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check public and protected routes
+        env:
+          SMOKE_BASE_URL: ${{ inputs.base_url }}
+        run: npm run smoke:deployment
