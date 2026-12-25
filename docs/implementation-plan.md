@@ -86,6 +86,7 @@ Exit: three installments have distinct proofs; paid/due reconciles; payer and cr
 - [x] Upcoming booking balances and overdue due-date highlighting.
 - [x] Vendor, booking, payment and expense filters (category/status/vendor/payer/date as applicable) and 25-row server-side pagination.
 - [x] Recent activity and authenticated CSV export.
+- [x] CSV formula-injection protection for leading formula operators, whitespace and control characters, covered by unit tests.
 - [x] Basic empty/error/loading states.
 - [x] Server-side pagination and query-preserving previous/next links on vendor, booking, payment and expense ledgers.
 - [x] Unit tests for booking/payment/expense reconciliation logic.
@@ -102,6 +103,7 @@ Exit: dashboard matches seeded/live data without double-counting.
 - [x] Unit tests for date/email/amount/payment-method validation and ledger pagination filter preservation.
 - [ ] Browser-based WCAG/screen-reader automation and manual audit at supported breakpoints.
 - [x] Storage-side 10 MB and MIME upload limits; server upload route additionally validates PDF/JPEG/PNG/WebP file signatures before storing.
+- [ ] Malware scanning/quarantine remains gated on selecting and configuring a scanning service plus asynchronous worker; signature checks are not malware detection.
 - [x] Basic storage cleanup on admin deletion.
 - [x] Storage quota feedback and clear orphan-cleanup failure message; upload metadata failure attempts immediate object cleanup.
 - [x] Automated storage inventory/dry-run orphan cleanup CLI (dry-run default; deletion requires explicit confirmation).
