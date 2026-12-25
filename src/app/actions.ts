@@ -75,11 +75,12 @@ export async function createBooking(formData: FormData) {
   const amount = Number(formData.get("amount") ?? 0);
   const bookingDate = String(formData.get("booking_date") ?? "") || null;
   const dueDate = String(formData.get("due_date") ?? "") || null;
-  if (!weddingId || !vendorId || title.length < 2 || !Number.isFinite(amount) || amount <= 0 || amount > 9_000_000_000) throw new Error("Please provide a vendor, booking title and valid amount.");
+  const notes = String(formData.get("notes") ?? "").trim();
+  if (!weddingId || !vendorId || title.length < 2 || title.length > 180 || !Number.isFinite(amount) || amount <= 0 || amount > 9_000_000_000 || notes.length > 2000 || bookingDate && !isValidIsoDate(bookingDate) || dueDate && !isValidIsoDate(dueDate)) throw new Error("Please provide a vendor, booking title, valid amount, dates and notes.");
   const supabase = await createSupabaseServerClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect("/login");
-  const { error } = await supabase.from("bookings").insert({ wedding_id:weddingId,vendor_id:vendorId,title,agreed_amount_paise:Math.round(amount*100),booking_date:bookingDate,due_date:dueDate,created_by:user.id });
+  const { error } = await supabase.from("bookings").insert({ wedding_id:weddingId,vendor_id:vendorId,title,agreed_amount_paise:Math.round(amount*100),booking_date:bookingDate,due_date:dueDate,notes:notes||null,created_by:user.id });
   if (error) throw new Error(error.message);
   revalidatePath("/bookings");
 }
@@ -270,13 +271,13 @@ export async function updateVendor(formData: FormData) {
 }
 
 export async function updateBooking(formData: FormData) {
-  const id=String(formData.get("booking_id")??"");const title=String(formData.get("title")??"").trim();const amount=Number(formData.get("amount")??0);const bookingDate=String(formData.get("booking_date")??"")||null;const dueDate=String(formData.get("due_date")??"")||null;const status=String(formData.get("status")??"booked");
-  if(!id||title.length<2||title.length>180||!Number.isFinite(amount)||amount<=0||amount>9_000_000_000||!["draft","booked","completed","cancelled"].includes(status)||bookingDate!==null&&!isValidIsoDate(bookingDate)||dueDate!==null&&!isValidIsoDate(dueDate))throw new Error("Enter valid booking details and dates.");
+  const id=String(formData.get("booking_id")??"");const title=String(formData.get("title")??"").trim();const amount=Number(formData.get("amount")??0);const bookingDate=String(formData.get("booking_date")??"")||null;const dueDate=String(formData.get("due_date")??"")||null;const notes=String(formData.get("notes")??"").trim();const status=String(formData.get("status")??"booked");
+  if(!id||title.length<2||title.length>180||!Number.isFinite(amount)||amount<=0||amount>9_000_000_000||!["draft","booked","completed","cancelled"].includes(status)||bookingDate!==null&&!isValidIsoDate(bookingDate)||dueDate!==null&&!isValidIsoDate(dueDate)||notes.length>2000)throw new Error("Enter valid booking details, dates and notes.");
   const supabase=await createSupabaseServerClient();const {data:{user}}=await supabase.auth.getUser();if(!user)redirect("/login");
   const {data:booking}=await supabase.from("bookings").select("wedding_id").eq("id",id).maybeSingle();if(!booking)throw new Error("Booking not found.");
   const {data:payments,error:paymentsError}=await supabase.from("payments").select("amount_paise").eq("booking_id",id).eq("status","posted");if(paymentsError)throw new Error(paymentsError.message);const paid=(payments??[]).reduce((s,p)=>s+p.amount_paise,0);if(Math.round(amount*100)<paid)throw new Error("Booking total cannot be lower than posted payments. Reverse or reconcile payments first.");
   if((status==="cancelled"||status==="draft")&&paid>0)throw new Error("Reverse posted payments before cancelling or returning this booking to draft.");
-  const {error}=await supabase.from("bookings").update({title,agreed_amount_paise:Math.round(amount*100),booking_date:bookingDate,due_date:dueDate,status}).eq("id",id);
+  const {error}=await supabase.from("bookings").update({title,agreed_amount_paise:Math.round(amount*100),booking_date:bookingDate,due_date:dueDate,status,notes:notes||null}).eq("id",id);
   if(error)throw new Error(error.message);revalidatePath("/bookings");revalidatePath("/dashboard");
 }
 
