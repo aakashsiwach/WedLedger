@@ -96,7 +96,9 @@ Apply every SQL migration in `supabase/migrations` in filename order. The curren
 17. **017** — Harden membership and attachment RLS; protect owner membership.
 18. **018** — Permit owner-membership cascade deletion only when its wedding is being deleted.
 19. **019** — Add read-only platform-admin policies (initially email-based).
-20. **020** — Replace the hard-coded platform-admin email check with the trusted JWT `app_metadata.platform_admin` claim.\n21. **021** — Atomic owner transfer RPC; transfer target becomes owner and former owner becomes admin.\n22. **022** — Database trigger prevents deleting/demoting the last admin, serialized by wedding row lock.
+20. **020** — Replace the hard-coded platform-admin email check with the trusted JWT `app_metadata.platform_admin` claim.
+21. **021** — Atomic owner transfer RPC; transfer target becomes owner and former owner becomes admin.
+22. **022** — Database trigger prevents deleting/demoting the last admin, serialized by wedding row lock.
 
 After migrations 001–022, provision any platform administrator by setting boolean `{"platform_admin":true}` in that user's Supabase Auth **app_metadata** through trusted administrator tooling. Never set it in `user_metadata` or from client code. The user must refresh their session to receive the updated JWT claim. Remove the claim to revoke access.
 
